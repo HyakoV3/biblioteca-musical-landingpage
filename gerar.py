@@ -1,0 +1,265 @@
+#!/usr/bin/env python3
+"""Gera as 6 páginas do site (início e política de privacidade em pt-BR, en e es).
+
+Uso:  python3 gerar.py          # reescreve index.html, en/, es/, privacidade/, sitemap.xml, robots.txt e llms.txt
+O HTML gerado fica versionado (o deploy não tem build: o Dockerfile só copia os arquivos para o nginx).
+
+Os textos ficam em i18n/pt.py (referência), i18n/en.py e i18n/es.py, com as mesmas chaves nos três (python3 verificar_traducoes.py
+confere). Para mudar um texto, edite as três e rode o gerar.py. Sem dependências além do Python 3.
+"""
+from html import escape
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent
+SITE = "https://bibliotecamusical.app"
+EMAIL = "contato@bibliotecamusical.app"
+ATUALIZADO = "2026-12-01"
+GITHUB = "https://github.com/HyakoV3/biblioteca-musical"
+RELEASES = GITHUB + "/releases"
+
+# (idioma) -> caminho da página inicial e da política
+CAMINHOS = {
+    "pt": ("/", "/privacidade/"),
+    "en": ("/en/", "/en/privacy/"),
+    "es": ("/es/", "/es/privacidad/"),
+}
+LANG_HTML = {"pt": "pt-BR", "en": "en", "es": "es"}
+OG_LOCALE = {"pt": "pt_BR", "en": "en_US", "es": "es_419"}
+
+def carregar():
+    """Os textos de cada idioma (i18n/<codigo>.py). O português é a referência; verificar_traducoes.py confere as chaves."""
+    import importlib
+    return {l: importlib.import_module(f"i18n.{l}").TEXTOS for l in ("pt", "en", "es")}
+
+
+DIC = carregar()
+
+
+def tr(lang, chave, **params):
+    """Texto de uma chave no idioma, com os {parametros} preenchidos (o e-mail de contato sempre vai como {email})."""
+    texto = DIC[lang][chave]
+    for nome, valor in {"email": EMAIL, **params}.items():
+        texto = texto.replace("{" + nome + "}", str(valor))
+    return texto
+
+
+def contar(molde):
+    """Quantos itens numerados o português tem: molde 'home.rec.{}.titulo' conta 1, 2, 3... enquanto a chave existir."""
+    n = 0
+    while molde.format(n + 1) in DIC["pt"]:
+        n += 1
+    return n
+
+
+def numerados(lang, prefixo):
+    """Os valores de prefixo.1, prefixo.2... (as listas dos textos), na ordem."""
+    n, saida = 1, []
+    while f"{prefixo}.{n}" in DIC["pt"]:
+        saida.append(tr(lang, f"{prefixo}.{n}"))
+        n += 1
+    return saida
+
+
+ICONE_PARA_CLARO = '<svg class="icon-to-light" width="1.2rem" height="1.2rem" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></svg>'
+ICONE_PARA_ESCURO = '<svg class="icon-to-dark" width="1.2rem" height="1.2rem" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+
+
+def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):
+    hreflangs = "\n".join(f'  <link rel="alternate" hreflang="{LANG_HTML[l]}" href="{SITE}{outras[l]}">' for l in ("pt", "en", "es"))
+    hreflangs += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{outras["pt"]}">'
+    return f'''<!DOCTYPE html>
+<html lang="{LANG_HTML[lang]}" data-rotulo-claro="{escape(tr(lang, "site.tema_claro"))}" data-rotulo-escuro="{escape(tr(lang, "site.tema_escuro"))}" data-lang-pt="{outras["pt"]}" data-lang-en="{outras["en"]}" data-lang-es="{outras["es"]}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{escape(titulo)}</title>
+  <script src="/js/theme-init.js"></script>
+  <script src="/js/lang.js"></script>
+  <meta name="description" content="{escape(descricao)}">
+  <link rel="canonical" href="{SITE}{canonico_path}">
+{hreflangs}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{escape(tr(lang, "site.nome"))}">
+  <meta property="og:locale" content="{OG_LOCALE[lang]}">
+  <meta property="og:title" content="{escape(titulo)}">
+  <meta property="og:description" content="{escape(descricao)}">
+  <meta property="og:url" content="{SITE}{canonico_path}">
+  <meta property="og:image" content="{SITE}/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+'''
+
+
+def topo(lang, outras, home_path):
+    seletor = " ".join(
+        f'<a href="{outras[l]}" hreflang="{LANG_HTML[l]}" lang="{LANG_HTML[l]}"' + (' aria-current="true"' if l == lang else "") + f">{l.upper()}</a>"
+        for l in ("pt", "en", "es")
+    )
+    return f'''  <header class="topbar">
+    <a href="{home_path}" class="brand">
+      <img src="/assets/logo-72.png" alt="" class="brand-mark" width="36" height="36">
+      <span>{escape(tr(lang, "site.nome"))}</span>
+    </a>
+    <nav class="topbar-nav" aria-label="{escape(tr(lang, "site.nome"))}">
+      <a href="{home_path}#recursos">{escape(tr(lang, "site.nav_recursos"))}</a>
+      <a href="{home_path}#baixar">{escape(tr(lang, "site.nav_baixar"))}</a>
+      <a href="{CAMINHOS[lang][1]}">{escape(tr(lang, "site.nav_privacidade"))}</a>
+      <span class="lang" role="group" aria-label="{escape(tr(lang, "site.lang_rotulo"))}">{seletor}</span>
+    </nav>
+  </header>
+
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="{escape(tr(lang, "site.tema_aria"))}" title="{escape(tr(lang, "site.tema_claro"))}">
+    {ICONE_PARA_CLARO}
+    {ICONE_PARA_ESCURO}
+  </button>
+
+'''
+
+
+def rodape(lang):
+    return f'''  <footer class="footer">
+    <span>{escape(tr(lang, "site.rodape_dev"))}</span>
+    <a href="{CAMINHOS[lang][1]}">{escape(tr(lang, "site.nav_privacidade"))}</a>
+    <a href="{GITHUB}">GitHub</a>
+    <a href="mailto:{EMAIL}">{escape(tr(lang, "site.rodape_contato"))}: {EMAIL}</a>
+  </footer>
+
+  <script src="/js/theme.js"></script>
+</body>
+</html>
+'''
+
+
+def pagina_inicial(lang):
+    home, _ = CAMINHOS[lang]
+    outras = {l: CAMINHOS[l][0] for l in CAMINHOS}
+    cards = "\n".join(
+        f'        <article class="card">\n          <h3>{escape(tr(lang, f"home.rec.{i}.titulo"))}</h3>\n          <p>{escape(tr(lang, f"home.rec.{i}.texto"))}</p>\n        </article>'
+        for i in range(1, contar("home.rec.{}.titulo") + 1)
+    )
+    chips = "\n".join(f'        <span class="chip">{escape(c)}</span>' for c in numerados(lang, "home.inst"))
+    passos = "\n".join(f"        <li>{escape(p)}</li>" for p in numerados(lang, "home.passo"))
+    return (
+        cabecalho(lang, tr(lang, "site.titulo"), tr(lang, "site.descricao"), "home", home, outras)
+        + topo(lang, outras, home)
+        + f'''  <main>
+    <section class="hero">
+      <img src="/assets/logo-512.png" alt="{escape(tr(lang, "site.nome"))}" class="hero-mark" width="180" height="180">
+      <h1>{escape(tr(lang, "home.h1"))}</h1>
+      <p class="hero-sub">{escape(tr(lang, "home.sub"))}</p>
+      <div class="cta">
+        <a class="btn primary" href="{home}#baixar">{escape(tr(lang, "home.cta_baixar"))}</a>
+        <a class="btn" href="{CAMINHOS[lang][1]}">{escape(tr(lang, "home.cta_privacidade"))}</a>
+      </div>
+      <p class="note">{escape(tr(lang, "home.nota_play"))}</p>
+    </section>
+
+    <section id="recursos" class="section">
+      <h2>{escape(tr(lang, "home.rec_titulo"))}</h2>
+      <div class="grid">
+{cards}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>{escape(tr(lang, "home.inst_titulo"))}</h2>
+      <div class="chips">
+{chips}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>{escape(tr(lang, "home.priv_titulo"))}</h2>
+      <p class="hero-sub centro">{escape(tr(lang, "home.priv_texto"))}</p>
+      <div class="cta"><a class="btn" href="{CAMINHOS[lang][1]}">{escape(tr(lang, "home.priv_link"))}</a></div>
+    </section>
+
+    <section id="baixar" class="section">
+      <h2>{escape(tr(lang, "home.baixar_titulo"))}</h2>
+      <ol class="steps">
+{passos}
+      </ol>
+      <div class="cta"><a class="btn primary" href="{RELEASES}">{escape(tr(lang, "home.baixar_btn"))}</a></div>
+    </section>
+  </main>
+
+'''
+        + rodape(lang)
+    )
+
+
+def blocos_da_secao(lang, n):
+    """Os blocos de uma seção da política, na ordem: parágrafo (politica.N.b.M) ou lista (politica.N.b.M.li.K)."""
+    saida, m = [], 1
+    while f"politica.{n}.b.{m}" in DIC["pt"] or f"politica.{n}.b.{m}.li.1" in DIC["pt"]:
+        if f"politica.{n}.b.{m}.li.1" in DIC["pt"]:
+            itens = numerados(lang, f"politica.{n}.b.{m}.li")
+            saida.append("      <ul>\n" + "\n".join(f"        <li>{li}</li>" for li in itens) + "\n      </ul>")
+        else:
+            saida.append(f"      <p>{tr(lang, f'politica.{n}.b.{m}')}</p>")
+        m += 1
+    return saida
+
+
+def pagina_politica(lang):
+    home, politica = CAMINHOS[lang]
+    outras = {l: CAMINHOS[l][1] for l in CAMINHOS}
+    blocos = []
+    for n in range(1, contar("politica.{}.titulo") + 1):
+        blocos.append(f"      <h2>{escape(tr(lang, f'politica.{n}.titulo'))}</h2>\n" + "\n".join(blocos_da_secao(lang, n)))
+    return (
+        cabecalho(lang, tr(lang, "politica.titulo_pag"), tr(lang, "politica.descricao"), "politica", politica, outras)
+        + topo(lang, outras, home)
+        + f'''  <main>
+    <article class="prose">
+      <p><a href="{home}">{escape(tr(lang, "site.voltar"))}</a></p>
+      <h1>{escape(tr(lang, "politica.titulo"))}</h1>
+      <p class="meta">{escape(tr(lang, "politica.meta"))}</p>
+{chr(10).join(blocos)}
+    </article>
+  </main>
+
+'''
+        + rodape(lang)
+    )
+
+
+def escrever(caminho, conteudo):
+    destino = RAIZ / caminho.lstrip("/")
+    if destino.suffix != ".html":
+        destino = destino / "index.html"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    destino.write_text(conteudo, encoding="utf-8")
+
+
+def main():
+    for lang, (home, politica) in CAMINHOS.items():
+        escrever(home, pagina_inicial(lang))
+        escrever(politica, pagina_politica(lang))
+    urls = []
+    for lang, (home, politica) in CAMINHOS.items():
+        urls.append((home, "1.0" if lang == "pt" else "0.8"))
+        urls.append((politica, "0.5"))
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    for path, prio in urls:
+        sm += f"  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{ATUALIZADO}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n  </url>\n"
+    sm += "</urlset>\n"
+    (RAIZ / "sitemap.xml").write_text(sm, encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (RAIZ / "llms.txt").write_text(
+        "# Biblioteca Musical\n\n> App gratuito para Android: letra dos hinos com destaque no ritmo (karaokê), partituras por instrumento, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores.\n\n"
+        f"Esta página ({SITE}) é a landing do app: recursos, como instalar e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.\n\n"
+        f"- Política de privacidade: {SITE}/privacidade/\n- Código e releases: {GITHUB}\n",
+        encoding="utf-8",
+    )
+    print("gerado: 6 páginas, sitemap.xml, robots.txt e llms.txt")
+
+
+if __name__ == "__main__":
+    main()

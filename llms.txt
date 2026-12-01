@@ -1,0 +1,8 @@
+# Biblioteca Musical
+
+> App gratuito para Android: letra dos hinos com destaque no ritmo (karaokê), partituras por instrumento, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores.
+
+Esta página (https://bibliotecamusical.app) é a landing do app: recursos, como instalar e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.
+
+- Política de privacidade: https://bibliotecamusical.app/privacidade/
+- Código e releases: https://github.com/HyakoV3/biblioteca-musical

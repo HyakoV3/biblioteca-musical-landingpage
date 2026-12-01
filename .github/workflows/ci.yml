@@ -1,0 +1,42 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  site:
+    name: Site (páginas geradas e imagem)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Traduções (as mesmas chaves e parâmetros nos três idiomas)
+        run: python3 verificar_traducoes.py
+      - name: As páginas versionadas batem com o gerar.py
+        run: |
+          python3 gerar.py
+          git diff --exit-code || { echo "::error::Rode python3 gerar.py e commite as páginas geradas."; exit 1; }
+      - name: Links internos existem
+        run: |
+          python3 - <<'PY'
+          import re, sys
+          from pathlib import Path
+          raiz = Path(".")
+          ruim = []
+          for html in raiz.rglob("*.html"):
+              for alvo in re.findall(r'(?:href|src)="(/[^"#?]*)', html.read_text(encoding="utf-8")):
+                  p = raiz / alvo.lstrip("/")
+                  if not (p.is_file() or (p / "index.html").is_file()):
+                      ruim.append(f"{html}: {alvo}")
+          print("\n".join(ruim) or "links ok")
+          sys.exit(1 if ruim else 0)
+          PY
+      - name: A imagem do nginx sobe e responde
+        run: |
+          docker build -t landing .
+          docker run -d --name l -p 8080:80 landing
+          sleep 2
+          for u in / /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /robots.txt /sitemap.xml; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080$u); echo "$u $code"; [ "$code" = 200 ] || exit 1
+          done

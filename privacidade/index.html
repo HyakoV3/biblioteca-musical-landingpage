@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-rotulo-claro="Modo claro" data-rotulo-escuro="Modo escuro" data-lang-pt="/privacidade/" data-lang-en="/en/privacy/" data-lang-es="/es/privacidad/">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Política de privacidade: Biblioteca Musical</title>
+  <script src="/js/theme-init.js"></script>
+  <script src="/js/lang.js"></script>
+  <meta name="description" content="Como o app Biblioteca Musical trata os seus dados: não coleta dados pessoais; gravações e áudio ficam no aparelho; a internet só é usada no download opcional dos pacotes.">
+  <link rel="canonical" href="https://bibliotecamusical.app/privacidade/">
+  <link rel="alternate" hreflang="pt-BR" href="https://bibliotecamusical.app/privacidade/">
+  <link rel="alternate" hreflang="en" href="https://bibliotecamusical.app/en/privacy/">
+  <link rel="alternate" hreflang="es" href="https://bibliotecamusical.app/es/privacidad/">
+  <link rel="alternate" hreflang="x-default" href="https://bibliotecamusical.app/privacidade/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Biblioteca Musical">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Política de privacidade: Biblioteca Musical">
+  <meta property="og:description" content="Como o app Biblioteca Musical trata os seus dados: não coleta dados pessoais; gravações e áudio ficam no aparelho; a internet só é usada no download opcional dos pacotes.">
+  <meta property="og:url" content="https://bibliotecamusical.app/privacidade/">
+  <meta property="og:image" content="https://bibliotecamusical.app/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">
+      <img src="/assets/logo-72.png" alt="" class="brand-mark" width="36" height="36">
+      <span>Biblioteca Musical</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Biblioteca Musical">
+      <a href="/#recursos">Recursos</a>
+      <a href="/#baixar">Baixar</a>
+      <a href="/privacidade/">Privacidade</a>
+      <span class="lang" role="group" aria-label="Idioma"><a href="/privacidade/" hreflang="pt-BR" lang="pt-BR" aria-current="true">PT</a> <a href="/en/privacy/" hreflang="en" lang="en">EN</a> <a href="/es/privacidad/" hreflang="es" lang="es">ES</a></span>
+    </nav>
+  </header>
+
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Alternar tema" title="Modo claro">
+    <svg class="icon-to-light" width="1.2rem" height="1.2rem" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></svg>
+    <svg class="icon-to-dark" width="1.2rem" height="1.2rem" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+  </button>
+
+  <main>
+    <article class="prose">
+      <p><a href="/">← Voltar ao início</a></p>
+      <h1>Política de privacidade</h1>
+      <p class="meta">Atualizada em 1 de dezembro de 2026. Vale para o app Biblioteca Musical (Android), identificador app.bibliotecamusical.</p>
+      <h2>Resumo</h2>
+      <p>O Biblioteca Musical <strong>não coleta, não vende e não compartilha dados pessoais</strong>. Não pede conta nem login, não tem anúncios, análises (analytics) nem relatório de falhas, e não usa SDKs de rastreamento.</p>
+      <h2>O que fica só no seu aparelho</h2>
+      <ul>
+        <li><strong>Preferências</strong> (tema, idioma, instrumento escolhido, tamanho da letra e semelhantes): guardadas no aparelho.</li>
+        <li><strong>Gravações</strong> feitas no gravador: guardadas no armazenamento do app, no aparelho. Nada é enviado.</li>
+        <li><strong>Áudio do microfone</strong> usado pelo afinador e pelo gravador: processado no aparelho, na hora. Só é guardado se você gravar.</li>
+        <li><strong>Conteúdo baixado</strong> (hinário, partituras e sons): guardado no aparelho.</li>
+      </ul>
+      <p>Você apaga tudo desinstalando o app. Dentro dele, também dá para remover o conteúdo baixado e cada gravação.</p>
+      <h2>O que usa a internet</h2>
+      <p>O único acesso à internet do app é o <strong>download opcional</strong> do hinário, das partituras e dos sons gravados, que ficam no GitHub (repositório público <code>biblioteca-musical-pacotes</code>). O app só consegue falar com esse endereço.</p>
+      <p>Nenhum dado seu é enviado nesses downloads. Como em qualquer download pela internet, o GitHub recebe o endereço IP e dados técnicos da conexão, e os trata conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">política de privacidade dele</a>. O app não tem servidor próprio.</p>
+      <h2>Permissões do Android</h2>
+      <ul>
+        <li><strong>Microfone</strong> (RECORD_AUDIO): para o afinador e o gravador. O app pede quando você usa um deles.</li>
+        <li><strong>Internet</strong>: apenas para os downloads opcionais acima.</li>
+        <li><strong>Serviço em primeiro plano, notificações e manter ligado</strong> (FOREGROUND_SERVICE, POST_NOTIFICATIONS, WAKE_LOCK): para tocar o hino e gravar com a tela apagada, com os controles na notificação.</li>
+        <li><strong>Ajustes de áudio</strong> (MODIFY_AUDIO_SETTINGS): para escolher a saída de áudio.</li>
+      </ul>
+      <h2>Compartilhar uma gravação</h2>
+      <p>Quando você toca em compartilhar, o app entrega o arquivo ao aplicativo que <strong>você escolher</strong> no menu do Android. A partir daí vale a política desse aplicativo. O Biblioteca Musical não compartilha nada por conta própria.</p>
+      <h2>Crianças</h2>
+      <p>O app não é direcionado a menores de 13 anos e não coleta dados de ninguém, de qualquer idade.</p>
+      <h2>Seus direitos</h2>
+      <p>Como o app não coleta dados pessoais, não há dados seus para acessar, corrigir ou excluir em nenhum servidor nosso. Se tiver qualquer dúvida, inclusive sobre a LGPD, escreva para o contato abaixo.</p>
+      <h2>Mudanças nesta política</h2>
+      <p>Se o app passar a tratar dados de outra forma, esta página será atualizada antes e a data acima, mudada. O histórico fica no <a href="https://github.com/HyakoV3/biblioteca-musical">repositório do app</a>.</p>
+      <h2>Contato</h2>
+      <p>Dúvidas sobre esta política: <a href="mailto:contato@bibliotecamusical.app">contato@bibliotecamusical.app</a>.</p>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>Biblioteca Musical é um app independente.</span>
+    <a href="/privacidade/">Privacidade</a>
+    <a href="https://github.com/HyakoV3/biblioteca-musical">GitHub</a>
+    <a href="mailto:contato@bibliotecamusical.app">Contato: contato@bibliotecamusical.app</a>
+  </footer>
+
+  <script src="/js/theme.js"></script>
+</body>
+</html>
