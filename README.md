@@ -39,7 +39,7 @@ docker build -t bibliotecamusical-landing . && docker run --rm -p 8080:80 biblio
 
 ## Deploy
 
-Imagem do `Dockerfile` (nginx), publicada por uma plataforma de deploy a partir deste repositório.
+Imagem do `Dockerfile` (nginx), publicada por uma plataforma de deploy a partir deste repositório. O `docker-compose.yml` é o ponto de entrada do deploy (um serviço `nginx`, porta 80); os labels do proxy e a rede ficam por conta da plataforma.
 
 1. Domínios: `bibliotecamusical.app` e `www.bibliotecamusical.app`, com certificado TLS válido. O `.app` é **HSTS preloaded**: só abre por HTTPS, então confira o certificado antes de divulgar.
 2. O `www` é redirecionado para o domínio raiz pelo próprio `nginx.conf`.

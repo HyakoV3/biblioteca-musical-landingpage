@@ -32,6 +32,8 @@ jobs:
           print("\n".join(ruim) or "links ok")
           sys.exit(1 if ruim else 0)
           PY
+      - name: O docker-compose.yml é válido
+        run: docker compose config -q
       - name: A imagem do nginx sobe e responde
         run: |
           docker build -t landing .
