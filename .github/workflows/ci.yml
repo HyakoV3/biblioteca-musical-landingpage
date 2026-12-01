@@ -35,7 +35,7 @@ jobs:
       - name: A imagem do nginx sobe e responde
         run: |
           docker build -t landing .
-          docker run -d --name l -p 8080:80 landing
+          docker run -d --name landing-teste -p 8080:80 landing
           sleep 2
           for u in / /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /robots.txt /sitemap.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080$u); echo "$u $code"; [ "$code" = 200 ] || exit 1
