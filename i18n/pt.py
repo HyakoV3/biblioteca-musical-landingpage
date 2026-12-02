@@ -101,4 +101,10 @@ TEXTOS = {
     'home.video_pausar': 'Pausar o vídeo',
     'home.video_tocar': 'Tocar o vídeo',
     'site.og_alt': 'Três telas do app Biblioteca Musical: a lista de hinos, a letra com a palavra da vez destacada e a partitura.',
+    'home.carrossel_ant': 'Captura anterior',
+    'home.carrossel_prox': 'Próxima captura',
+    'home.carrossel_ir': 'Ir para a captura {n}',
+    'home.carrossel_pausar': 'Pausar a rotação automática',
+    'home.carrossel_tocar': 'Retomar a rotação automática',
+    'home.carrossel_slide': '{n} de {total}',
 }

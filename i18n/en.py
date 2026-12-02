@@ -101,4 +101,10 @@ TEXTOS = {
     'home.video_pausar': 'Pause the video',
     'home.video_tocar': 'Play the video',
     'site.og_alt': 'Three screens of the Music Library app: the hymn list, the lyrics with the current word highlighted, and the sheet music.',
+    'home.carrossel_ant': 'Previous screenshot',
+    'home.carrossel_prox': 'Next screenshot',
+    'home.carrossel_ir': 'Go to screenshot {n}',
+    'home.carrossel_pausar': 'Pause automatic rotation',
+    'home.carrossel_tocar': 'Resume automatic rotation',
+    'home.carrossel_slide': '{n} of {total}',
 }

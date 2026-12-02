@@ -90,78 +90,130 @@ def json_ld(lang):
 CAPTURAS = ("lista", "letra-karaoke", "partitura", "afinador", "metronomo", "gravador")  # a ordem da faixa (a primeira é a do topo)
 
 
-def midia_capturas(lang):
-    """As capturas do idioma (assets/capturas/<lang>/, geradas pelo preparar_midia.py): [(nome, {largura: caminho})] na ordem da faixa.
-    O que faltar no idioma é completado com as capturas do português (o texto alternativo continua no idioma da página).
-    Se sobrar mais de um conjunto do mesmo nome (arquivo copiado à mão), vale o mais novo."""
+def midia_capturas(lang, sub=""):
+    """As capturas do idioma (assets/capturas/<lang>[/claro]/, geradas pelo preparar_midia.py): [(nome, {largura: caminho}, idioma de origem)] na ordem do carrossel.
+    sub="" é o tema escuro e sub="claro" o claro. O que faltar no idioma é completado com as do português (o texto alternativo continua
+    no idioma da página). Se sobrar mais de um conjunto do mesmo nome (arquivo copiado à mão), vale o mais novo."""
     por_nome = {}
     for origem in ("pt", lang) if lang != "pt" else ("pt",):  # o idioma da página sobrescreve o português
         grupos = {}
-        for arq in sorted((RAIZ / "assets" / "capturas" / origem).glob("*.webp")):
+        for arq in sorted((RAIZ / "assets" / "capturas" / origem / sub).glob("*.webp")):
             m = re.fullmatch(r"(\d+)-([a-z]+(?:-[a-z]+)*)\.([0-9a-f]{8})-(\d+)", arq.stem)
             if m:
-                grupos.setdefault((m.group(2), m.group(3)), {})[int(m.group(4))] = (f"/assets/capturas/{origem}/{arq.name}", arq.stat().st_mtime)
+                caminho = "/".join(p for p in ("/assets/capturas", origem, sub, arq.name) if p)
+                grupos.setdefault((m.group(2), m.group(3)), {})[int(m.group(4))] = (caminho, arq.stat().st_mtime)
         for (nome, _), tamanhos in sorted(grupos.items(), key=lambda kv: max(m for _, m in kv[1].values())):
-            por_nome[nome] = {w: caminho for w, (caminho, _) in tamanhos.items()}
-    return [(n, por_nome[n]) for n in CAPTURAS if n in por_nome]
+            por_nome[nome] = ({w: caminho for w, (caminho, _) in tamanhos.items()}, origem)
+    return [(n, *por_nome[n]) for n in CAPTURAS if n in por_nome]
 
 
-def midia_video(lang):
-    """(webm, mp4, poster, largura, altura) do vídeo do idioma (ou do português), ou None se ainda não há vídeo."""
+def midia_video(lang, suf=""):
+    """(webm, mp4, poster, largura, altura, idioma de origem) do vídeo do idioma (ou do português), ou None se ainda não há vídeo.
+    suf="" é o tema escuro e suf="-claro" o claro."""
     for origem in (lang, "pt"):
         pasta = RAIZ / "assets" / "video"
-        for poster in sorted(pasta.glob(f"demo-{origem}.*.webp")):
-            m = re.fullmatch(rf"demo-{origem}\.([0-9a-f]{{8}})-(\d+)x(\d+)", poster.stem)
+        for poster in sorted(pasta.glob(f"demo-{origem}{suf}.*.webp")):
+            m = re.fullmatch(rf"demo-{origem}{suf}\.([0-9a-f]{{8}})-(\d+)x(\d+)", poster.stem)
             if not m:
                 continue
-            base = f"/assets/video/demo-{origem}.{m.group(1)}"
-            if (pasta / f"demo-{origem}.{m.group(1)}.mp4").is_file() and (pasta / f"demo-{origem}.{m.group(1)}.webm").is_file():
-                return f"{base}.webm", f"{base}.mp4", f"/assets/video/{poster.name}", int(m.group(2)), int(m.group(3))
+            base = f"/assets/video/demo-{origem}{suf}.{m.group(1)}"
+            if (pasta / f"demo-{origem}{suf}.{m.group(1)}.mp4").is_file() and (pasta / f"demo-{origem}{suf}.{m.group(1)}.webm").is_file():
+                return f"{base}.webm", f"{base}.mp4", f"/assets/video/{poster.name}", int(m.group(2)), int(m.group(3)), origem
     return None
 
 
+ICONE_ANT = '<svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M15 5l-7 7 7 7"/></svg>'
+ICONE_PROX = '<svg width="1.25rem" height="1.25rem" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7"/></svg>'
+
+
+def img_captura(lang, nome, tamanhos, classe):
+    larguras = sorted(tamanhos)
+    srcset = ", ".join(f"{tamanhos[w]} {w}w" for w in larguras)
+    cls = f' class="{classe}"' if classe else ""
+    # O carrossel fica abaixo do topo da página (o ícone é o maior elemento ali): todas carregam sob demanda, e a do tema
+    # escondido (display: none) nem baixa.
+    return (
+        f'<img{cls} src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="240px" '
+        f'width="360" height="640" loading="lazy" decoding="async" alt="{escape(tr(lang, f"home.cap.{nome}.alt"))}">'
+    )
+
+
 def secao_capturas(lang):
-    caps = midia_capturas(lang)
-    if not caps:
+    """Carrossel de capturas no padrão do PrimeVue v4 (Carousel: botões anterior/próximo, viewport, indicadores, circular, autoplay), em HTML,
+    CSS e JS puros. Sem JavaScript vira uma faixa com rolagem horizontal. Com as duas versões de tema, cada captura leva as duas imagens e o
+    CSS mostra a do tema atual (html.dark-mode); sem a versão clara, mostra sempre a escura."""
+    escuras = midia_capturas(lang)
+    if not escuras:
         return ""
-    figuras = []
-    for nome, tamanhos in caps:
-        larguras = sorted(tamanhos)
-        srcset = ", ".join(f"{tamanhos[w]} {w}w" for w in larguras)
-        # A faixa fica abaixo do topo da página (o ícone é o maior elemento ali): todas carregam sob demanda.
-        carga = 'loading="lazy"'
-        figuras.append(
-            f'        <figure class="tela"><img src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="(max-width: 520px) 60vw, 240px" '
-            f'width="360" height="640" {carga} decoding="async" alt="{escape(tr(lang, f"home.cap.{nome}.alt"))}"></figure>'
+    # A versão clara só vale se vier do mesmo idioma da escura (senão o tema mudaria o idioma da captura).
+    claras = {nome: (tam, origem) for nome, tam, origem in midia_capturas(lang, "claro")}
+    itens = []
+    total = len(escuras)
+    for i, (nome, tamanhos, origem) in enumerate(escuras, 1):
+        if nome in claras and claras[nome][1] == origem:
+            imgs = img_captura(lang, nome, tamanhos, "so-escuro") + img_captura(lang, nome, claras[nome][0], "so-claro")
+        else:
+            imgs = img_captura(lang, nome, tamanhos, "")
+        rotulo = escape(tr(lang, "home.carrossel_slide", n=i, total=total))
+        itens.append(
+            f'                <div class="p-carousel-item" role="group" aria-roledescription="slide" aria-label="{rotulo}">'
+            f'<figure class="tela">{imgs}</figure></div>'
         )
-    return f'''    <section class="section">
-      <h2>{escape(tr(lang, "home.cap_titulo"))}</h2>
-      <div class="faixa" role="region" aria-label="{escape(tr(lang, "home.cap_titulo"))}" tabindex="0">
-{chr(10).join(figuras)}
+    t = lambda chave: escape(tr(lang, chave))  # noqa: E731
+    lista = "\n".join(itens)
+    return f"""    <section class="section" id="telas">
+      <h2>{t("home.cap_titulo")}</h2>
+      <div class="p-carousel" role="region" aria-roledescription="carousel" aria-label="{t("home.cap_titulo")}"
+           data-ir="{t("home.carrossel_ir")}" data-pausar="{t("home.carrossel_pausar")}" data-tocar="{t("home.carrossel_tocar")}">
+        <div class="p-carousel-content-container">
+          <div class="p-carousel-content">
+            <button class="p-carousel-prev-button" type="button" hidden aria-label="{t("home.carrossel_ant")}">{ICONE_ANT}</button>
+            <div class="p-carousel-viewport" tabindex="0">
+              <div class="p-carousel-item-list" aria-live="off">
+{lista}
+              </div>
+            </div>
+            <button class="p-carousel-next-button" type="button" hidden aria-label="{t("home.carrossel_prox")}">{ICONE_PROX}</button>
+          </div>
+        </div>
+        <div class="p-carousel-footer"><ul class="p-carousel-indicator-list" hidden></ul></div>
       </div>
     </section>
 
-'''
+"""
+
+
+def tag_video(v, idv, classe, descricao_id):
+    webm, mp4, poster, w, h, _ = v
+    cls = f"demo-video {classe}".strip()
+    return (
+        f'        <video id="{idv}" class="{cls}" muted loop playsinline controls preload="none" poster="{poster}" width="{w}" height="{h}" aria-describedby="{descricao_id}">\n'
+        f'          <source src="{webm}" type="video/webm">\n'
+        f'          <source src="{mp4}" type="video/mp4">\n'
+        f"        </video>\n"
+    )
 
 
 def secao_video(lang):
-    v = midia_video(lang)
-    if not v:
+    escuro = midia_video(lang)
+    if not escuro:
         return ""
-    webm, mp4, poster, w, h = v
-    return f'''    <section class="section" aria-labelledby="video-titulo">
+    claro = midia_video(lang, "-claro")
+    if claro and claro[5] != escuro[5]:
+        claro = None  # a versão clara é de outro idioma que a escura: não mistura
+    # Com os dois temas, há dois <video> (o do tema escondido não baixa nada); o js/video.js passa de um para o outro ao trocar o tema.
+    videos = tag_video(escuro, "demo", "so-escuro" if claro else "", "video-desc")
+    if claro:
+        videos += tag_video(claro, "demo-claro", "so-claro", "video-desc")
+    return f"""    <section class="section" aria-labelledby="video-titulo">
       <h2 id="video-titulo">{escape(tr(lang, "home.video_titulo"))}</h2>
       <div class="video-box">
-        <video id="demo" muted loop playsinline controls preload="none" poster="{poster}" width="{w}" height="{h}" aria-describedby="video-desc">
-          <source src="{webm}" type="video/webm">
-          <source src="{mp4}" type="video/mp4">
-        </video>
-        <button id="video-btn" class="btn video-btn" type="button" hidden data-pausar="{escape(tr(lang, "home.video_pausar"))}" data-tocar="{escape(tr(lang, "home.video_tocar"))}">{escape(tr(lang, "home.video_tocar"))}</button>
+{videos}        <button id="video-btn" class="btn video-btn" type="button" hidden data-pausar="{escape(tr(lang, "home.video_pausar"))}" data-tocar="{escape(tr(lang, "home.video_tocar"))}">{escape(tr(lang, "home.video_tocar"))}</button>
       </div>
       <p id="video-desc" class="hero-sub centro">{escape(tr(lang, "home.video_desc"))}</p>
     </section>
 
-'''
+"""
 
 
 def imagem_og(lang):
@@ -240,8 +292,8 @@ def topo(lang, outras, home_path):
 '''
 
 
-def rodape(lang, com_video=False):
-    extra = '  <script src="/js/video.js"></script>\n' if com_video else ""
+def rodape(lang, com_video=False, com_carrossel=False):
+    extra = ('  <script src="/js/carousel.js"></script>\n' if com_carrossel else "") + ('  <script src="/js/video.js"></script>\n' if com_video else "")
     return f'''  <footer class="footer">
     <span>{escape(tr(lang, "site.rodape_dev"))} {escape(tr(lang, "site.rodape_aviso"))}</span>
     <a href="{CAMINHOS[lang][1]}">{escape(tr(lang, "site.nav_privacidade"))}</a>
@@ -318,7 +370,7 @@ def pagina_inicial(lang):
   </main>
 
 '''
-        + rodape(lang, com_video=bool(midia_video(lang)))
+        + rodape(lang, com_video=bool(midia_video(lang)), com_carrossel=bool(midia_capturas(lang)))
     )
 
 

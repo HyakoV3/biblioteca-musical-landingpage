@@ -137,18 +137,57 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .aviso-fonte h3 { font-size: 1rem; color: var(--gold); }
 .aviso-fonte p { margin: 0.5em 0 0; color: var(--text-dim); font-size: 0.95rem; }
 
-/* Faixa de capturas: rolagem horizontal com scroll-snap, sem rotação automática. */
-.faixa {
-  display: flex; gap: 16px; margin-top: 24px; padding: 4px 4px 16px;
-  overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+/* Carrossel de capturas: clone do Carousel do PrimeVue v4 (mesmos nomes de classe p-carousel-*; js/carousel.js).
+   Sem JavaScript, o viewport vira uma faixa com rolagem horizontal. */
+.p-carousel { display: flex; flex-direction: column; margin-top: 24px; }
+.p-carousel-content { display: flex; flex-direction: row; gap: 0.25rem; }
+.p-carousel-viewport { width: 100%; overflow-x: auto; scroll-snap-type: x proximity; }
+.p-carousel-viewport:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.p-carousel-item-list { display: flex; flex-direction: row; width: 100%; }
+.p-carousel-item { display: block; flex: 0 0 auto; width: 260px; padding: 0 8px; scroll-snap-align: center; }
+.tela { margin: 0; display: flex; justify-content: center; }
+.tela img { display: block; width: 100%; max-width: 240px; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
+
+/* Com JavaScript (a classe é posta pelo carousel.js): o viewport corta e a lista anda com transform; --n itens visíveis. */
+.p-carousel-js .p-carousel-viewport { overflow: hidden; scroll-snap-type: none; }
+.p-carousel-js .p-carousel-item-list { transition: transform 0.45s ease; will-change: transform; }
+.p-carousel-js .p-carousel-item { width: auto; flex: 0 0 calc(100% / var(--n, 3)); scroll-snap-align: none; }
+.p-carousel-prev-button, .p-carousel-next-button {
+  align-self: center; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
-.tela { flex: 0 0 auto; margin: 0; scroll-snap-align: center; }
-.tela img { display: block; width: 240px; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
-@media (max-width: 520px) { .tela img { width: 60vw; } }
+.p-carousel-prev-button:hover, .p-carousel-next-button:hover { background: rgba(128, 128, 128, 0.18); color: var(--text); }
+.p-carousel-prev-button[hidden], .p-carousel-next-button[hidden], .p-carousel-indicator-list[hidden] { display: none; }
+.p-carousel-prev-button:focus-visible, .p-carousel-next-button:focus-visible, .p-carousel-indicator-button:focus-visible,
+.p-carousel-pause:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+
+.p-carousel-footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
+.p-carousel-indicator-list { display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 1rem; margin: 0; list-style: none; }
+.p-carousel-indicator-button {
+  display: flex; width: 1.75rem; height: 0.5rem; padding: 0; margin: 0; border: 0; border-radius: var(--radius);
+  background: var(--border); cursor: pointer; transition: background-color 0.2s;
+}
+.p-carousel-indicator-button:hover { background: var(--text-dim); }
+.p-carousel-indicator-active .p-carousel-indicator-button { background: var(--link); }
+.p-carousel-pause {
+  display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer;
+}
+.p-carousel-pause[hidden] { display: none; }
+.p-carousel-pause:hover { background: rgba(128, 128, 128, 0.18); color: var(--text); }
+@media (max-width: 520px) { .p-carousel-prev-button, .p-carousel-next-button { width: 2rem; height: 2rem; } }
+@media (prefers-reduced-motion: reduce) { .p-carousel-js .p-carousel-item-list { transition: none; } }
+
+/* Tema: com as duas versões, a do tema atual aparece (a classe dark-mode vem do theme-init.js, antes da pintura). */
+/* A especificidade precisa vencer a de ".tela img" e ".video-box video" (que põem display: block). */
+.tela img.so-claro, .video-box video.so-claro { display: none; }
+html:not(.dark-mode) .tela img.so-claro, html:not(.dark-mode) .video-box video.so-claro { display: block; }
+html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.so-escuro { display: none; }
 
 /* Vídeo de demonstração (js/video.js). */
 .video-box { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
 .video-box video { display: block; width: min(360px, 100%); height: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
 .video-btn { cursor: pointer; font: inherit; font-weight: 600; }
 .video-btn[hidden] { display: none; }
-.faixa:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
