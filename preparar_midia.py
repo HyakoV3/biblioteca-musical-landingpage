@@ -87,6 +87,8 @@ def capturas(origem, tmp, sub=""):
         if not pngs:
             if not sub:
                 print(f"aviso: sem capturas em {pasta}, pulado")
+            elif (RAIZ / "assets" / "capturas" / lang / sub).is_dir():
+                print(f"aviso: {lang}: não há capturas claras na origem, mas assets/capturas/{lang}/{sub}/ tem arquivos antigos (apague-os se não valem mais)")
             continue
         novos = []
         for png in pngs:
@@ -106,6 +108,10 @@ def capturas(origem, tmp, sub=""):
                 rodar("cwebp", "-q", QUALIDADE_WEBP, "-m", "6", "-resize", largura, 0, png, "-o", saida)
                 novos.append(saida)
         trocar(RAIZ / "assets" / "capturas" / lang / sub, novos, "*.*-*.webp")
+        if sub:  # o tema claro precisa ter as mesmas capturas do escuro, senão aquela tela fica escura no tema claro
+            escuras = {q.stem for q in (origem / "capturas" / lang).glob("*.png")}
+            if escuras != {q.stem for q in pngs}:
+                print(f"aviso: {lang}: as capturas do tema claro ({sorted(q.stem for q in pngs)}) não batem com as do escuro ({sorted(escuras)})")
         n += len(novos)
     return n
 
@@ -144,6 +150,8 @@ def videos(origem, tmp, suf=""):
         if not mp4.is_file():
             if not suf:
                 print(f"aviso: sem {mp4}, pulado")
+            elif list((RAIZ / "assets" / "video").glob(f"demo-{lang}{suf}.*")):
+                print(f"aviso: {lang}: não há vídeo claro na origem, mas assets/video/ tem arquivos antigos demo-{lang}{suf}.* (apague-os se não valem mais)")
             continue
         if mp4.stat().st_size == 0:
             falhar(f"arquivo vazio: {mp4}")

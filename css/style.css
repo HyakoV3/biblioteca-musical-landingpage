@@ -163,6 +163,7 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .p-carousel-prev-button:focus-visible, .p-carousel-next-button:focus-visible, .p-carousel-indicator-button:focus-visible,
 .p-carousel-pause:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
+.p-carousel-footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
 .p-carousel-indicator-list { display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 1rem; margin: 0; list-style: none; }
 .p-carousel-indicator-button {
   display: flex; width: 1.75rem; height: 0.5rem; padding: 0; margin: 0; border: 0; border-radius: var(--radius);
@@ -171,17 +172,19 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .p-carousel-indicator-button:hover { background: var(--text-dim); }
 .p-carousel-indicator-active .p-carousel-indicator-button { background: var(--link); }
 .p-carousel-pause {
-  display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; margin-left: 0.5rem; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer;
 }
+.p-carousel-pause[hidden] { display: none; }
 .p-carousel-pause:hover { background: rgba(128, 128, 128, 0.18); color: var(--text); }
 @media (max-width: 520px) { .p-carousel-prev-button, .p-carousel-next-button { width: 2rem; height: 2rem; } }
 @media (prefers-reduced-motion: reduce) { .p-carousel-js .p-carousel-item-list { transition: none; } }
 
 /* Tema: com as duas versões, a do tema atual aparece (a classe dark-mode vem do theme-init.js, antes da pintura). */
-.so-claro { display: none; }
-html:not(.dark-mode) .so-claro { display: block; }
-html:not(.dark-mode) .so-escuro { display: none; }
+/* A especificidade precisa vencer a de ".tela img" e ".video-box video" (que põem display: block). */
+.tela img.so-claro, .video-box video.so-claro { display: none; }
+html:not(.dark-mode) .tela img.so-claro, html:not(.dark-mode) .video-box video.so-claro { display: block; }
+html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.so-escuro { display: none; }
 
 /* Vídeo de demonstração (js/video.js). */
 .video-box { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }

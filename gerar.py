@@ -91,7 +91,7 @@ CAPTURAS = ("lista", "letra-karaoke", "partitura", "afinador", "metronomo", "gra
 
 
 def midia_capturas(lang, sub=""):
-    """As capturas do idioma (assets/capturas/<lang>[/claro]/, geradas pelo preparar_midia.py): [(nome, {largura: caminho})] na ordem do carrossel.
+    """As capturas do idioma (assets/capturas/<lang>[/claro]/, geradas pelo preparar_midia.py): [(nome, {largura: caminho}, idioma de origem)] na ordem do carrossel.
     sub="" é o tema escuro e sub="claro" o claro. O que faltar no idioma é completado com as do português (o texto alternativo continua
     no idioma da página). Se sobrar mais de um conjunto do mesmo nome (arquivo copiado à mão), vale o mais novo."""
     por_nome = {}
@@ -103,12 +103,12 @@ def midia_capturas(lang, sub=""):
                 caminho = "/".join(p for p in ("/assets/capturas", origem, sub, arq.name) if p)
                 grupos.setdefault((m.group(2), m.group(3)), {})[int(m.group(4))] = (caminho, arq.stat().st_mtime)
         for (nome, _), tamanhos in sorted(grupos.items(), key=lambda kv: max(m for _, m in kv[1].values())):
-            por_nome[nome] = {w: caminho for w, (caminho, _) in tamanhos.items()}
-    return [(n, por_nome[n]) for n in CAPTURAS if n in por_nome]
+            por_nome[nome] = ({w: caminho for w, (caminho, _) in tamanhos.items()}, origem)
+    return [(n, *por_nome[n]) for n in CAPTURAS if n in por_nome]
 
 
 def midia_video(lang, suf=""):
-    """(webm, mp4, poster, largura, altura) do vídeo do idioma (ou do português), ou None se ainda não há vídeo.
+    """(webm, mp4, poster, largura, altura, idioma de origem) do vídeo do idioma (ou do português), ou None se ainda não há vídeo.
     suf="" é o tema escuro e suf="-claro" o claro."""
     for origem in (lang, "pt"):
         pasta = RAIZ / "assets" / "video"
@@ -118,7 +118,7 @@ def midia_video(lang, suf=""):
                 continue
             base = f"/assets/video/demo-{origem}{suf}.{m.group(1)}"
             if (pasta / f"demo-{origem}{suf}.{m.group(1)}.mp4").is_file() and (pasta / f"demo-{origem}{suf}.{m.group(1)}.webm").is_file():
-                return f"{base}.webm", f"{base}.mp4", f"/assets/video/{poster.name}", int(m.group(2)), int(m.group(3))
+                return f"{base}.webm", f"{base}.mp4", f"/assets/video/{poster.name}", int(m.group(2)), int(m.group(3)), origem
     return None
 
 
@@ -133,7 +133,7 @@ def img_captura(lang, nome, tamanhos, classe):
     # O carrossel fica abaixo do topo da página (o ícone é o maior elemento ali): todas carregam sob demanda, e a do tema
     # escondido (display: none) nem baixa.
     return (
-        f'<img{cls} src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="(max-width: 520px) 70vw, 240px" '
+        f'<img{cls} src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="240px" '
         f'width="360" height="640" loading="lazy" decoding="async" alt="{escape(tr(lang, f"home.cap.{nome}.alt"))}">'
     )
 
@@ -145,12 +145,13 @@ def secao_capturas(lang):
     escuras = midia_capturas(lang)
     if not escuras:
         return ""
-    claras = dict(midia_capturas(lang, "claro"))
+    # A versão clara só vale se vier do mesmo idioma da escura (senão o tema mudaria o idioma da captura).
+    claras = {nome: (tam, origem) for nome, tam, origem in midia_capturas(lang, "claro")}
     itens = []
     total = len(escuras)
-    for i, (nome, tamanhos) in enumerate(escuras, 1):
-        if nome in claras:
-            imgs = img_captura(lang, nome, tamanhos, "so-escuro") + img_captura(lang, nome, claras[nome], "so-claro")
+    for i, (nome, tamanhos, origem) in enumerate(escuras, 1):
+        if nome in claras and claras[nome][1] == origem:
+            imgs = img_captura(lang, nome, tamanhos, "so-escuro") + img_captura(lang, nome, claras[nome][0], "so-claro")
         else:
             imgs = img_captura(lang, nome, tamanhos, "")
         rotulo = escape(tr(lang, "home.carrossel_slide", n=i, total=total))
@@ -175,7 +176,7 @@ def secao_capturas(lang):
             <button class="p-carousel-next-button" type="button" hidden aria-label="{t("home.carrossel_prox")}">{ICONE_PROX}</button>
           </div>
         </div>
-        <ul class="p-carousel-indicator-list" hidden></ul>
+        <div class="p-carousel-footer"><ul class="p-carousel-indicator-list" hidden></ul></div>
       </div>
     </section>
 
@@ -183,7 +184,7 @@ def secao_capturas(lang):
 
 
 def tag_video(v, idv, classe, descricao_id):
-    webm, mp4, poster, w, h = v
+    webm, mp4, poster, w, h, _ = v
     cls = f"demo-video {classe}".strip()
     return (
         f'        <video id="{idv}" class="{cls}" muted loop playsinline controls preload="none" poster="{poster}" width="{w}" height="{h}" aria-describedby="{descricao_id}">\n'
@@ -198,6 +199,8 @@ def secao_video(lang):
     if not escuro:
         return ""
     claro = midia_video(lang, "-claro")
+    if claro and claro[5] != escuro[5]:
+        claro = None  # a versão clara é de outro idioma que a escura: não mistura
     # Com os dois temas, há dois <video> (o do tema escondido não baixa nada); o js/video.js passa de um para o outro ao trocar o tema.
     videos = tag_video(escuro, "demo", "so-escuro" if claro else "", "video-desc")
     if claro:

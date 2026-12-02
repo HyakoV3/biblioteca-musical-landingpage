@@ -24,6 +24,12 @@
     botao.textContent = tocando ? botao.dataset.pausar : botao.dataset.tocar;
   }
 
+  // Ponto de reprodução a aplicar no vídeo que acabou de ficar à mostra (vale quando os metadados chegarem).
+  function aplicarPendente(ev) {
+    const v = ev.target;
+    if (v.dataset.t) { try { v.currentTime = Number(v.dataset.t); } catch (e) {} delete v.dataset.t; }
+  }
+
   function semBotao() {
     falhou = true;
     botao.hidden = true;
@@ -42,7 +48,9 @@
     if (v.paused) { pausadoPelaPessoa = false; tocar(v); } else { pausadoPelaPessoa = true; v.pause(); }
   });
   videos.forEach((v) => {
-    v.addEventListener("error", semBotao, true); // vale também para falha nos <source>
+    // Falha só conta no vídeo à mostra (o outro tema pode nem ter sido pedido); vale também para falha nos <source>.
+    v.addEventListener("error", (ev) => { if (ev.currentTarget === ativo()) semBotao(); }, true);
+    v.addEventListener("loadedmetadata", aplicarPendente);
     v.addEventListener("play", rotulo);
     v.addEventListener("pause", rotulo);
   });
@@ -57,8 +65,8 @@
     const t = anterior.currentTime;
     anterior.pause();
     if (!falhou) {
-      const aplicar = () => { try { atual.currentTime = t; } catch (e) {} };
-      if (atual.readyState >= 1) aplicar(); else atual.addEventListener("loadedmetadata", aplicar, { once: true });
+      atual.dataset.t = String(t);
+      if (atual.readyState >= 1) aplicarPendente({ target: atual });
       if (tocava) tocar(atual);
     }
     anterior = atual;
