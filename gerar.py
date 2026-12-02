@@ -251,7 +251,7 @@ def main():
         sm += f"  <url>\n    <loc>{SITE}{path}</loc>\n    <lastmod>{ATUALIZADO}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio}</priority>\n  </url>\n"
     sm += "</urlset>\n"
     (RAIZ / "sitemap.xml").write_text(sm, encoding="utf-8")
-    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /baixar/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (RAIZ / "llms.txt").write_text(
         "# Biblioteca Musical\n\n> App gratuito para Android: letra dos hinos com destaque no ritmo (karaokê), partituras por instrumento, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores.\n\n"
         f"Esta página ({SITE}) é a landing do app: recursos, como instalar e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.\n\n"

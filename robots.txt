@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /baixar/
 
 Sitemap: https://bibliotecamusical.app/sitemap.xml
