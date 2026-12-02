@@ -45,7 +45,7 @@ O `gerar.py` monta sozinho o **carrossel de capturas** (clone do Carousel do Pri
 
 **Tema claro e escuro:** cada captura e o vídeo aceitam uma versão clara (`capturas/<idioma>/claro/` e `demo-<idioma>-claro.mp4` na pasta de origem). O CSS mostra a versão do tema atual e, no vídeo, a troca continua do mesmo ponto. Sem as versões claras, o site mostra sempre as escuras (pendência **P1** em [docs/roadmap-pendencias.md](docs/roadmap-pendencias.md)). A imagem de compartilhamento (`og:image`) de cada idioma também sai do `preparar_midia.py`.
 
-Precisa de `ffmpeg` (com libvpx-vp9 e libx264) e `cwebp`. Só o tema escuro, só o pacote de exemplo (hinos de domínio público).
+Precisa de `ffmpeg` (com libvpx-vp9 e libx264), `ffprobe`, `cwebp` e ImageMagick (`convert`, para a `og:image`). O tema claro é opcional (ver **P1**). Só o pacote de exemplo (hinos de domínio público).
 
 ## Medir downloads sem rastreadores
 
