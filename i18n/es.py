@@ -83,7 +83,7 @@ TEXTOS = {
     'home.fonte_backup': 'Antes de cambiar, comparte con el menú de Android las grabaciones que quieras conservar y guárdalas fuera de la app.',
     'site.rodape_aviso': 'Sin vínculo con ninguna iglesia ni institución. Android es una marca de Google LLC.',
     'home.cap_titulo': 'La app por dentro',
-    'home.cap.lista.alt': 'Lista de himnos de la app, en tema oscuro',
+    'home.cap.lista.alt': 'Lista de himnos de la app',
     'home.cap.letra-karaoke.alt': 'Letra del himno con la palabra del momento resaltada al ritmo de la música',
     'home.cap.partitura.alt': 'Partitura del himno en la pantalla de la app',
     'home.cap.afinador.alt': 'Afinador que muestra la nota y si está afinada',

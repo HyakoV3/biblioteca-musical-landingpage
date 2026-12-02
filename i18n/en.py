@@ -83,7 +83,7 @@ TEXTOS = {
     'home.fonte_backup': 'Before switching, use the Android share menu to save the recordings you want to keep outside the app.',
     'site.rodape_aviso': 'Not affiliated with any church or institution. Android is a trademark of Google LLC.',
     'home.cap_titulo': 'Inside the app',
-    'home.cap.lista.alt': 'The app hymn list, in dark theme',
+    'home.cap.lista.alt': 'The app hymn list',
     'home.cap.letra-karaoke.alt': 'Hymn lyrics with the current word highlighted in time with the music',
     'home.cap.partitura.alt': 'Hymn sheet music on the app screen',
     'home.cap.afinador.alt': 'Tuner showing the note and whether it is in tune',
