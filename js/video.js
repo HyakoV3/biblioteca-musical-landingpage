@@ -19,9 +19,16 @@
   videos.forEach((v) => v.removeAttribute("controls"));
   botao.hidden = false;
 
+  // O botão é o "queixo" do card do vídeo: ícone + texto.
+  const ICONE_PAUSAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+  const ICONE_TOCAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
+
   function rotulo() {
     const tocando = !ativo().paused;
-    botao.textContent = tocando ? botao.dataset.pausar : botao.dataset.tocar;
+    botao.innerHTML = tocando ? ICONE_PAUSAR : ICONE_TOCAR; // SVG literal, sem dado externo
+    const texto = document.createElement("span");
+    texto.textContent = tocando ? botao.dataset.pausar : botao.dataset.tocar;
+    botao.appendChild(texto);
   }
 
   // Ponto de reprodução a aplicar no vídeo que acabou de ficar à mostra (vale quando os metadados chegarem).

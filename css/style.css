@@ -189,9 +189,17 @@ html:not(.dark-mode) .tela img.so-claro, html:not(.dark-mode) .video-box video.s
 html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.so-escuro { display: none; }
 
 /* Vídeo de demonstração (js/video.js). */
-.video-box { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
-.video-box video { display: block; width: min(360px, 100%); height: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
-.video-btn { cursor: pointer; font: inherit; font-weight: 600; }
+/* O vídeo e o botão formam um só card, como um monitor: o botão é o "queixo", a borda de baixo, maior que as laterais. */
+.video-box { display: flex; flex-direction: column; width: min(360px, 100%); margin: 24px auto 0; overflow: hidden; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
+.video-box video { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: var(--bg-raised); }
+.video-btn {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 3.5rem; padding: 0 1rem;
+  border: 0; border-top: 1px solid var(--border); border-radius: 0; background: var(--bg-raised); color: var(--text);
+  font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.2s;
+}
+.video-btn:hover { background: rgba(128, 128, 128, 0.14); }
+.video-btn:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
+.video-btn svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--gold); }
 .video-btn[hidden] { display: none; }
 
 /* Ícones inline (Lucide e Simple Icons, via icones/subset.json). Herdam a cor do texto. */
