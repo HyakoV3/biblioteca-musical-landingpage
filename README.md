@@ -12,7 +12,10 @@ index.html                início (pt-BR)        privacidade/index.html     pol�
 en/index.html             início (en)           en/privacy/index.html      política (en)
 es/index.html             início (es)           es/privacidad/index.html   política (es)
 css/style.css, js/theme.js, js/theme-init.js     estilo e toggle de tema (padrão escuro, chave bm:theme)
-assets/                   ícone do app (derivados) e og-image
+js/carousel.js, js/video.js, js/lang.js          carrossel de capturas, vídeo de demonstração e aviso de idioma
+assets/                   ícone do app, og-image por idioma e as mídias (capturas/, video/), com hash no nome
+preparar_midia.py         converte capturas e vídeo para assets/ (ver "Capturas e vídeo")
+docs/                     roadmap-implementadas.md (sumário), roadmap-pendencias.md, roadmap-ideias.md e archive/
 nginx.conf, Dockerfile    servidor (cabeçalhos de segurança, www vai para o domínio raiz)
 robots.txt, sitemap.xml, llms.txt   gerados pelo gerar.py
 ```
@@ -34,13 +37,15 @@ O CI roda o `gerar.py` e falha se o HTML versionado não bate com o gerado: semp
 As imagens e o vídeo vêm de uma pasta de trabalho (fora do repositório) e passam pelo `preparar_midia.py`, que gera WebP em 3 larguras (360, 540 e 720 px), o vídeo em WebM e MP4 leves e o poster, **com um hash do conteúdo no nome**. O nginx manda cache de 1 ano para eles (`immutable`); trocar uma imagem muda o nome, então ninguém fica com a antiga.
 
 ```bash
-python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/*.png e video/demo-<idioma>.mp4
+python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/[claro/]*.png e video/demo-<idioma>[-claro].mp4
 python3 gerar.py
 ```
 
-O `gerar.py` monta sozinho a **faixa de capturas** (rolagem horizontal, todas com `loading="lazy"` (a faixa fica abaixo do topo) e `srcset` 360/540/720) e a **seção do vídeo** quando os arquivos existem em `assets/`; sem os arquivos, essas seções não aparecem. O que faltar num idioma é completado com o do português (o texto alternativo continua no idioma da página). Os textos ficam em `home.cap.*` e `home.video_*`. O vídeo (`js/video.js`) é mudo e em loop, só começa ao entrar na tela, **não toca sozinho com `prefers-reduced-motion`** e tem sempre um botão de pausa; sem JavaScript, fica com os controles do navegador.
+O `gerar.py` monta sozinho o **carrossel de capturas** (clone do Carousel do PrimeVue v4, classes `p-carousel-*`: setas, indicadores, circular, autoplay de 4 s; `loading="lazy"` e `srcset` 360/540/720; sem JavaScript vira uma faixa com rolagem horizontal) e a **seção do vídeo** quando os arquivos existem em `assets/`; sem os arquivos, essas seções não aparecem. O que faltar num idioma é completado com o do português. Os textos ficam em `home.cap.*`, `home.carrossel_*` e `home.video_*`. O carrossel (`js/carousel.js`) pausa com o mouse ou o foco dentro, com a aba oculta ou fora da tela, tem botão de pausa e **não gira sozinho com `prefers-reduced-motion`**. O vídeo (`js/video.js`) é mudo e em loop, só começa ao entrar na tela, também respeita `prefers-reduced-motion` e tem sempre um botão de pausa; sem JavaScript, fica com os controles do navegador.
 
-Precisa de `ffmpeg` (com libvpx-vp9 e libx264) e `cwebp`. Só o tema escuro, só o pacote de exemplo (hinos de domínio público).
+**Tema claro e escuro:** cada captura e o vídeo aceitam uma versão clara (`capturas/<idioma>/claro/` e `demo-<idioma>-claro.mp4` na pasta de origem). O CSS mostra a versão do tema atual e, no vídeo, a troca continua do mesmo ponto. Sem as versões claras, o site mostra sempre as escuras (pendência **P1** em [docs/roadmap-pendencias.md](docs/roadmap-pendencias.md)). A imagem de compartilhamento (`og:image`) de cada idioma também sai do `preparar_midia.py`.
+
+Precisa de `ffmpeg` (com libvpx-vp9 e libx264), `ffprobe`, `cwebp` e ImageMagick (`convert`, para a `og:image`). O tema claro é opcional (ver **P1**). Só o pacote de exemplo (hinos de domínio público).
 
 ## Medir downloads sem rastreadores
 
@@ -57,7 +62,7 @@ docker build -t bibliotecamusical-landing . && docker run --rm -p 8080:80 biblio
 
 ## Deploy
 
-Imagem do `Dockerfile` (nginx), publicada por uma plataforma de deploy a partir deste repositório. O `docker-compose.yml` é o ponto de entrada do deploy (um serviço `nginx`, porta 80); os labels do proxy e a rede ficam por conta da plataforma.
+Imagem do `Dockerfile` (nginx), publicada por uma plataforma de deploy (Dokploy) a partir deste repositório. O **deploy é automático**: um webhook do GitHub (evento `push`) avisa o Dokploy a cada push; o endereço do webhook tem um token e fica só na configuração do webhook, **nunca neste repositório** (público). Se um merge não publicar, veja as entregas em *Settings → Webhooks*. O `docker-compose.yml` é o ponto de entrada do deploy (um serviço `nginx`, porta 80); os labels do proxy e a rede ficam por conta da plataforma.
 
 1. Domínios: `bibliotecamusical.app` e `www.bibliotecamusical.app`, com certificado TLS válido. O `.app` é **HSTS preloaded**: só abre por HTTPS, então confira o certificado antes de divulgar.
 2. O `www` é redirecionado para o domínio raiz pelo próprio `nginx.conf`.
@@ -70,6 +75,10 @@ Os detalhes da infraestrutura (onde roda, DNS, acessos) **não ficam neste repos
 Mesmo padrão do app: um dicionário por idioma em `i18n/` (`pt.py` é a referência, `en.py` e `es.py`), chaves por área (`site.*`, `home.*`, `politica.*`) e parâmetros `{entre chaves}` preservados na tradução. `python3 verificar_traducoes.py` confere que os três têm as mesmas chaves e os mesmos parâmetros (o CI também). O site **não redireciona sozinho** (o Google desaconselha o redirecionamento automático por idioma): se o idioma do aparelho é um dos três e difere do da página, aparece um **aviso** que a pessoa aceita ou fecha; a escolha no seletor ou no aviso fica salva (`bm:lang`, e `bm:lang-aviso` quando fecha o aviso).
 
 Para **adicionar um idioma**: copie `i18n/pt.py` para `i18n/<codigo>.py`, traduza só os valores, registre o código em `CAMINHOS`, `LANG_HTML` e `OG_LOCALE` do `gerar.py` e rode `python3 gerar.py`.
+
+## Roadmap
+
+O que foi feito, o que falta e as ideias ficam em `docs/`: [roadmap-implementadas.md](docs/roadmap-implementadas.md) (sumário do histórico), [roadmap-pendencias.md](docs/roadmap-pendencias.md) e [roadmap-ideias.md](docs/roadmap-ideias.md). O que foi superado vai para `docs/archive/`.
 
 ## Contato
 
