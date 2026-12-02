@@ -116,3 +116,16 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
   body, .theme-toggle { transition: none; }
 }
 .centro { text-align: center; }
+
+/* Aviso de idioma (js/lang.js): uma faixa discreta no topo, sem redirecionar. */
+.lang-aviso {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 10px 16px; background: var(--bg-raised); border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+.lang-aviso a { font-weight: 600; }
+.lang-aviso-fechar {
+  min-width: 2.5rem; min-height: 2.5rem; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: var(--text-dim); font-size: 1.4rem; line-height: 1; cursor: pointer;
+}
+.lang-aviso-fechar:hover { background: rgba(128, 128, 128, 0.15); color: var(--text); }

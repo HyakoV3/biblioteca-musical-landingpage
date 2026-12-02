@@ -49,7 +49,7 @@ Os detalhes da infraestrutura (onde roda, DNS, acessos) **não ficam neste repos
 
 ## Idiomas (i18n)
 
-Mesmo padrão do app: um dicionário por idioma em `i18n/` (`pt.py` é a referência, `en.py` e `es.py`), chaves por área (`site.*`, `home.*`, `politica.*`) e parâmetros `{entre chaves}` preservados na tradução. `python3 verificar_traducoes.py` confere que os três têm as mesmas chaves e os mesmos parâmetros (o CI também). O idioma inicial segue o do aparelho (só a versão em português redireciona, uma vez) e a escolha no seletor fica salva (`bm:lang`).
+Mesmo padrão do app: um dicionário por idioma em `i18n/` (`pt.py` é a referência, `en.py` e `es.py`), chaves por área (`site.*`, `home.*`, `politica.*`) e parâmetros `{entre chaves}` preservados na tradução. `python3 verificar_traducoes.py` confere que os três têm as mesmas chaves e os mesmos parâmetros (o CI também). O site **não redireciona sozinho** (o Google desaconselha o redirecionamento automático por idioma): se o idioma do aparelho é um dos três e difere do da página, aparece um **aviso** que a pessoa aceita ou fecha; a escolha no seletor ou no aviso fica salva (`bm:lang`, e `bm:lang-aviso` quando fecha o aviso).
 
 Para **adicionar um idioma**: copie `i18n/pt.py` para `i18n/<codigo>.py`, traduza só os valores, registre o código em `CAMINHOS`, `LANG_HTML` e `OG_LOCALE` do `gerar.py` e rode `python3 gerar.py`.
 

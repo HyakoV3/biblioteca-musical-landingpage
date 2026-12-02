@@ -68,7 +68,7 @@ def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):
     hreflangs = "\n".join(f'  <link rel="alternate" hreflang="{LANG_HTML[l]}" href="{SITE}{outras[l]}">' for l in ("pt", "en", "es"))
     hreflangs += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{outras["pt"]}">'
     return f'''<!DOCTYPE html>
-<html lang="{LANG_HTML[lang]}" data-rotulo-claro="{escape(tr(lang, "site.tema_claro"))}" data-rotulo-escuro="{escape(tr(lang, "site.tema_escuro"))}" data-lang-pt="{outras["pt"]}" data-lang-en="{outras["en"]}" data-lang-es="{outras["es"]}">
+<html lang="{LANG_HTML[lang]}" data-rotulo-claro="{escape(tr(lang, "site.tema_claro"))}" data-rotulo-escuro="{escape(tr(lang, "site.tema_escuro"))}" data-lang-pt="{outras["pt"]}" data-lang-en="{outras["en"]}" data-lang-es="{outras["es"]}" data-sugestao-pt="{escape(tr(lang, "site.sugestao.pt"))}" data-sugestao-en="{escape(tr(lang, "site.sugestao.en"))}" data-sugestao-es="{escape(tr(lang, "site.sugestao.es"))}" data-sugestao-fechar="{escape(tr(lang, "site.sugestao_fechar"))}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">

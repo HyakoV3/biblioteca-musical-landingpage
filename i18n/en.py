@@ -1,6 +1,10 @@
 # Textos do site em inglês. As chaves são as mesmas nos três idiomas (python3 verificar_traducoes.py confere); só os valores mudam.
 # Os trechos {entre chaves} (por exemplo {email}) são preenchidos pelo gerar.py: mantenha-os no texto traduzido.
 TEXTOS = {
+    'site.sugestao.pt': 'Ler esta página em português',
+    'site.sugestao.en': 'Read this page in English',
+    'site.sugestao.es': 'Leer esta página en español',
+    'site.sugestao_fechar': 'Dismiss language notice',
     'site.nome': 'Music Library',
     'site.titulo': 'Music Library: hymnal with lyrics, sheet music, tuner and metronome',
     'site.descricao': 'Free Android app: hymn lyrics with rhythm highlighting, sheet music per instrument, tuner, metronome and recorder. No ads, no account, no trackers.',
