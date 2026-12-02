@@ -102,7 +102,12 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .prose li { margin: 0.4em 0; }
 .prose code { background: var(--bg-raised); border: 1px solid var(--border); border-radius: 4px; padding: 0.1em 0.4em; font-size: 0.9em; }
 
-.footer { max-width: var(--max-width); margin: 0 auto; padding: 28px 16px 48px; border-top: 1px solid var(--border); color: var(--text-dim); font-size: 0.9rem; display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; }
+.footer {
+  max-width: var(--max-width); margin: 0 auto; padding: 28px 16px 48px; border-top: 1px solid var(--border);
+  color: var(--text-dim); font-size: 0.9rem; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center;
+}
+.footer-aviso { margin: 0; max-width: 62ch; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; }
 
 @media (max-width: 520px) {
   .topbar { flex-wrap: wrap; }
