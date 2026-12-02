@@ -100,4 +100,5 @@ TEXTOS = {
     'home.video_desc': 'The video, with no sound, shows the hymn list, opening a hymn, the lyrics with the karaoke highlight following the music, and the sheet music tab.',
     'home.video_pausar': 'Pause the video',
     'home.video_tocar': 'Play the video',
+    'site.og_alt': 'Three screens of the Music Library app: the hymn list, the lyrics with the current word highlighted, and the sheet music.',
 }

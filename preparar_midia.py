@@ -11,10 +11,13 @@ Saída (versionada, o deploy não tem build):
   assets/capturas/<idioma>/<NN>-<nome>.<hash>-<largura>.webp   larguras 360, 540 e 720 (srcset)
   assets/video/demo-<idioma>.<hash>.webm e .mp4, e o poster demo-<idioma>.<hash>-<largura>x<altura>.webp (o gerar.py lê o tamanho do nome)
 
+Também gera a imagem de compartilhamento (og:image, 1200x630) de cada idioma, com as três primeiras capturas:
+  assets/og-<idioma>.<hash>.jpg
+
 O hash entra no nome para o nginx poder mandar cache de 1 ano (immutable). Ele cobre o arquivo de origem **e** os parâmetros
 de conversão (larguras, qualidade, fps): mudar qualquer um muda o nome. Tudo é gerado numa pasta temporária e só então troca
 os arquivos antigos; se uma conversão falhar, nada em assets/ é alterado. Arquivos antigos de um idioma que não fazem parte do
-novo conjunto são apagados. Depois, rode python3 gerar.py. Precisa de ffmpeg (libvpx-vp9 e libx264), ffprobe e cwebp.
+novo conjunto são apagados. Depois, rode python3 gerar.py. Precisa de ffmpeg (libvpx-vp9 e libx264), ffprobe, cwebp e ImageMagick (convert).
 """
 import hashlib
 import re
@@ -100,6 +103,30 @@ def capturas(origem, tmp):
     return n
 
 
+def og_imagens(origem, tmp):
+    """og:image de cada idioma: as três primeiras capturas lado a lado (cortadas embaixo) sobre o fundo do tema escuro."""
+    n = 0
+    for lang in IDIOMAS:
+        pngs = sorted((origem / "capturas" / lang).glob("*.png"))[:3]
+        if len(pngs) < 3:
+            continue
+        h = hashlib.sha256(b"".join(p.read_bytes() for p in pngs) + b"og-1200x630").hexdigest()[:8]
+        saida = tmp / f"og-{lang}.{h}.jpg"
+        comando = ["convert", "-size", "1200x630", "xc:#0b1220"]
+        for i, png in enumerate(pngs):
+            # 340 px de largura, cantos arredondados; o celular passa da borda de baixo (corte), o que dá a ideia de tela cheia.
+            comando += ["(", str(png), "-resize", "340x", "-alpha", "set", "(", "+clone", "-alpha", "extract", "-draw",
+                        "fill black polygon 0,0 0,24 24,0 fill white circle 24,24 24,0 fill black polygon 0,604 0,580 24,604 fill white circle 24,580 24,604",
+                        "(", "+clone", "-flip", ")", "-compose", "Multiply", "-composite", "(", "+clone", "-flop", ")", "-compose", "Multiply", "-composite", ")",
+                        "-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
+                        "-gravity", "NorthWest", "-geometry", f"+{60 + i * 370}+26", "-compose", "over", "-composite"]
+        comando += ["-quality", "85", "-strip", str(saida)]
+        rodar(*comando)
+        trocar(RAIZ / "assets", [saida], f"og-{lang}.*.jpg")
+        n += 1
+    return n
+
+
 def videos(origem, tmp):
     n = 0
     for lang in IDIOMAS:
@@ -110,6 +137,9 @@ def videos(origem, tmp):
         if mp4.stat().st_size == 0:
             falhar(f"arquivo vazio: {mp4}")
         h = hash_de(mp4)
+        if len(list((RAIZ / "assets" / "video").glob(f"demo-{lang}.{h}*"))) == 3:
+            n += 1  # já convertido com esta origem e estes parâmetros: o WebM não sai idêntico a cada execução, então não refaz
+            continue
         base = tmp / f"demo-{lang}.{h}"
         filtro = f"scale={LARGURA_VIDEO}:-2,fps={FPS}"  # -2: altura par; sem áudio (-an)
         rodar("ffmpeg", "-y", "-i", mp4, "-an", "-vf", filtro, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", CRF_VP9, "-row-mt", "1", f"{base}.webm")
@@ -131,7 +161,7 @@ def videos(origem, tmp):
 def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
-    for programa in ("ffmpeg", "ffprobe", "cwebp"):
+    for programa in ("ffmpeg", "ffprobe", "cwebp", "convert"):
         if not shutil.which(programa):
             falhar(f"{programa} não está instalado (veja o topo deste arquivo)")
     origem = Path(sys.argv[1])
@@ -139,10 +169,10 @@ def main():
         falhar(f"pasta não encontrada: {origem}")
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
-        c, v = capturas(origem, tmp), videos(origem, tmp)
+        c, v, o = capturas(origem, tmp), videos(origem, tmp), og_imagens(origem, tmp)
     if not (c or v):
         falhar("nada encontrado: esperava capturas/<idioma>/*.png ou video/demo-<idioma>.mp4")
-    print(f"{c} imagens e {v} vídeos gerados em assets/. Rode python3 gerar.py.")
+    print(f"{c} imagens, {o} imagens de compartilhamento e {v} vídeos gerados em assets/. Rode python3 gerar.py.")
 
 
 if __name__ == "__main__":
