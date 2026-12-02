@@ -9,7 +9,7 @@ A pasta de origem tem (as pastas de idioma e o vídeo são opcionais, o que falt
 
 Saída (versionada, o deploy não tem build):
   assets/capturas/<idioma>/<NN>-<nome>.<hash>-<largura>.webp   larguras 360, 540 e 720 (srcset)
-  assets/video/demo-<idioma>.<hash>.webm, .mp4 e .jpg/.webp do poster
+  assets/video/demo-<idioma>.<hash>.webm e .mp4, e o poster demo-<idioma>.<hash>-<largura>x<altura>.webp (o gerar.py lê o tamanho do nome)
 
 O hash entra no nome para o nginx poder mandar cache de 1 ano: trocar uma imagem muda o nome. Arquivos antigos do mesmo
 nome-base são apagados. Depois, rode python3 gerar.py. Precisa de ffmpeg (libvpx-vp9 e libx264) e cwebp.
@@ -27,6 +27,16 @@ LARGURA_VIDEO = 360  # o celular da página é pequeno: 360 px de largura bastam
 
 def hash_de(caminho):
     return hashlib.sha256(caminho.read_bytes()).hexdigest()[:8]
+
+
+def tamanho_reduzido(video):
+    """Largura e altura do vídeo depois do scale=360:-2 (altura par), para o <video> reservar o espaço certo."""
+    saida = subprocess.run(
+        ["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(video)],
+        check=True, capture_output=True, text=True,
+    ).stdout.strip()
+    w, h = (int(x) for x in saida.split(",")[:2])
+    return LARGURA_VIDEO, 2 * round(h * LARGURA_VIDEO / w / 2)
 
 
 def rodar(*args):
@@ -64,12 +74,13 @@ def videos(origem):
         h = hash_de(mp4)
         base = destino / f"demo-{lang}.{h}"
         escala = f"scale={LARGURA_VIDEO}:-2"
+        largura, altura = tamanho_reduzido(mp4)
         # Sem áudio (-an), 24 fps, para o arquivo ficar pequeno.
         rodar("ffmpeg", "-y", "-i", mp4, "-an", "-vf", f"{escala},fps=24", "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", "38", "-row-mt", "1", f"{base}.webm")
         rodar("ffmpeg", "-y", "-i", mp4, "-an", "-vf", f"{escala},fps=24", "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{base}.mp4")
         quadro = destino / "_poster.png"
         rodar("ffmpeg", "-y", "-ss", "1", "-i", mp4, "-frames:v", "1", "-vf", escala, quadro)
-        rodar("cwebp", "-q", "80", quadro, "-o", f"{base}.webp")
+        rodar("cwebp", "-q", "80", quadro, "-o", f"{destino}/demo-{lang}.{h}-{largura}x{altura}.webp")
         quadro.unlink()
         n += 1
     return n

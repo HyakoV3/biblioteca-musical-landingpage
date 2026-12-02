@@ -8,6 +8,7 @@ Os textos ficam em i18n/pt.py (referência), i18n/en.py e i18n/es.py, com as mes
 confere). Para mudar um texto, edite as três e rode o gerar.py. Sem dependências além do Python 3.
 """
 import json
+import re
 from html import escape
 from pathlib import Path
 
@@ -86,6 +87,81 @@ def json_ld(lang):
     return json.dumps(dados, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
 
+CAPTURAS = ("lista", "letra-karaoke", "partitura", "afinador", "metronomo", "gravador")  # a ordem da faixa (a primeira é a do topo)
+
+
+def midia_capturas(lang):
+    """As capturas do idioma (assets/capturas/<lang>/, geradas pelo preparar_midia.py): [(nome, {largura: caminho})] na ordem da faixa.
+    Se o idioma ainda não tem capturas, usa as do português (o texto alternativo continua no idioma da página)."""
+    for origem in (lang, "pt"):
+        achadas = {}
+        for arq in sorted((RAIZ / "assets" / "capturas" / origem).glob("*.webp")):
+            m = re.fullmatch(r"(\d+)-([a-z-]+)\.[0-9a-f]{8}-(\d+)", arq.stem)
+            if m:
+                achadas.setdefault(m.group(2), {})[int(m.group(3))] = f"/assets/capturas/{origem}/{arq.name}"
+        if achadas:
+            return [(n, achadas[n]) for n in CAPTURAS if n in achadas]
+    return []
+
+
+def midia_video(lang):
+    """(webm, mp4, poster, largura, altura) do vídeo do idioma (ou do português), ou None se ainda não há vídeo."""
+    for origem in (lang, "pt"):
+        pasta = RAIZ / "assets" / "video"
+        for poster in sorted(pasta.glob(f"demo-{origem}.*.webp")):
+            m = re.fullmatch(rf"demo-{origem}\.([0-9a-f]{{8}})-(\d+)x(\d+)", poster.stem)
+            if not m:
+                continue
+            base = f"/assets/video/demo-{origem}.{m.group(1)}"
+            if (pasta / f"demo-{origem}.{m.group(1)}.mp4").is_file() and (pasta / f"demo-{origem}.{m.group(1)}.webm").is_file():
+                return f"{base}.webm", f"{base}.mp4", f"/assets/video/{poster.name}", int(m.group(2)), int(m.group(3))
+    return None
+
+
+def secao_capturas(lang):
+    caps = midia_capturas(lang)
+    if not caps:
+        return ""
+    figuras = []
+    for i, (nome, tamanhos) in enumerate(caps):
+        larguras = sorted(tamanhos)
+        srcset = ", ".join(f"{tamanhos[w]} {w}w" for w in larguras)
+        # A do topo é candidata a LCP: sem lazy e com prioridade. As de baixo carregam sob demanda.
+        carga = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        figuras.append(
+            f'        <figure class="tela"><img src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="(max-width: 520px) 60vw, 240px" '
+            f'width="360" height="640" {carga} decoding="async" alt="{escape(tr(lang, f"home.cap.{nome}.alt"))}"></figure>'
+        )
+    return f'''    <section class="section" aria-labelledby="telas-titulo">
+      <h2 id="telas-titulo">{escape(tr(lang, "home.cap_titulo"))}</h2>
+      <div class="faixa" role="region" aria-label="{escape(tr(lang, "home.cap_titulo"))}" tabindex="0">
+{chr(10).join(figuras)}
+      </div>
+    </section>
+
+'''
+
+
+def secao_video(lang):
+    v = midia_video(lang)
+    if not v:
+        return ""
+    webm, mp4, poster, w, h = v
+    return f'''    <section class="section" aria-labelledby="video-titulo">
+      <h2 id="video-titulo">{escape(tr(lang, "home.video_titulo"))}</h2>
+      <div class="video-box">
+        <video id="demo" muted loop playsinline controls preload="none" poster="{poster}" width="{w}" height="{h}" aria-describedby="video-desc">
+          <source src="{webm}" type="video/webm">
+          <source src="{mp4}" type="video/mp4">
+        </video>
+        <button id="video-btn" class="btn video-btn" type="button" hidden data-pausar="{escape(tr(lang, "home.video_pausar"))}" data-tocar="{escape(tr(lang, "home.video_tocar"))}">{escape(tr(lang, "home.video_tocar"))}</button>
+      </div>
+      <p id="video-desc" class="hero-sub centro">{escape(tr(lang, "home.video_desc"))}</p>
+    </section>
+
+'''
+
+
 def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):
     hreflangs = "\n".join(f'  <link rel="alternate" hreflang="{LANG_HTML[l]}" href="{SITE}{outras[l]}">' for l in ("pt", "en", "es"))
     hreflangs += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{outras["pt"]}">'
@@ -145,7 +221,8 @@ def topo(lang, outras, home_path):
 '''
 
 
-def rodape(lang):
+def rodape(lang, com_video=False):
+    extra = '  <script src="/js/video.js"></script>\n' if com_video else ""
     return f'''  <footer class="footer">
     <span>{escape(tr(lang, "site.rodape_dev"))} {escape(tr(lang, "site.rodape_aviso"))}</span>
     <a href="{CAMINHOS[lang][1]}">{escape(tr(lang, "site.nav_privacidade"))}</a>
@@ -154,7 +231,7 @@ def rodape(lang):
   </footer>
 
   <script src="/js/theme.js"></script>
-</body>
+{extra}</body>
 </html>
 '''
 
@@ -187,7 +264,7 @@ def pagina_inicial(lang):
       </ul>
     </section>
 
-    <section id="recursos" class="section">
+{secao_capturas(lang)}{secao_video(lang)}    <section id="recursos" class="section">
       <h2>{escape(tr(lang, "home.rec_titulo"))}</h2>
       <div class="grid">
 {cards}
@@ -222,7 +299,7 @@ def pagina_inicial(lang):
   </main>
 
 '''
-        + rodape(lang)
+        + rodape(lang, com_video=bool(midia_video(lang)))
     )
 
 

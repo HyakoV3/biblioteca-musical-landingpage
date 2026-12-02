@@ -38,6 +38,8 @@ python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/*.png e
 python3 gerar.py
 ```
 
+O `gerar.py` monta sozinho a **faixa de capturas** (rolagem horizontal, a primeira sem lazy e com `fetchpriority="high"`, `srcset` 360/540/720) e a **seção do vídeo** quando os arquivos existem em `assets/`; sem os arquivos, essas seções não aparecem. Se um idioma não tem capturas ou vídeo, usa os do português (o texto alternativo continua no idioma da página). Os textos ficam em `home.cap.*` e `home.video_*`. O vídeo (`js/video.js`) é mudo e em loop, só começa ao entrar na tela, **não toca sozinho com `prefers-reduced-motion`** e tem sempre um botão de pausa; sem JavaScript, fica com os controles do navegador.
+
 Precisa de `ffmpeg` (com libvpx-vp9 e libx264) e `cwebp`. Só o tema escuro, só o pacote de exemplo (hinos de domínio público).
 
 ## Medir downloads sem rastreadores
