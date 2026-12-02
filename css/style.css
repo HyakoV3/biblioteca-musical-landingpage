@@ -90,7 +90,6 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .card h3 { font-size: 1rem; color: var(--gold); }
 .card p { color: var(--text-dim); margin: 0; font-size: 0.95rem; }
 
-
 .steps { max-width: 62ch; margin: 24px auto 0; padding-left: 1.2rem; color: var(--text-dim); }
 .steps li { margin: 0.5em 0; }
 
