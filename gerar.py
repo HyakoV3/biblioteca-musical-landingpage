@@ -37,6 +37,23 @@ def carregar():
 
 DIC = carregar()
 
+# Ícones: o subset do Iconify versionado em icones/subset.json (atualizado à mão por icones/atualizar_subset.py). Sem CDN e sem rede aqui:
+# cada ícone vira um <svg> inline na página. Licenças: Lucide (ISC) e Simple Icons (CC0); ver o README.
+SUBSET = json.loads((RAIZ / "icones" / "subset.json").read_text(encoding="utf-8"))
+
+
+def icone(conjunto, nome, classe="icone"):
+    """SVG inline de um ícone do subset. Decorativo (aria-hidden): o texto ao lado é quem nomeia."""
+    c = SUBSET[conjunto]
+    i = c["icons"][nome]
+    w, h = i.get("width", c["width"]), i.get("height", c["height"])
+    return (f'<svg class="{classe}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="1.25em" height="1.25em" '
+            f'aria-hidden="true" focusable="false">{i["body"]}</svg>')
+
+
+# Um ícone para cada cartão de recurso (home.rec.N), na ordem dos cartões.
+ICONES_RECURSOS = ("mic-vocal", "music", "audio-lines", "audio-waveform", "metronome", "circle-dot")
+
 
 def tr(lang, chave, **params):
     """Texto de uma chave no idioma, com os {parametros} preenchidos (o e-mail de contato sempre vai como {email})."""
@@ -298,7 +315,7 @@ def rodape(lang, com_video=False, com_carrossel=False):
     <p class="footer-aviso">{escape(tr(lang, "site.rodape_dev"))} {escape(tr(lang, "site.rodape_aviso"))}</p>
     <nav class="footer-links" aria-label="{escape(tr(lang, "site.rodape_links"))}">
       <a href="{CAMINHOS[lang][1]}">{escape(tr(lang, "site.nav_privacidade"))}</a>
-      <a href="{GITHUB}">GitHub</a>
+      <a href="{GITHUB}">{icone("simple-icons", "github", "icone icone-link")}GitHub</a>
       <a href="mailto:{EMAIL}">{escape(tr(lang, "site.rodape_contato"))}: {EMAIL}</a>
     </nav>
   </footer>
@@ -313,7 +330,7 @@ def pagina_inicial(lang):
     home, _ = CAMINHOS[lang]
     outras = {l: CAMINHOS[l][0] for l in CAMINHOS}
     cards = "\n".join(
-        f'        <article class="card">\n          <h3>{escape(tr(lang, f"home.rec.{i}.titulo"))}</h3>\n          <p>{escape(tr(lang, f"home.rec.{i}.texto"))}</p>\n        </article>'
+        f'        <article class="card">\n          <span class="card-icone">{icone("lucide", ICONES_RECURSOS[i - 1], "icone")}</span>\n          <h3>{escape(tr(lang, f"home.rec.{i}.titulo"))}</h3>\n          <p>{escape(tr(lang, f"home.rec.{i}.texto"))}</p>\n        </article>'
         for i in range(1, contar("home.rec.{}.titulo") + 1)
     )
     provas = "\n".join(f"        <li>{escape(p)}</li>" for p in numerados(lang, "home.prova"))
@@ -354,7 +371,7 @@ def pagina_inicial(lang):
       <ol class="steps">
 {passos}
       </ol>
-      <div class="cta"><a class="btn primary" href="{BAIXAR}">{escape(tr(lang, "home.baixar_btn"))}</a></div>
+      <div class="cta"><a class="btn primary" href="{BAIXAR}">{icone("simple-icons", "github", "icone icone-btn")}{escape(tr(lang, "home.baixar_btn"))}</a></div>
       <aside class="aviso-fonte" aria-labelledby="fonte-titulo">
         <h3 id="fonte-titulo">{escape(tr(lang, "home.fonte_titulo"))}</h3>
         <p>{escape(tr(lang, "home.fonte_texto"))}</p>

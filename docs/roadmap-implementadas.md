@@ -1,12 +1,12 @@
-# Roadmap: implementadas (I1–I13)
+# Roadmap: implementadas (I1–I13, I19)
 
 > **Implementada** = saiu do papel, está na `main` e foi testada. Este arquivo é o **sumário do histórico**: o que sobrou de pendência de cada item está em [roadmap-pendencias.md](./roadmap-pendencias.md), e o que ainda é ideia sem decisão em [roadmap-ideias.md](./roadmap-ideias.md). A proposta que originou tudo, já arquivada, está em [archive/proposta-melhorias.md](./archive/proposta-melhorias.md).
 >
-> O número é a identidade do item, não a ordem: nada é renumerado ao mudar de arquivo. Uma ideia nova entra como **I14 ou mais** em `roadmap-ideias.md`.
+> O número é a identidade do item, não a ordem: nada é renumerado ao mudar de arquivo. Uma ideia nova entra como **I20 ou mais** (I14 a I18 estão em `roadmap-ideias.md`) em `roadmap-ideias.md`.
 >
 > ⚠️ **Estar aqui não quer dizer "está no ar".** O deploy é automático (webhook do Dokploy a cada push na `main`), mas confira sempre o site depois do merge.
 
-Feito em 2026-12-02, em onze PRs (#1 a #11) mais uma configuração fora do código (I12).
+Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do código (I12).
 
 | # | O que foi | PR | Estado | O que sobrou |
 |---|---|---|---|---|
@@ -23,11 +23,13 @@ Feito em 2026-12-02, em onze PRs (#1 a #11) mais uma configuração fora do cód
 | **I11** | Seção "Partituras nos tons dos instrumentos" removida (informação demais); o cartão "Partitura por instrumento" continua citando os tons | #10 | ✅ no ar | — |
 | **I12** | Deploy automático: webhook do GitHub (evento `push`) para o Dokploy. O endereço tem um token e fica **só** na configuração do webhook, nunca em arquivo do repositório (público) | fora do código | ✅ ping 200 | — |
 | **I13** | Código do **tema claro** nas capturas e no vídeo: o CSS mostra a versão do tema atual (`html.dark-mode`); o vídeo troca no mesmo ponto; a versão clara só vale se vier do mesmo idioma da escura; sem os arquivos claros mostra as escuras | #9 | ✅ código no ar, 🚧 sem os arquivos claros | **P1** |
+| **I19** | Ícones do Iconify **sem CDN**: `icones/subset.json` local (7 ícones: Lucide para os seis cartões de recurso e o logo do GitHub do Simple Icons), embutidos como SVG inline pelo `gerar.py`; `icones/atualizar_subset.py` atualiza o subset à mão. Nenhuma requisição externa | #13 | ✅ no ar | Selo oficial da Play → **P2** |
 
 ## Como foi decidido (resumo das escolhas que não estão óbvias no código)
 
 - **Vídeo próprio, não YouTube.** Um iframe do YouTube carrega recursos do Google na página e contraria "sem rastreadores" e a CSP `default-src 'self'`. O YouTube vai existir de qualquer jeito (o vídeo de prévia da Play só aceita URL do YouTube), e o site só ganha um **link simples** → **P4**.
 - **Os dois temas (revertendo a recomendação inicial de só escuro).** O dono pediu que as capturas e o vídeo acompanhem o botão de tema.
 - **Carrossel com autoplay (revertendo "faixa estática, sem rotação").** Pedido do dono; o custo de acessibilidade é pago com a pausa por mouse/foco, o botão de pausa e `prefers-reduced-motion`.
+- **Ícones: sem logo da Play nem da App Store.** O logo da Play só entra como o selo oficial, quando o app for publicado (P2); não há app para iOS, então um ícone da App Store prometeria o que não existe.
 - **Mídia no repositório, não no GitHub em tempo real.** A página promete "sem rastreadores" e tem CSP restrita; carregar de `raw.githubusercontent.com` faria o navegador de cada visitante falar com o GitHub.
 - **A Play re-assina o app** (App Signing), então o APK do GitHub e a versão da Play não se atualizam um pelo outro. O texto do aviso vem do `release.yml` e do `apk-de-teste.md` do app.
