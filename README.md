@@ -29,6 +29,21 @@ O CI roda o `gerar.py` e falha se o HTML versionado não bate com o gerado: semp
 
 **A política de privacidade precisa continuar verdadeira.** Se o app passar a coletar ou enviar qualquer dado, ou a pedir outra permissão, atualize a política (e a data `ATUALIZADO`) **antes** de lançar a versão. Os fatos dela vêm do `AndroidManifest.xml` e de `src-tauri/capabilities/default.json` do repositório do app.
 
+## Capturas e vídeo
+
+As imagens e o vídeo vêm de uma pasta de trabalho (fora do repositório) e passam pelo `preparar_midia.py`, que gera WebP em 3 larguras (360, 540 e 720 px), o vídeo em WebM e MP4 leves e o poster, **com um hash do conteúdo no nome**. O nginx manda cache de 1 ano para eles (`immutable`); trocar uma imagem muda o nome, então ninguém fica com a antiga.
+
+```bash
+python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/*.png e video/demo-<idioma>.mp4
+python3 gerar.py
+```
+
+Precisa de `ffmpeg` (com libvpx-vp9 e libx264) e `cwebp`. Só o tema escuro, só o pacote de exemplo (hinos de domínio público).
+
+## Medir downloads sem rastreadores
+
+Os botões de download apontam para `/baixar/github`, que o nginx redireciona (302) para os releases. O clique aparece no log do nginx, e o GoAccess conta sem JavaScript de análise. O `/baixar/` está no `Disallow` do `robots.txt`.
+
 ## Rodar local
 
 ```bash
