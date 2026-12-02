@@ -167,7 +167,9 @@ def secao_video(lang):
 def imagem_og(lang):
     """A imagem de compartilhamento do idioma (assets/og-<lang>.<hash>.jpg, feita pelo preparar_midia.py com capturas reais);
     sem ela, a og-image.jpg de antes. Só a de capturas leva tamanho e texto alternativo."""
-    achadas = sorted((RAIZ / "assets").glob(f"og-{lang}.*.jpg"), key=lambda a: a.stat().st_mtime)
+    achadas = sorted((RAIZ / "assets").glob(f"og-{lang}.*.jpg"))
+    if len(achadas) > 1:  # adivinhar pelo mtime não é determinístico (o git não o preserva)
+        raise SystemExit(f"erro: mais de um og-{lang}.*.jpg em assets/: {[a.name for a in achadas]}. Apague os antigos.")
     if not achadas:
         return {"caminho": "/assets/og-image.jpg", "extra": ""}
     extra = (
@@ -175,7 +177,7 @@ def imagem_og(lang):
         f'  <meta property="og:image:alt" content="{escape(tr(lang, "site.og_alt"))}">\n'
         f'  <meta name="twitter:image:alt" content="{escape(tr(lang, "site.og_alt"))}">\n'
     )
-    return {"caminho": f"/assets/{achadas[-1].name}", "extra": extra}
+    return {"caminho": f"/assets/{achadas[0].name}", "extra": extra}
 
 
 def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):

@@ -34,6 +34,8 @@ LARGURA_VIDEO = 360  # o celular da página é pequeno: 360 px de largura bastam
 QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS = 80, 38, 30, 24
 # Entra no hash: se um parâmetro muda, o nome muda (senão o cache imutável serviria o arquivo antigo).
 PARAMETROS = repr((LARGURAS, LARGURA_VIDEO, QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS)).encode()
+# O layout da og:image também entra no hash (largura, raio, fundo, qualidade, posições).
+PARAMETROS_OG = repr((1200, 630, 340, 24, "#0b1220", 85, 60, 370, 26)).encode()
 NOME_CAPTURA = re.compile(r"\d+-[a-z]+(?:-[a-z]+)*")  # o mesmo padrão que o gerar.py aceita
 
 
@@ -109,14 +111,16 @@ def og_imagens(origem, tmp):
     for lang in IDIOMAS:
         pngs = sorted((origem / "capturas" / lang).glob("*.png"))[:3]
         if len(pngs) < 3:
+            print(f"aviso: {lang} tem menos de 3 capturas, a imagem de compartilhamento dele não foi refeita")
             continue
-        h = hashlib.sha256(b"".join(p.read_bytes() for p in pngs) + b"og-1200x630").hexdigest()[:8]
+        h = hashlib.sha256(b"".join(p.read_bytes() for p in pngs) + PARAMETROS_OG).hexdigest()[:8]
         saida = tmp / f"og-{lang}.{h}.jpg"
         comando = ["convert", "-size", "1200x630", "xc:#0b1220"]
         for i, png in enumerate(pngs):
-            # 340 px de largura, cantos arredondados; o celular passa da borda de baixo (corte), o que dá a ideia de tela cheia.
-            comando += ["(", str(png), "-resize", "340x", "-alpha", "set", "(", "+clone", "-alpha", "extract", "-draw",
-                        "fill black polygon 0,0 0,24 24,0 fill white circle 24,24 24,0 fill black polygon 0,604 0,580 24,604 fill white circle 24,580 24,604",
+            # 340 px de largura (604 de altura, a 26 px do topo: cabe exatamente) com os quatro cantos arredondados.
+            # str(png.resolve()) começa com "/": o convert não confunde o caminho com um prefixo de formato (msl:, @arquivo).
+            comando += ["(", str(png.resolve()), "-resize", "340x", "-alpha", "set", "(", "+clone", "-alpha", "extract", "-draw",
+                        "fill black polygon 0,0 0,24 24,0 fill white circle 24,24 24,0",
                         "(", "+clone", "-flip", ")", "-compose", "Multiply", "-composite", "(", "+clone", "-flop", ")", "-compose", "Multiply", "-composite", ")",
                         "-alpha", "off", "-compose", "CopyOpacity", "-composite", ")",
                         "-gravity", "NorthWest", "-geometry", f"+{60 + i * 370}+26", "-compose", "over", "-composite"]
@@ -137,8 +141,10 @@ def videos(origem, tmp):
         if mp4.stat().st_size == 0:
             falhar(f"arquivo vazio: {mp4}")
         h = hash_de(mp4)
-        if len(list((RAIZ / "assets" / "video").glob(f"demo-{lang}.{h}*"))) == 3:
-            n += 1  # já convertido com esta origem e estes parâmetros: o WebM não sai idêntico a cada execução, então não refaz
+        d = RAIZ / "assets" / "video"
+        prontos = [d / f"demo-{lang}.{h}.webm", d / f"demo-{lang}.{h}.mp4", *d.glob(f"demo-{lang}.{h}-*x*.webp")]
+        if len(prontos) == 3 and all(p.is_file() and p.stat().st_size > 0 for p in prontos):
+            print(f"{lang}: vídeo já convertido com esta origem e estes parâmetros, mantido (o WebM não sai idêntico a cada execução)")
             continue
         base = tmp / f"demo-{lang}.{h}"
         filtro = f"scale={LARGURA_VIDEO}:-2,fps={FPS}"  # -2: altura par; sem áudio (-an)
