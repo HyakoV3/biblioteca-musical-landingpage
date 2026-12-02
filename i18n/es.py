@@ -1,6 +1,10 @@
 # Textos do site em espanhol. As chaves são as mesmas nos três idiomas (python3 verificar_traducoes.py confere); só os valores mudam.
 # Os trechos {entre chaves} (por exemplo {email}) são preenchidos pelo gerar.py: mantenha-os no texto traduzido.
 TEXTOS = {
+    'site.sugestao.pt': 'Ler esta página em português',
+    'site.sugestao.en': 'Read this page in English',
+    'site.sugestao.es': 'Leer esta página en español',
+    'site.sugestao_fechar': 'Cerrar aviso de idioma',
     'site.nome': 'Biblioteca Musical',
     'site.titulo': 'Biblioteca Musical: himnario con letra, partitura, afinador y metrónomo',
     'site.descricao': 'App gratuita para Android: letra de los himnos resaltada al ritmo, partituras por instrumento, afinador, metrónomo y grabadora. Sin anuncios, sin cuenta, sin rastreadores.',
