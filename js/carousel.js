@@ -44,13 +44,6 @@
       b.parentElement.classList.toggle("p-carousel-indicator-active", i === pos);
       if (i === pos) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
     });
-    precarregar();
-  }
-
-  // As imagens são lazy, mas as dos slides que ainda vão entrar precisam estar prontas antes da animação (senão aparece a caixa
-  // vazia). As do tema escondido (display: none) ficam de fora: não baixam.
-  function precarregar() {
-    raiz.querySelectorAll("img").forEach((img) => { if (img.offsetParent !== null) img.loading = "eager"; });
   }
 
   function ir(destino) { pos = Math.min(Math.max(destino, 0), max()); atualizar(); }
@@ -147,8 +140,6 @@
   }
   larguras.forEach((m) => escutar(m, medir));
   escutar(reduzir, () => { if (reduzir.matches) { pausadoPelaPessoa = true; rotuloPausa(); iniciar(); } });
-  // Ao trocar o tema aparecem as imagens do outro tema: precisam carregar (a classe dark-mode do <html>).
-  new MutationObserver(precarregar).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
   raiz.classList.add("p-carousel-js");
   medir();

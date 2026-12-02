@@ -153,11 +153,11 @@ def img_captura(lang, nome, tamanhos, classe):
     larguras = sorted(tamanhos)
     srcset = ", ".join(f"{tamanhos[w]} {w}w" for w in larguras)
     cls = f' class="{classe}"' if classe else ""
-    # O carrossel fica abaixo do topo da página (o ícone é o maior elemento ali): todas carregam sob demanda, e a do tema
-    # escondido (display: none) nem baixa.
+    # Sem loading="lazy" de propósito: as imagens dos dois temas baixam já (também a do tema escondido, display: none), para a
+    # troca de tema e a volta do carrossel serem instantâneas, sem caixa vazia. São WebP de ~20 a 50 KB cada.
     return (
         f'<img{cls} src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="240px" '
-        f'width="360" height="640" loading="lazy" decoding="async" alt="{escape(tr(lang, f"home.cap.{nome}.alt"))}">'
+        f'width="360" height="640" decoding="async" alt="{escape(tr(lang, f"home.cap.{nome}.alt"))}">'
     )
 
 
@@ -210,7 +210,7 @@ def tag_video(v, idv, classe, descricao_id):
     webm, mp4, poster, w, h, _ = v
     cls = f"demo-video {classe}".strip()
     return (
-        f'        <video id="{idv}" class="{cls}" muted loop playsinline controls preload="none" poster="{poster}" width="{w}" height="{h}" aria-describedby="{descricao_id}">\n'
+        f'        <video id="{idv}" class="{cls}" muted loop playsinline controls preload="auto" poster="{poster}" width="{w}" height="{h}" aria-describedby="{descricao_id}">\n'
         f'          <source src="{webm}" type="video/webm">\n'
         f'          <source src="{mp4}" type="video/mp4">\n'
         f"        </video>\n"
@@ -231,7 +231,7 @@ def secao_video(lang):
     return f"""    <section class="section" aria-labelledby="video-titulo">
       <h2 id="video-titulo">{escape(tr(lang, "home.video_titulo"))}</h2>
       <div class="video-box">
-{videos}        <button id="video-btn" class="btn video-btn" type="button" hidden data-pausar="{escape(tr(lang, "home.video_pausar"))}" data-tocar="{escape(tr(lang, "home.video_tocar"))}">{escape(tr(lang, "home.video_tocar"))}</button>
+{videos}        <button id="video-btn" class="video-btn" type="button" hidden data-pausar="{escape(tr(lang, "home.video_pausar"))}" data-tocar="{escape(tr(lang, "home.video_tocar"))}">{escape(tr(lang, "home.video_tocar"))}</button>
       </div>
       <p id="video-desc" class="hero-sub centro">{escape(tr(lang, "home.video_desc"))}</p>
     </section>
