@@ -194,7 +194,7 @@ html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.
 .video-box video { display: block; width: 100%; height: auto; border: 0; border-radius: 0; background: var(--bg-raised); }
 .video-btn {
   display: flex; align-items: center; justify-content: center; gap: 0.6rem; width: 100%; min-height: 3.5rem; padding: 0 1rem;
-  border: 0; border-top: 1px solid var(--border); border-radius: 0; background: var(--bg-raised); color: var(--text);
+  border: 0; border-top: 1px solid var(--border); border-radius: 0 0 19px 19px; background: var(--bg-raised); color: var(--text);
   font: inherit; font-weight: 600; cursor: pointer; transition: background-color 0.2s;
 }
 .video-btn:hover { background: rgba(128, 128, 128, 0.14); }

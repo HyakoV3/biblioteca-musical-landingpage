@@ -1,6 +1,6 @@
 (() => {
   "use strict";
-  // Vídeo de demonstração: mudo, em loop, sem controles do navegador. Só começa quando entra na tela (nada baixa antes),
+  // Vídeo de demonstração: mudo, em loop, sem controles do navegador. Só *toca* quando entra na tela (o arquivo baixa na carga, preload="auto"),
   // não começa sozinho com prefers-reduced-motion, e há sempre um botão de pausa (WCAG 2.2.2). Sem JavaScript, o vídeo
   // fica com os controles do navegador e o poster.
   // Com as duas versões de tema há dois <video> (.so-escuro e .so-claro, um escondido pelo CSS): ao trocar o tema, o que
