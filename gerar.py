@@ -68,7 +68,7 @@ ICONE_PARA_ESCURO = '<svg class="icon-to-dark" width="1.2rem" height="1.2rem" vi
 
 
 def json_ld(lang):
-    """SoftwareApplication da página inicial. Sem aggregateRating nem review (não há avaliações e não vamos inventar): vale só como dado semântico."""
+    """MobileApplication (subtipo de SoftwareApplication) da página inicial. Sem aggregateRating nem review (não há avaliações e não vamos inventar): vale só como dado semântico."""
     dados = {
         "@context": "https://schema.org",
         "@type": "MobileApplication",
@@ -92,16 +92,18 @@ CAPTURAS = ("lista", "letra-karaoke", "partitura", "afinador", "metronomo", "gra
 
 def midia_capturas(lang):
     """As capturas do idioma (assets/capturas/<lang>/, geradas pelo preparar_midia.py): [(nome, {largura: caminho})] na ordem da faixa.
-    Se o idioma ainda não tem capturas, usa as do português (o texto alternativo continua no idioma da página)."""
-    for origem in (lang, "pt"):
-        achadas = {}
+    O que faltar no idioma é completado com as capturas do português (o texto alternativo continua no idioma da página).
+    Se sobrar mais de um conjunto do mesmo nome (arquivo copiado à mão), vale o mais novo."""
+    por_nome = {}
+    for origem in ("pt", lang) if lang != "pt" else ("pt",):  # o idioma da página sobrescreve o português
+        grupos = {}
         for arq in sorted((RAIZ / "assets" / "capturas" / origem).glob("*.webp")):
-            m = re.fullmatch(r"(\d+)-([a-z-]+)\.[0-9a-f]{8}-(\d+)", arq.stem)
+            m = re.fullmatch(r"(\d+)-([a-z]+(?:-[a-z]+)*)\.([0-9a-f]{8})-(\d+)", arq.stem)
             if m:
-                achadas.setdefault(m.group(2), {})[int(m.group(3))] = f"/assets/capturas/{origem}/{arq.name}"
-        if achadas:
-            return [(n, achadas[n]) for n in CAPTURAS if n in achadas]
-    return []
+                grupos.setdefault((m.group(2), m.group(3)), {})[int(m.group(4))] = (f"/assets/capturas/{origem}/{arq.name}", arq.stat().st_mtime)
+        for (nome, _), tamanhos in sorted(grupos.items(), key=lambda kv: max(m for _, m in kv[1].values())):
+            por_nome[nome] = {w: caminho for w, (caminho, _) in tamanhos.items()}
+    return [(n, por_nome[n]) for n in CAPTURAS if n in por_nome]
 
 
 def midia_video(lang):
@@ -123,17 +125,17 @@ def secao_capturas(lang):
     if not caps:
         return ""
     figuras = []
-    for i, (nome, tamanhos) in enumerate(caps):
+    for nome, tamanhos in caps:
         larguras = sorted(tamanhos)
         srcset = ", ".join(f"{tamanhos[w]} {w}w" for w in larguras)
-        # A do topo é candidata a LCP: sem lazy e com prioridade. As de baixo carregam sob demanda.
-        carga = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+        # A faixa fica abaixo do topo da página (o ícone é o maior elemento ali): todas carregam sob demanda.
+        carga = 'loading="lazy"'
         figuras.append(
             f'        <figure class="tela"><img src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="(max-width: 520px) 60vw, 240px" '
             f'width="360" height="640" {carga} decoding="async" alt="{escape(tr(lang, f"home.cap.{nome}.alt"))}"></figure>'
         )
-    return f'''    <section class="section" aria-labelledby="telas-titulo">
-      <h2 id="telas-titulo">{escape(tr(lang, "home.cap_titulo"))}</h2>
+    return f'''    <section class="section">
+      <h2>{escape(tr(lang, "home.cap_titulo"))}</h2>
       <div class="faixa" role="region" aria-label="{escape(tr(lang, "home.cap_titulo"))}" tabindex="0">
 {chr(10).join(figuras)}
       </div>

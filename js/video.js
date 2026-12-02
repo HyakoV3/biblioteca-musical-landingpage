@@ -16,18 +16,24 @@
   function rotulo() {
     const tocando = !video.paused;
     botao.textContent = tocando ? botao.dataset.pausar : botao.dataset.tocar;
-    botao.setAttribute("aria-pressed", String(tocando));
+  }
+
+  function semBotao() {
+    botao.hidden = true;
+    video.controls = true;
   }
 
   function tocar() {
     video.preload = "auto";
     const p = video.play();
-    if (p && p.catch) p.catch(() => {});
+    // Autoplay recusado pelo navegador é normal (o botão continua valendo); qualquer outro erro devolve os controles nativos.
+    if (p && p.catch) p.catch((e) => { if (e && e.name !== "NotAllowedError") semBotao(); });
   }
 
   botao.addEventListener("click", () => {
     if (video.paused) { pausadoPelaPessoa = false; tocar(); } else { pausadoPelaPessoa = true; video.pause(); }
   });
+  video.addEventListener("error", semBotao, true); // vale também para falha nos <source>
   video.addEventListener("play", rotulo);
   video.addEventListener("pause", rotulo);
   rotulo();

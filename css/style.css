@@ -150,3 +150,5 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .video-box { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
 .video-box video { display: block; width: min(360px, 100%); height: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
 .video-btn { cursor: pointer; font: inherit; font-weight: 600; }
+.video-btn[hidden] { display: none; }
+.faixa:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
