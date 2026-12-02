@@ -86,7 +86,7 @@ python3 icones/atualizar_subset.py   # só à mão, com internet, ao trocar ou a
 python3 gerar.py
 ```
 
-Créditos e licenças: **Lucide** (ISC, © Lucide Contributors, <https://lucide.dev>) para os ícones dos recursos; **Simple Icons** (CC0 1.0, <https://simpleicons.org>) para o logo do GitHub, cuja marca continua sendo do GitHub. **Não** se usa o logo da Google Play nem da App Store como ícone: o da Play só entra como o **selo oficial** quando o app for publicado (pendência **P2**), e não há app para iOS.
+Créditos e licenças: **Lucide** (ISC, © Lucide Contributors, <https://lucide.dev>; o ícone `music` vem do Feather, **MIT**, © Cole Bemis; os textos completos estão em `icones/LICENSE-lucide.txt`) para os ícones dos recursos; **Simple Icons** (CC0 1.0, <https://simpleicons.org>) para o logo do GitHub, cuja marca continua sendo do GitHub. **Não** se usa o logo da Google Play nem da App Store como ícone: o da Play só entra como o **selo oficial** quando o app for publicado (pendência **P2**), e não há app para iOS.
 
 ## Roadmap
 

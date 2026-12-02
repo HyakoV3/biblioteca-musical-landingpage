@@ -7,11 +7,12 @@ e embute cada ícone como SVG inline nas páginas, então o site não faz nenhum
 Para usar um ícone novo, acrescente "conjunto:nome" em ICONES, rode este script e use icone("conjunto", "nome") no gerar.py.
 """
 import json
+import os
 import urllib.request
 from pathlib import Path
 
 ICONES = {
-    "lucide": ["mic-vocal", "music", "audio-lines", "audio-waveform", "metronome", "circle-dot"],  # ISC
+    "lucide": ["mic-vocal", "music", "audio-lines", "audio-waveform", "metronome", "circle-dot"],  # ISC (o "music" vem do Feather: MIT); ver LICENSE-lucide.txt
     "simple-icons": ["github"],  # CC0 (logo do GitHub; a marca continua sendo do GitHub)
 }
 API = "https://api.iconify.design"
@@ -35,11 +36,14 @@ def main():
         saida[prefixo] = {
             "prefix": prefixo,
             "info": {"name": info["name"], "author": info.get("author", {}), "license": info.get("license", {})},
-            "width": conjunto.get("width", info.get("height", 24)),
+            "width": conjunto.get("width", info.get("width", 24)),
             "height": conjunto.get("height", info.get("height", 24)),
             "icons": conjunto["icons"],
         }
-    DESTINO.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # Escrita atômica: se o script morrer no meio, o subset.json anterior continua inteiro.
+    tmp = DESTINO.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, DESTINO)
     print(f"{sum(len(c['icons']) for c in saida.values())} ícones em {DESTINO}")
 
 

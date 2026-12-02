@@ -80,6 +80,12 @@ def numerados(lang, prefixo):
     return saida
 
 
+# Confere cedo (com mensagem clara) que há um ícone para cada cartão e que todos estão no subset.
+assert contar("home.rec.{}.titulo") == len(ICONES_RECURSOS), "ICONES_RECURSOS precisa ter um ícone para cada cartão home.rec.N"
+for _nome in ICONES_RECURSOS:
+    assert _nome in SUBSET["lucide"]["icons"], f"o ícone lucide:{_nome} não está em icones/subset.json (rode icones/atualizar_subset.py)"
+
+
 ICONE_PARA_CLARO = '<svg class="icon-to-light" width="1.2rem" height="1.2rem" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></g></svg>'
 ICONE_PARA_ESCURO = '<svg class="icon-to-dark" width="1.2rem" height="1.2rem" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
 
