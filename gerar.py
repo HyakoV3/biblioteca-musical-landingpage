@@ -7,6 +7,7 @@ O HTML gerado fica versionado (o deploy não tem build: o Dockerfile só copia o
 Os textos ficam em i18n/pt.py (referência), i18n/en.py e i18n/es.py, com as mesmas chaves nos três (python3 verificar_traducoes.py
 confere). Para mudar um texto, edite as três e rode o gerar.py. Sem dependências além do Python 3.
 """
+import json
 from html import escape
 from pathlib import Path
 
@@ -16,6 +17,7 @@ EMAIL = "contato@bibliotecamusical.app"
 ATUALIZADO = "2026-12-01"
 GITHUB = "https://github.com/HyakoV3/biblioteca-musical"
 RELEASES = GITHUB + "/releases"
+BAIXAR = "/baixar/github"  # o nginx redireciona para os releases (o clique aparece no log, sem JavaScript de análise)
 
 # (idioma) -> caminho da página inicial e da política
 CAMINHOS = {
@@ -64,9 +66,30 @@ ICONE_PARA_CLARO = '<svg class="icon-to-light" width="1.2rem" height="1.2rem" vi
 ICONE_PARA_ESCURO = '<svg class="icon-to-dark" width="1.2rem" height="1.2rem" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
 
 
+def json_ld(lang):
+    """SoftwareApplication da página inicial. Sem aggregateRating nem review (não há avaliações e não vamos inventar): vale só como dado semântico."""
+    dados = {
+        "@context": "https://schema.org",
+        "@type": "MobileApplication",
+        "name": tr(lang, "site.nome"),
+        "description": tr(lang, "site.descricao"),
+        "operatingSystem": "Android",
+        "applicationCategory": "MultimediaApplication",
+        "inLanguage": ["pt-BR", "en", "es"],
+        "isAccessibleForFree": True,
+        "license": "https://opensource.org/license/mit",
+        "downloadUrl": RELEASES,
+        "url": SITE + CAMINHOS[lang][0],
+        "image": SITE + "/assets/logo-512.png",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+    }
+    return json.dumps(dados, ensure_ascii=False, indent=2).replace("</", "<\\/")
+
+
 def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):
     hreflangs = "\n".join(f'  <link rel="alternate" hreflang="{LANG_HTML[l]}" href="{SITE}{outras[l]}">' for l in ("pt", "en", "es"))
     hreflangs += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{outras["pt"]}">'
+    ld = f'  <script type="application/ld+json">\n{json_ld(lang)}\n  </script>\n' if pagina == "home" else ""
     return f'''<!DOCTYPE html>
 <html lang="{LANG_HTML[lang]}" data-rotulo-claro="{escape(tr(lang, "site.tema_claro"))}" data-rotulo-escuro="{escape(tr(lang, "site.tema_escuro"))}" data-lang-pt="{outras["pt"]}" data-lang-en="{outras["en"]}" data-lang-es="{outras["es"]}" data-sugestao-pt="{escape(tr(lang, "site.sugestao.pt"))}" data-sugestao-en="{escape(tr(lang, "site.sugestao.en"))}" data-sugestao-es="{escape(tr(lang, "site.sugestao.es"))}" data-sugestao-fechar="{escape(tr(lang, "site.sugestao_fechar"))}">
 <head>
@@ -91,7 +114,7 @@ def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/style.css">
-</head>
+{ld}</head>
 <body>
 '''
 
@@ -124,7 +147,7 @@ def topo(lang, outras, home_path):
 
 def rodape(lang):
     return f'''  <footer class="footer">
-    <span>{escape(tr(lang, "site.rodape_dev"))}</span>
+    <span>{escape(tr(lang, "site.rodape_dev"))} {escape(tr(lang, "site.rodape_aviso"))}</span>
     <a href="{CAMINHOS[lang][1]}">{escape(tr(lang, "site.nav_privacidade"))}</a>
     <a href="{GITHUB}">GitHub</a>
     <a href="mailto:{EMAIL}">{escape(tr(lang, "site.rodape_contato"))}: {EMAIL}</a>
@@ -144,6 +167,7 @@ def pagina_inicial(lang):
         for i in range(1, contar("home.rec.{}.titulo") + 1)
     )
     chips = "\n".join(f'        <span class="chip">{escape(c)}</span>' for c in numerados(lang, "home.inst"))
+    provas = "\n".join(f"        <li>{escape(p)}</li>" for p in numerados(lang, "home.prova"))
     passos = "\n".join(f"        <li>{escape(p)}</li>" for p in numerados(lang, "home.passo"))
     return (
         cabecalho(lang, tr(lang, "site.titulo"), tr(lang, "site.descricao"), "home", home, outras)
@@ -158,6 +182,9 @@ def pagina_inicial(lang):
         <a class="btn" href="{CAMINHOS[lang][1]}">{escape(tr(lang, "home.cta_privacidade"))}</a>
       </div>
       <p class="note">{escape(tr(lang, "home.nota_play"))}</p>
+      <ul class="provas">
+{provas}
+      </ul>
     </section>
 
     <section id="recursos" class="section">
@@ -185,7 +212,12 @@ def pagina_inicial(lang):
       <ol class="steps">
 {passos}
       </ol>
-      <div class="cta"><a class="btn primary" href="{RELEASES}">{escape(tr(lang, "home.baixar_btn"))}</a></div>
+      <div class="cta"><a class="btn primary" href="{BAIXAR}">{escape(tr(lang, "home.baixar_btn"))}</a></div>
+      <aside class="aviso-fonte" aria-labelledby="fonte-titulo">
+        <h3 id="fonte-titulo">{escape(tr(lang, "home.fonte_titulo"))}</h3>
+        <p>{escape(tr(lang, "home.fonte_texto"))}</p>
+        <p>{escape(tr(lang, "home.fonte_backup"))}</p>
+      </aside>
     </section>
   </main>
 

@@ -129,3 +129,10 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
   background: transparent; color: var(--text-dim); font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
 .lang-aviso-fechar:hover { background: rgba(128, 128, 128, 0.15); color: var(--text); }
+
+.provas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; margin: 22px 0 0; padding: 0; }
+.provas li { border: 1px solid var(--border); background: var(--bg-raised); border-radius: 999px; padding: 4px 14px; font-size: 0.9rem; color: var(--text-dim); }
+
+.aviso-fonte { max-width: 62ch; margin: 28px auto 0; padding: 16px 20px; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg-raised); }
+.aviso-fonte h3 { font-size: 1rem; color: var(--gold); }
+.aviso-fonte p { margin: 0.5em 0 0; color: var(--text-dim); font-size: 0.95rem; }

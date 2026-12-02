@@ -82,4 +82,11 @@ TEXTOS = {
     'politica.8.b.1': 'If the app starts handling data in another way, this page will be updated beforehand and the date above changed. The history is kept in the <a href="https://github.com/HyakoV3/biblioteca-musical">app repository</a>.',
     'politica.9.titulo': 'Contact',
     'politica.9.b.1': 'Questions about this policy: <a href="mailto:{email}">{email}</a>.',
+    'home.prova.1': 'Open source (MIT)',
+    'home.prova.2': 'No ads, account or trackers',
+    'home.prova.3': 'Works offline once the content is downloaded',
+    'home.fonte_titulo': 'Pick one source and stay with it',
+    'home.fonte_texto': 'The GitHub APK and the Google Play version (once it is out) are signed with different keys, so one cannot update the other. Switching source means uninstalling the app, and uninstalling deletes your recordings.',
+    'home.fonte_backup': 'Before switching, use the Android share menu to save the recordings you want to keep outside the app.',
+    'site.rodape_aviso': 'Not affiliated with any church or institution. Android is a trademark of Google LLC.',
 }
