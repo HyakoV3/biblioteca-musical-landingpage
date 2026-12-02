@@ -1,10 +1,9 @@
-# Roadmap: pendências (P1–P9)
+# Roadmap: pendências (P2–P9)
 
-> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-02.
+> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-02. (P1, vídeos no tema claro, foi entregue: ver I3 e I13.)
 
 | # | Pendência | Veio de | Depende de | Urgência |
 |---|---|---|---|---|
-| **P1** | **Vídeos no tema claro** (`video/demo-<pt|en|es>-claro.mp4`, ~20 s, mudo, mesmo roteiro e mesmos momentos dos escuros). As **capturas claras já estão no ar nos 3 idiomas** (9:41). Enquanto faltarem os vídeos, o vídeo fica sempre escuro. O pedido está no `HANDOFF-landingpage.md` (fora do repositório). Depois: `python3 preparar_midia.py <pasta>`, `python3 gerar.py` e uma PR só com as mídias | I2, I3, I13 | outro prompt (emulador) | ⚠️ O botão de tema ainda não muda o vídeo |
 | **P2** | **Selo oficial e link da Google Play** (`https://play.google.com/store/apps/details?id=app.bibliotecamusical`, hoje 404). Quando o app for publicado: conferir que dá 200, trocar "Em breve na Google Play" pelo selo do Partner Marketing Hub (sem alterar cor/layout, altura mínima 28 px, espaço livre de 1/4), deixar o APK do GitHub como opção secundária, atualizar JSON-LD e `llms.txt` | proposta | app publicado em produção | 💤 |
 | **P3** | **Botão do teste fechado** em dois passos ("entre no grupo" e "baixe pelo link do teste"). O teste fechado só aceita lista de e-mails ou Google Group; precisa de um **Google Group de entrada livre**. Ajuda também nos 12 testadores por 14 dias | proposta | dono criar o grupo | 💤 |
 | **P4** | **Link do YouTube** em cada idioma (link simples, sem iframe). Os títulos e as descrições já foram escritos (pt, en, es); falta o dono publicar os vídeos e mandar as URLs | proposta | dono | 💤 |
