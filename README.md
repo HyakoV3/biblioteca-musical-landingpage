@@ -38,16 +38,19 @@ python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/*.png e
 python3 gerar.py
 ```
 
+O `gerar.py` monta sozinho a **faixa de capturas** (rolagem horizontal, todas com `loading="lazy"` (a faixa fica abaixo do topo) e `srcset` 360/540/720) e a **seção do vídeo** quando os arquivos existem em `assets/`; sem os arquivos, essas seções não aparecem. O que faltar num idioma é completado com o do português (o texto alternativo continua no idioma da página). Os textos ficam em `home.cap.*` e `home.video_*`. O vídeo (`js/video.js`) é mudo e em loop, só começa ao entrar na tela, **não toca sozinho com `prefers-reduced-motion`** e tem sempre um botão de pausa; sem JavaScript, fica com os controles do navegador.
+
 Precisa de `ffmpeg` (com libvpx-vp9 e libx264) e `cwebp`. Só o tema escuro, só o pacote de exemplo (hinos de domínio público).
 
 ## Medir downloads sem rastreadores
 
-Os botões de download apontam para `/baixar/github`, que o nginx redireciona (302) para os releases. O clique aparece no log do nginx, e o GoAccess conta sem JavaScript de análise. O `/baixar/` está no `Disallow` do `robots.txt`.
+O botão de download da seção "Como instalar" aponta para `/baixar/github`, que o nginx redireciona (302) para os releases. O clique aparece no log do nginx, e o GoAccess conta sem JavaScript de análise. O `/baixar/` está no `Disallow` do `robots.txt`.
 
 ## Rodar local
 
 ```bash
 python3 -m http.server 8080      # abrir http://localhost:8080
+# (o botão de download, /baixar/github, é um redirecionamento do nginx: só funciona com o nginx de verdade)
 # ou, com o nginx de verdade:
 docker build -t bibliotecamusical-landing . && docker run --rm -p 8080:80 bibliotecamusical-landing
 ```

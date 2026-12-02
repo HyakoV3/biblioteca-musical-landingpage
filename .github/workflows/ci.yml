@@ -24,8 +24,11 @@ jobs:
           from pathlib import Path
           raiz = Path(".")
           ruim = []
+          REDIRECIONAMENTOS = {"/baixar/github"}  # existem só no nginx (testados no passo da imagem)
           for html in raiz.rglob("*.html"):
               for alvo in re.findall(r'(?:href|src)="(/[^"#?]*)', html.read_text(encoding="utf-8")):
+                  if alvo in REDIRECIONAMENTOS:
+                      continue
                   p = raiz / alvo.lstrip("/")
                   if not (p.is_file() or (p / "index.html").is_file()):
                       ruim.append(f"{html}: {alvo}")
@@ -42,3 +45,7 @@ jobs:
           for u in / /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /robots.txt /sitemap.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080$u); echo "$u $code"; [ "$code" = 200 ] || exit 1
           done
+          # O botão de download passa por um redirecionamento do nginx (o clique entra no log): precisa ser 302 para os releases.
+          cab=$(curl -s -o /dev/null -D - http://127.0.0.1:8080/baixar/github)
+          echo "$cab" | head -1 | grep -q ' 302' || { echo "::error::/baixar/github não devolveu 302"; exit 1; }
+          echo "$cab" | grep -i '^location: https://github.com/HyakoV3/biblioteca-musical/releases' || { echo "::error::/baixar/github não aponta para os releases"; exit 1; }

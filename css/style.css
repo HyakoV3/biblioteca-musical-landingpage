@@ -136,3 +136,19 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .aviso-fonte { max-width: 62ch; margin: 28px auto 0; padding: 16px 20px; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg-raised); }
 .aviso-fonte h3 { font-size: 1rem; color: var(--gold); }
 .aviso-fonte p { margin: 0.5em 0 0; color: var(--text-dim); font-size: 0.95rem; }
+
+/* Faixa de capturas: rolagem horizontal com scroll-snap, sem rotação automática. */
+.faixa {
+  display: flex; gap: 16px; margin-top: 24px; padding: 4px 4px 16px;
+  overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch;
+}
+.tela { flex: 0 0 auto; margin: 0; scroll-snap-align: center; }
+.tela img { display: block; width: 240px; height: auto; aspect-ratio: 9 / 16; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
+@media (max-width: 520px) { .tela img { width: 60vw; } }
+
+/* Vídeo de demonstração (js/video.js). */
+.video-box { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 24px; }
+.video-box video { display: block; width: min(360px, 100%); height: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
+.video-btn { cursor: pointer; font: inherit; font-weight: 600; }
+.video-btn[hidden] { display: none; }
+.faixa:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
