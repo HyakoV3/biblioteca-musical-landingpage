@@ -164,9 +164,26 @@ def secao_video(lang):
 '''
 
 
+def imagem_og(lang):
+    """A imagem de compartilhamento do idioma (assets/og-<lang>.<hash>.jpg, feita pelo preparar_midia.py com capturas reais);
+    sem ela, a og-image.jpg de antes. Só a de capturas leva tamanho e texto alternativo."""
+    achadas = sorted((RAIZ / "assets").glob(f"og-{lang}.*.jpg"))
+    if len(achadas) > 1:  # adivinhar pelo mtime não é determinístico (o git não o preserva)
+        raise SystemExit(f"erro: mais de um og-{lang}.*.jpg em assets/: {[a.name for a in achadas]}. Apague os antigos.")
+    if not achadas:
+        return {"caminho": "/assets/og-image.jpg", "extra": ""}
+    extra = (
+        '  <meta property="og:image:width" content="1200">\n  <meta property="og:image:height" content="630">\n'
+        f'  <meta property="og:image:alt" content="{escape(tr(lang, "site.og_alt"))}">\n'
+        f'  <meta name="twitter:image:alt" content="{escape(tr(lang, "site.og_alt"))}">\n'
+    )
+    return {"caminho": f"/assets/{achadas[0].name}", "extra": extra}
+
+
 def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):
     hreflangs = "\n".join(f'  <link rel="alternate" hreflang="{LANG_HTML[l]}" href="{SITE}{outras[l]}">' for l in ("pt", "en", "es"))
     hreflangs += f'\n  <link rel="alternate" hreflang="x-default" href="{SITE}{outras["pt"]}">'
+    og = imagem_og(lang)
     ld = f'  <script type="application/ld+json">\n{json_ld(lang)}\n  </script>\n' if pagina == "home" else ""
     return f'''<!DOCTYPE html>
 <html lang="{LANG_HTML[lang]}" data-rotulo-claro="{escape(tr(lang, "site.tema_claro"))}" data-rotulo-escuro="{escape(tr(lang, "site.tema_escuro"))}" data-lang-pt="{outras["pt"]}" data-lang-en="{outras["en"]}" data-lang-es="{outras["es"]}" data-sugestao-pt="{escape(tr(lang, "site.sugestao.pt"))}" data-sugestao-en="{escape(tr(lang, "site.sugestao.en"))}" data-sugestao-es="{escape(tr(lang, "site.sugestao.es"))}" data-sugestao-fechar="{escape(tr(lang, "site.sugestao_fechar"))}">
@@ -186,8 +203,8 @@ def cabecalho(lang, titulo, descricao, pagina, canonico_path, outras):
   <meta property="og:title" content="{escape(titulo)}">
   <meta property="og:description" content="{escape(descricao)}">
   <meta property="og:url" content="{SITE}{canonico_path}">
-  <meta property="og:image" content="{SITE}/assets/og-image.jpg">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="{SITE}{og['caminho']}">
+{og['extra']}  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">

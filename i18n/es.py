@@ -100,4 +100,5 @@ TEXTOS = {
     'home.video_desc': 'El video, sin sonido, muestra la lista de himnos, la apertura de un himno, la letra con el resaltado de karaoke siguiendo la música y la pestaña de la partitura.',
     'home.video_pausar': 'Pausar el video',
     'home.video_tocar': 'Reproducir el video',
+    'site.og_alt': 'Tres pantallas de la app Biblioteca Musical: la lista de himnos, la letra con la palabra del momento resaltada y la partitura.',
 }

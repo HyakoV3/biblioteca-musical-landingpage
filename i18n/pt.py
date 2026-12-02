@@ -100,4 +100,5 @@ TEXTOS = {
     'home.video_desc': 'O vídeo, sem som, mostra a lista de hinos, a abertura de um hino, a letra com o destaque do karaokê acompanhando a música e a aba da partitura.',
     'home.video_pausar': 'Pausar o vídeo',
     'home.video_tocar': 'Tocar o vídeo',
+    'site.og_alt': 'Três telas do app Biblioteca Musical: a lista de hinos, a letra com a palavra da vez destacada e a partitura.',
 }
