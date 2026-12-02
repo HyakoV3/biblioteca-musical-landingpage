@@ -99,4 +99,5 @@ TEXTOS = {
     'home.carrossel_pausar': 'Pausar a rotação automática',
     'home.carrossel_tocar': 'Retomar a rotação automática',
     'home.carrossel_slide': '{n} de {total}',
+    'site.rodape_links': 'Links do rodapé',
 }
