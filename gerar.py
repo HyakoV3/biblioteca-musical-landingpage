@@ -262,7 +262,6 @@ def pagina_inicial(lang):
         f'        <article class="card">\n          <h3>{escape(tr(lang, f"home.rec.{i}.titulo"))}</h3>\n          <p>{escape(tr(lang, f"home.rec.{i}.texto"))}</p>\n        </article>'
         for i in range(1, contar("home.rec.{}.titulo") + 1)
     )
-    chips = "\n".join(f'        <span class="chip">{escape(c)}</span>' for c in numerados(lang, "home.inst"))
     provas = "\n".join(f"        <li>{escape(p)}</li>" for p in numerados(lang, "home.prova"))
     passos = "\n".join(f"        <li>{escape(p)}</li>" for p in numerados(lang, "home.passo"))
     return (
@@ -287,13 +286,6 @@ def pagina_inicial(lang):
       <h2>{escape(tr(lang, "home.rec_titulo"))}</h2>
       <div class="grid">
 {cards}
-      </div>
-    </section>
-
-    <section class="section">
-      <h2>{escape(tr(lang, "home.inst_titulo"))}</h2>
-      <div class="chips">
-{chips}
       </div>
     </section>
 
