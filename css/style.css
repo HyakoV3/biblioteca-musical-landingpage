@@ -193,3 +193,10 @@ html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.
 .video-box video { display: block; width: min(360px, 100%); height: auto; border: 1px solid var(--border); border-radius: 20px; background: var(--bg-raised); }
 .video-btn { cursor: pointer; font: inherit; font-weight: 600; }
 .video-btn[hidden] { display: none; }
+
+/* Ícones inline (Lucide e Simple Icons, via icones/subset.json). Herdam a cor do texto. */
+.icone { flex: none; }
+.card-icone { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; margin-bottom: 0.75rem; border-radius: 12px; background: rgba(128, 128, 128, 0.12); color: var(--gold); }
+.card-icone .icone { width: 1.4rem; height: 1.4rem; }
+.icone-btn { margin-right: 0.55rem; width: 1.2rem; height: 1.2rem; }
+.icone-link { margin-right: 0.35rem; vertical-align: -0.2em; }

@@ -15,6 +15,7 @@ css/style.css, js/theme.js, js/theme-init.js     estilo e toggle de tema (padrã
 js/carousel.js, js/video.js, js/lang.js          carrossel de capturas, vídeo de demonstração e aviso de idioma
 assets/                   ícone do app, og-image por idioma e as mídias (capturas/, video/), com hash no nome
 preparar_midia.py         converte capturas e vídeo para assets/ (ver "Capturas e vídeo")
+icones/                   subset.json (ícones do Iconify, sem CDN) e o script que o atualiza (ver "Ícones")
 docs/                     roadmap-implementadas.md (sumário), roadmap-pendencias.md, roadmap-ideias.md e archive/
 nginx.conf, Dockerfile    servidor (cabeçalhos de segurança, www vai para o domínio raiz)
 robots.txt, sitemap.xml, llms.txt   gerados pelo gerar.py
@@ -75,6 +76,17 @@ Os detalhes da infraestrutura (onde roda, DNS, acessos) **não ficam neste repos
 Mesmo padrão do app: um dicionário por idioma em `i18n/` (`pt.py` é a referência, `en.py` e `es.py`), chaves por área (`site.*`, `home.*`, `politica.*`) e parâmetros `{entre chaves}` preservados na tradução. `python3 verificar_traducoes.py` confere que os três têm as mesmas chaves e os mesmos parâmetros (o CI também). O site **não redireciona sozinho** (o Google desaconselha o redirecionamento automático por idioma): se o idioma do aparelho é um dos três e difere do da página, aparece um **aviso** que a pessoa aceita ou fecha; a escolha no seletor ou no aviso fica salva (`bm:lang`, e `bm:lang-aviso` quando fecha o aviso).
 
 Para **adicionar um idioma**: copie `i18n/pt.py` para `i18n/<codigo>.py`, traduza só os valores, registre o código em `CAMINHOS`, `LANG_HTML` e `OG_LOCALE` do `gerar.py` e rode `python3 gerar.py`.
+
+## Ícones
+
+Os ícones (um por cartão de recurso, mais o logo do GitHub no botão de download e no rodapé) vêm do [Iconify](https://iconify.design), mas **sem CDN**: o `icones/subset.json` (formato Iconify, só com os 7 ícones usados) está versionado e o `gerar.py` o lê e embute cada ícone como `<svg>` inline. A página não faz nenhuma requisição externa por causa deles, o que mantém o "sem rastreadores" e a CSP.
+
+```bash
+python3 icones/atualizar_subset.py   # só à mão, com internet, ao trocar ou acrescentar um ícone (lista ICONES no script)
+python3 gerar.py
+```
+
+Créditos e licenças: **Lucide** (ISC, © Lucide Contributors, <https://lucide.dev>; o ícone `music` vem do Feather, **MIT**, © Cole Bemis; os textos completos estão em `icones/LICENSE-lucide.txt`) para os ícones dos recursos; **Simple Icons** (CC0 1.0, <https://simpleicons.org>) para o logo do GitHub, cuja marca continua sendo do GitHub. **Não** se usa o logo da Google Play nem da App Store como ícone: o da Play só entra como o **selo oficial** quando o app for publicado (pendência **P2**), e não há app para iOS.
 
 ## Roadmap
 
