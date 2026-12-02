@@ -4,12 +4,14 @@
 Uso:  python3 preparar_midia.py /caminho/da/pasta/site
 
 A pasta de origem tem (as pastas de idioma e o vídeo são opcionais; o que faltar é avisado e pulado):
-  capturas/<pt|en|es>/<NN>-<nome>.png     capturas na proporção 9:16 (1080x1920), só tema escuro
-  video/demo-<pt|en|es>.mp4               vídeo mudo de 15 a 25 s
+  capturas/<pt|en|es>/<NN>-<nome>.png          capturas na proporção 9:16 (1080x1920), tema escuro
+  capturas/<pt|en|es>/claro/<NN>-<nome>.png    as mesmas, no tema claro (opcional)
+  video/demo-<pt|en|es>.mp4                    vídeo mudo de 15 a 25 s, tema escuro
+  video/demo-<pt|en|es>-claro.mp4              o mesmo, no tema claro (opcional)
 
 Saída (versionada, o deploy não tem build):
-  assets/capturas/<idioma>/<NN>-<nome>.<hash>-<largura>.webp   larguras 360, 540 e 720 (srcset)
-  assets/video/demo-<idioma>.<hash>.webm e .mp4, e o poster demo-<idioma>.<hash>-<largura>x<altura>.webp (o gerar.py lê o tamanho do nome)
+  assets/capturas/<idioma>[/claro]/<NN>-<nome>.<hash>-<largura>.webp   larguras 360, 540 e 720 (srcset)
+  assets/video/demo-<idioma>[-claro].<hash>.webm e .mp4, e o poster demo-<idioma>[-claro].<hash>-<largura>x<altura>.webp (o gerar.py lê o tamanho do nome)
 
 Também gera a imagem de compartilhamento (og:image, 1200x630) de cada idioma, com as três primeiras capturas:
   assets/og-<idioma>.<hash>.jpg
@@ -76,12 +78,15 @@ def trocar(destino, novos, padrao):
         shutil.move(str(n), destino / n.name)
 
 
-def capturas(origem, tmp):
+def capturas(origem, tmp, sub=""):
+    """sub="" é o tema escuro; sub="claro" é o claro (subpasta). O tema claro é opcional: sem a pasta, pula em silêncio."""
     n = 0
     for lang in IDIOMAS:
-        pngs = sorted((origem / "capturas" / lang).glob("*.png"))
+        pasta = origem / "capturas" / lang / sub
+        pngs = sorted(pasta.glob("*.png"))
         if not pngs:
-            print(f"aviso: sem capturas em {origem / 'capturas' / lang}, pulado")
+            if not sub:
+                print(f"aviso: sem capturas em {pasta}, pulado")
             continue
         novos = []
         for png in pngs:
@@ -96,11 +101,11 @@ def capturas(origem, tmp):
                 falhar(f"{png} tem só {w} px de largura; precisa de pelo menos {max(LARGURAS)} (senão a imagem seria ampliada)")
             h8 = hash_de(png)
             for largura in LARGURAS:
-                saida = tmp / lang / f"{png.stem}.{h8}-{largura}.webp"
+                saida = tmp / lang / sub / f"{png.stem}.{h8}-{largura}.webp"
                 saida.parent.mkdir(parents=True, exist_ok=True)
                 rodar("cwebp", "-q", QUALIDADE_WEBP, "-m", "6", "-resize", largura, 0, png, "-o", saida)
                 novos.append(saida)
-        trocar(RAIZ / "assets" / "capturas" / lang, novos, "*.*-*.webp")
+        trocar(RAIZ / "assets" / "capturas" / lang / sub, novos, "*.*-*.webp")
         n += len(novos)
     return n
 
@@ -131,35 +136,37 @@ def og_imagens(origem, tmp):
     return n
 
 
-def videos(origem, tmp):
+def videos(origem, tmp, suf=""):
+    """suf="" é o tema escuro; suf="-claro" é o claro (opcional: sem o arquivo, pula em silêncio)."""
     n = 0
     for lang in IDIOMAS:
-        mp4 = origem / "video" / f"demo-{lang}.mp4"
+        mp4 = origem / "video" / f"demo-{lang}{suf}.mp4"
         if not mp4.is_file():
-            print(f"aviso: sem {mp4}, pulado")
+            if not suf:
+                print(f"aviso: sem {mp4}, pulado")
             continue
         if mp4.stat().st_size == 0:
             falhar(f"arquivo vazio: {mp4}")
         h = hash_de(mp4)
         d = RAIZ / "assets" / "video"
-        prontos = [d / f"demo-{lang}.{h}.webm", d / f"demo-{lang}.{h}.mp4", *d.glob(f"demo-{lang}.{h}-*x*.webp")]
+        prontos = [d / f"demo-{lang}{suf}.{h}.webm", d / f"demo-{lang}{suf}.{h}.mp4", *d.glob(f"demo-{lang}{suf}.{h}-*x*.webp")]
         if len(prontos) == 3 and all(p.is_file() and p.stat().st_size > 0 for p in prontos):
             print(f"{lang}: vídeo já convertido com esta origem e estes parâmetros, mantido (o WebM não sai idêntico a cada execução)")
             continue
-        base = tmp / f"demo-{lang}.{h}"
+        base = tmp / f"demo-{lang}{suf}.{h}"
         filtro = f"scale={LARGURA_VIDEO}:-2,fps={FPS}"  # -2: altura par; sem áudio (-an)
         rodar("ffmpeg", "-y", "-i", mp4, "-an", "-vf", filtro, "-c:v", "libvpx-vp9", "-b:v", "0", "-crf", CRF_VP9, "-row-mt", "1", f"{base}.webm")
         rodar("ffmpeg", "-y", "-i", mp4, "-an", "-vf", filtro, "-c:v", "libx264", "-preset", "slow", "-crf", CRF_H264, "-pix_fmt", "yuv420p", "-movflags", "+faststart", f"{base}.mp4")
         largura, altura = tamanho_de(Path(f"{base}.mp4"))
-        quadro = tmp / f"_poster-{lang}.png"
+        quadro = tmp / f"_poster-{lang}{suf}.png"
         # Um segundo depois do início; se o vídeo for mais curto que isso, pega o primeiro quadro.
         rodar("ffmpeg", "-y", "-ss", "1", "-i", mp4, "-frames:v", "1", "-vf", f"scale={LARGURA_VIDEO}:-2", quadro)
         if not quadro.exists():
             rodar("ffmpeg", "-y", "-i", mp4, "-frames:v", "1", "-vf", f"scale={LARGURA_VIDEO}:-2", quadro)
-        poster = tmp / f"demo-{lang}.{h}-{largura}x{altura}.webp"
+        poster = tmp / f"demo-{lang}{suf}.{h}-{largura}x{altura}.webp"
         rodar("cwebp", "-q", QUALIDADE_WEBP, quadro, "-o", poster)
         quadro.unlink()
-        trocar(RAIZ / "assets" / "video", [Path(f"{base}.webm"), Path(f"{base}.mp4"), poster], f"demo-{lang}.*")
+        trocar(RAIZ / "assets" / "video", [Path(f"{base}.webm"), Path(f"{base}.mp4"), poster], f"demo-{lang}{suf}.*")
         n += 1
     return n
 
@@ -175,7 +182,9 @@ def main():
         falhar(f"pasta não encontrada: {origem}")
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
-        c, v, o = capturas(origem, tmp), videos(origem, tmp), og_imagens(origem, tmp)
+        c = capturas(origem, tmp) + capturas(origem, tmp, "claro")
+        v = videos(origem, tmp) + videos(origem, tmp, "-claro")
+        o = og_imagens(origem, tmp)
     if not (c or v):
         falhar("nada encontrado: esperava capturas/<idioma>/*.png ou video/demo-<idioma>.mp4")
     print(f"{c} imagens, {o} imagens de compartilhamento e {v} vídeos gerados em assets/. Rode python3 gerar.py.")

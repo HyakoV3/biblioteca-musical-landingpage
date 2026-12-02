@@ -3,47 +3,76 @@
   // Vídeo de demonstração: mudo, em loop, sem controles do navegador. Só começa quando entra na tela (nada baixa antes),
   // não começa sozinho com prefers-reduced-motion, e há sempre um botão de pausa (WCAG 2.2.2). Sem JavaScript, o vídeo
   // fica com os controles do navegador e o poster.
-  const video = document.getElementById("demo");
+  // Com as duas versões de tema há dois <video> (.so-escuro e .so-claro, um escondido pelo CSS): ao trocar o tema, o que
+  // estava tocando passa para o outro, no mesmo ponto.
+  const videos = [...document.querySelectorAll("video.demo-video")];
   const botao = document.getElementById("video-btn");
-  if (!video || !botao) return;
+  if (!videos.length || !botao) return;
 
   const reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let pausadoPelaPessoa = reduzir; // com movimento reduzido, só toca se a pessoa pedir
+  let falhou = false;
 
-  video.removeAttribute("controls");
+  // O vídeo do tema atual: o que está à mostra (o outro tem display: none).
+  const ativo = () => videos.find((v) => v.offsetParent !== null) || videos[0];
+
+  videos.forEach((v) => v.removeAttribute("controls"));
   botao.hidden = false;
 
   function rotulo() {
-    const tocando = !video.paused;
+    const tocando = !ativo().paused;
     botao.textContent = tocando ? botao.dataset.pausar : botao.dataset.tocar;
   }
 
   function semBotao() {
+    falhou = true;
     botao.hidden = true;
-    video.controls = true;
+    videos.forEach((v) => { v.controls = true; });
   }
 
-  function tocar() {
-    video.preload = "auto";
-    const p = video.play();
+  function tocar(v) {
+    v.preload = "auto";
+    const p = v.play();
     // Autoplay recusado pelo navegador é normal (o botão continua valendo); qualquer outro erro devolve os controles nativos.
     if (p && p.catch) p.catch((e) => { if (e && e.name !== "NotAllowedError") semBotao(); });
   }
 
   botao.addEventListener("click", () => {
-    if (video.paused) { pausadoPelaPessoa = false; tocar(); } else { pausadoPelaPessoa = true; video.pause(); }
+    const v = ativo();
+    if (v.paused) { pausadoPelaPessoa = false; tocar(v); } else { pausadoPelaPessoa = true; v.pause(); }
   });
-  video.addEventListener("error", semBotao, true); // vale também para falha nos <source>
-  video.addEventListener("play", rotulo);
-  video.addEventListener("pause", rotulo);
+  videos.forEach((v) => {
+    v.addEventListener("error", semBotao, true); // vale também para falha nos <source>
+    v.addEventListener("play", rotulo);
+    v.addEventListener("pause", rotulo);
+  });
   rotulo();
 
+  let anterior = ativo();
+  // Troca de tema (a classe dark-mode do <html>): o vídeo que tocava passa para o outro, no mesmo ponto.
+  new MutationObserver(() => {
+    const atual = ativo();
+    if (atual === anterior) return;
+    const tocava = !anterior.paused;
+    const t = anterior.currentTime;
+    anterior.pause();
+    if (!falhou) {
+      const aplicar = () => { try { atual.currentTime = t; } catch (e) {} };
+      if (atual.readyState >= 1) aplicar(); else atual.addEventListener("loadedmetadata", aplicar, { once: true });
+      if (tocava) tocar(atual);
+    }
+    anterior = atual;
+    rotulo();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
   if ("IntersectionObserver" in window) {
-    new IntersectionObserver((entradas) => {
+    const io = new IntersectionObserver((entradas) => {
       for (const e of entradas) {
-        if (e.isIntersecting && !pausadoPelaPessoa) tocar();
-        else if (!e.isIntersecting && !video.paused) video.pause();
+        if (e.target !== ativo()) continue;
+        if (e.isIntersecting && !pausadoPelaPessoa && !falhou) tocar(e.target);
+        else if (!e.isIntersecting && !e.target.paused) e.target.pause();
       }
-    }, { threshold: 0.5 }).observe(video);
+    }, { threshold: 0.5 });
+    videos.forEach((v) => io.observe(v));
   }
 })();
