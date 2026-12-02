@@ -25,6 +25,31 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/css/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Biblioteca Musical",
+  "description": "App gratuita para Android: letra de los himnos resaltada al ritmo, partituras por instrumento, afinador, metrónomo y grabadora. Sin anuncios, sin cuenta, sin rastreadores.",
+  "operatingSystem": "Android",
+  "applicationCategory": "MultimediaApplication",
+  "inLanguage": [
+    "pt-BR",
+    "en",
+    "es"
+  ],
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/license/mit",
+  "downloadUrl": "https://github.com/HyakoV3/biblioteca-musical/releases",
+  "url": "https://bibliotecamusical.app/es/",
+  "image": "https://bibliotecamusical.app/assets/logo-512.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -55,6 +80,11 @@
         <a class="btn" href="/es/privacidad/">Política de privacidad</a>
       </div>
       <p class="note">Próximamente en Google Play (prueba cerrada en curso). Por ahora, el APK está en los releases de GitHub.</p>
+      <ul class="provas">
+        <li>Código abierto (MIT)</li>
+        <li>Sin anuncios, cuenta ni rastreadores</li>
+        <li>Funciona sin internet después de descargar el contenido</li>
+      </ul>
     </section>
 
     <section id="recursos" class="section">
@@ -113,12 +143,17 @@
         <li>Abre el archivo en el teléfono y permite instalar apps desconocidas si Android lo pide.</li>
         <li>En la app, ve a Ajustes → Contenido y descarga el himnario y las partituras de tu instrumento.</li>
       </ol>
-      <div class="cta"><a class="btn primary" href="https://github.com/HyakoV3/biblioteca-musical/releases">Releases en GitHub</a></div>
+      <div class="cta"><a class="btn primary" href="/baixar/github">Releases en GitHub</a></div>
+      <aside class="aviso-fonte" aria-labelledby="fonte-titulo">
+        <h3 id="fonte-titulo">Elige una fuente y quédate con ella</h3>
+        <p>El APK de GitHub y la versión de Google Play (cuando salga) están firmados con claves distintas, así que una no actualiza a la otra. Para cambiar de fuente hay que desinstalar la app, y al desinstalar se borran tus grabaciones.</p>
+        <p>Antes de cambiar, comparte con el menú de Android las grabaciones que quieras conservar y guárdalas fuera de la app.</p>
+      </aside>
     </section>
   </main>
 
   <footer class="footer">
-    <span>Biblioteca Musical es una app independiente.</span>
+    <span>Biblioteca Musical es una app independiente. Sin vínculo con ninguna iglesia ni institución. Android es una marca de Google LLC.</span>
     <a href="/es/privacidad/">Privacidad</a>
     <a href="https://github.com/HyakoV3/biblioteca-musical">GitHub</a>
     <a href="mailto:contato@bibliotecamusical.app">Contacto: contato@bibliotecamusical.app</a>

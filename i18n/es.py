@@ -82,4 +82,11 @@ TEXTOS = {
     'politica.8.b.1': 'Si la app pasa a tratar datos de otra forma, esta página se actualizará antes y se cambiará la fecha de arriba. El historial queda en el <a href="https://github.com/HyakoV3/biblioteca-musical">repositorio de la app</a>.',
     'politica.9.titulo': 'Contacto',
     'politica.9.b.1': 'Dudas sobre esta política: <a href="mailto:{email}">{email}</a>.',
+    'home.prova.1': 'Código abierto (MIT)',
+    'home.prova.2': 'Sin anuncios, cuenta ni rastreadores',
+    'home.prova.3': 'Funciona sin internet después de descargar el contenido',
+    'home.fonte_titulo': 'Elige una fuente y quédate con ella',
+    'home.fonte_texto': 'El APK de GitHub y la versión de Google Play (cuando salga) están firmados con claves distintas, así que una no actualiza a la otra. Para cambiar de fuente hay que desinstalar la app, y al desinstalar se borran tus grabaciones.',
+    'home.fonte_backup': 'Antes de cambiar, comparte con el menú de Android las grabaciones que quieras conservar y guárdalas fuera de la app.',
+    'site.rodape_aviso': 'Sin vínculo con ninguna iglesia ni institución. Android es una marca de Google LLC.',
 }
