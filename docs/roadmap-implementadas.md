@@ -23,7 +23,7 @@ Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do có
 | **I11** | Seção "Partituras nos tons dos instrumentos" removida (informação demais); o cartão "Partitura por instrumento" continua citando os tons | #10 | ✅ no ar | — |
 | **I12** | Deploy automático: webhook do GitHub (evento `push`) para o Dokploy. O endereço tem um token e fica **só** na configuração do webhook, nunca em arquivo do repositório (público) | fora do código | ✅ ping 200 | — |
 | **I13** | Código do **tema claro** nas capturas e no vídeo: o CSS mostra a versão do tema atual (`html.dark-mode`); o vídeo troca no mesmo ponto; a versão clara só vale se vier do mesmo idioma da escura; sem os arquivos claros mostra as escuras | #9 | ✅ código no ar, 🚧 sem os arquivos claros | **P1** |
-| **I19** | Ícones do Iconify **sem CDN**: `icones/subset.json` local (7 ícones: Lucide para os seis cartões de recurso e o logo do GitHub do Simple Icons), embutidos como SVG inline pelo `gerar.py`; `icones/atualizar_subset.py` atualiza o subset à mão. Nenhuma requisição externa | #13 | 🚧 aguardando merge | Selo oficial da Play → **P2** |
+| **I19** | Ícones do Iconify **sem CDN**: `icones/subset.json` local (7 ícones: Lucide para os seis cartões de recurso e o logo do GitHub do Simple Icons), embutidos como SVG inline pelo `gerar.py`; `icones/atualizar_subset.py` atualiza o subset à mão. Nenhuma requisição externa | #13 | ✅ no ar | Selo oficial da Play → **P2** |
 
 ## Como foi decidido (resumo das escolhas que não estão óbvias no código)
 
