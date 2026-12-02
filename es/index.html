@@ -87,6 +87,30 @@
       </ul>
     </section>
 
+    <section class="section">
+      <h2>La app por dentro</h2>
+      <div class="faixa" role="region" aria-label="La app por dentro" tabindex="0">
+        <figure class="tela"><img src="/assets/capturas/es/01-lista.8d69b1a5-720.webp" srcset="/assets/capturas/es/01-lista.8d69b1a5-360.webp 360w, /assets/capturas/es/01-lista.8d69b1a5-540.webp 540w, /assets/capturas/es/01-lista.8d69b1a5-720.webp 720w" sizes="(max-width: 520px) 60vw, 240px" width="360" height="640" loading="lazy" decoding="async" alt="Lista de himnos de la app, en tema oscuro"></figure>
+        <figure class="tela"><img src="/assets/capturas/es/02-letra-karaoke.6a1a3039-720.webp" srcset="/assets/capturas/es/02-letra-karaoke.6a1a3039-360.webp 360w, /assets/capturas/es/02-letra-karaoke.6a1a3039-540.webp 540w, /assets/capturas/es/02-letra-karaoke.6a1a3039-720.webp 720w" sizes="(max-width: 520px) 60vw, 240px" width="360" height="640" loading="lazy" decoding="async" alt="Letra del himno con la palabra del momento resaltada al ritmo de la música"></figure>
+        <figure class="tela"><img src="/assets/capturas/es/03-partitura.4df71331-720.webp" srcset="/assets/capturas/es/03-partitura.4df71331-360.webp 360w, /assets/capturas/es/03-partitura.4df71331-540.webp 540w, /assets/capturas/es/03-partitura.4df71331-720.webp 720w" sizes="(max-width: 520px) 60vw, 240px" width="360" height="640" loading="lazy" decoding="async" alt="Partitura del himno en la pantalla de la app"></figure>
+        <figure class="tela"><img src="/assets/capturas/es/04-afinador.7a372f74-720.webp" srcset="/assets/capturas/es/04-afinador.7a372f74-360.webp 360w, /assets/capturas/es/04-afinador.7a372f74-540.webp 540w, /assets/capturas/es/04-afinador.7a372f74-720.webp 720w" sizes="(max-width: 520px) 60vw, 240px" width="360" height="640" loading="lazy" decoding="async" alt="Afinador que muestra la nota y si está afinada"></figure>
+        <figure class="tela"><img src="/assets/capturas/es/05-metronomo.b6056c2d-720.webp" srcset="/assets/capturas/es/05-metronomo.b6056c2d-360.webp 360w, /assets/capturas/es/05-metronomo.b6056c2d-540.webp 540w, /assets/capturas/es/05-metronomo.b6056c2d-720.webp 720w" sizes="(max-width: 520px) 60vw, 240px" width="360" height="640" loading="lazy" decoding="async" alt="Metrónomo con tempo, compás y pulsos"></figure>
+        <figure class="tela"><img src="/assets/capturas/es/06-gravador.acb07166-720.webp" srcset="/assets/capturas/es/06-gravador.acb07166-360.webp 360w, /assets/capturas/es/06-gravador.acb07166-540.webp 540w, /assets/capturas/es/06-gravador.acb07166-720.webp 720w" sizes="(max-width: 520px) 60vw, 240px" width="360" height="640" loading="lazy" decoding="async" alt="Grabadora grabando junto con el himno"></figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="video-titulo">
+      <h2 id="video-titulo">Míralo en uso</h2>
+      <div class="video-box">
+        <video id="demo" muted loop playsinline controls preload="none" poster="/assets/video/demo-es.224bdc5a-360x640.webp" width="360" height="640" aria-describedby="video-desc">
+          <source src="/assets/video/demo-es.224bdc5a.webm" type="video/webm">
+          <source src="/assets/video/demo-es.224bdc5a.mp4" type="video/mp4">
+        </video>
+        <button id="video-btn" class="btn video-btn" type="button" hidden data-pausar="Pausar el video" data-tocar="Reproducir el video">Reproducir el video</button>
+      </div>
+      <p id="video-desc" class="hero-sub centro">El video, sin sonido, muestra la lista de himnos, la apertura de un himno, la letra con el resaltado de karaoke siguiendo la música y la pestaña de la partitura.</p>
+    </section>
+
     <section id="recursos" class="section">
       <h2>Qué hace la app</h2>
       <div class="grid">
@@ -160,5 +184,6 @@
   </footer>
 
   <script src="/js/theme.js"></script>
+  <script src="/js/video.js"></script>
 </body>
 </html>
