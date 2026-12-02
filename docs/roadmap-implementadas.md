@@ -11,7 +11,7 @@ Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do có
 | # | O que foi | PR | Estado | O que sobrou |
 |---|---|---|---|---|
 | **I1** | Aviso de idioma no lugar do redirecionamento automático (o Google desaconselha o redirecionamento) e HSTS no nginx. A pessoa aceita ou fecha o aviso; a escolha fica em `bm:lang` | #2 | ✅ no ar | Testar na Inspeção de URL do Search Console → **I17** |
-| **I2** | Capturas reais (6 telas × 3 idiomas, WebP 360/540/720 com `srcset`), hoje em **carrossel** no padrão do PrimeVue v4: setas, indicadores, circular, autoplay de 4 s, pausa por mouse/foco/aba oculta, botão de pausa e `prefers-reduced-motion` | #5, #6, #9 | ✅ no ar (escuro; claro só em pt, nas capturas) | Claro em en/es e no vídeo → **P1** |
+| **I2** | Capturas reais (6 telas × 3 idiomas, WebP 360/540/720 com `srcset`), hoje em **carrossel** no padrão do PrimeVue v4: setas, indicadores, circular, autoplay de 4 s, pausa por mouse/foco/aba oculta, botão de pausa e `prefers-reduced-motion` | #5, #6, #9 | ✅ no ar, nos dois temas e nos 3 idiomas | — |
 | **I3** | Vídeo de demonstração próprio (mudo, ~20 s, WebM + MP4 + poster, ~200 KB cada), só começa ao entrar na tela, botão de pausa (WCAG 2.2.2), descrição em texto | #5, #6 | ✅ no ar (tema escuro) | Versões no tema claro → **P1** |
 | **I4** | `preparar_midia.py`: converte as mídias com hash do conteúdo **e dos parâmetros** no nome, gera numa pasta temporária (falha não deixa nada pela metade) e mostra os erros reais. nginx com cache de 1 ano `immutable` só para arquivos com hash | #3, #5 | ✅ no ar | — |
 | **I5** | Medir downloads sem rastreadores: o botão passa por `/baixar/github` (302 para os releases), que entra no log do nginx; `Disallow: /baixar/` no `robots.txt`; o CI testa o 302 | #3, #4, #5 | ✅ no ar | Contar no GoAccess e o viés dos bots → **P9** |
@@ -22,7 +22,7 @@ Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do có
 | **I10** | Rodapé em duas linhas: aviso em cima, links (Privacidade, GitHub, Contato) embaixo | #11 | ✅ no ar | — |
 | **I11** | Seção "Partituras nos tons dos instrumentos" removida (informação demais); o cartão "Partitura por instrumento" continua citando os tons | #10 | ✅ no ar | — |
 | **I12** | Deploy automático: webhook do GitHub (evento `push`) para o Dokploy. O endereço tem um token e fica **só** na configuração do webhook, nunca em arquivo do repositório (público) | fora do código | ✅ ping 200 | — |
-| **I13** | Código do **tema claro** nas capturas e no vídeo: o CSS mostra a versão do tema atual (`html.dark-mode`); o vídeo troca no mesmo ponto; a versão clara só vale se vier do mesmo idioma da escura; sem os arquivos claros mostra as escuras | #9 | ✅ código no ar; arquivos claros só em pt (capturas), faltam en/es e o vídeo | **P1** |
+| **I13** | Código do **tema claro** nas capturas e no vídeo: o CSS mostra a versão do tema atual (`html.dark-mode`); o vídeo troca no mesmo ponto; a versão clara só vale se vier do mesmo idioma da escura; sem os arquivos claros mostra as escuras | #9 | ✅ código no ar; capturas claras nos 3 idiomas, falta o vídeo → **P1** | **P1** |
 | **I19** | Ícones do Iconify **sem CDN**: `icones/subset.json` local (7 ícones: Lucide para os seis cartões de recurso e o logo do GitHub do Simple Icons), embutidos como SVG inline pelo `gerar.py`; `icones/atualizar_subset.py` atualiza o subset à mão. Nenhuma requisição externa | #13 | ✅ no ar | Selo oficial da Play → **P2** |
 
 ## Como foi decidido (resumo das escolhas que não estão óbvias no código)
