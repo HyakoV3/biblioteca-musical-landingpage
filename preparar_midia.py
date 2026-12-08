@@ -25,9 +25,16 @@ import shutil
 import sys
 import tempfile
 from pathlib import Path
+from typing import NamedTuple
 
 from midia_conversao import (IDIOMAS, LARGURAS, LARGURA_VIDEO, QUALIDADE_WEBP, NOME_CAPTURA, RAIZ,
                              comando_og, comandos_video, falhar, hash_de, hash_og, rodar, tamanho_de, trocar)
+
+
+class Contexto(NamedTuple):
+    """A pasta de origem das mídias e a pasta temporária onde as conversões são feitas antes da troca."""
+    origem: Path
+    tmp: Path
 
 
 def avisar_sem_capturas(lang, sub, pasta):
@@ -49,12 +56,12 @@ def validar_captura(png):
         falhar(f"{png} tem só {w} px de largura; precisa de pelo menos {max(LARGURAS)} (senão a imagem seria ampliada)")
 
 
-def converter_captura(png, tmp, lang, sub):
+def converter_captura(png, destino):
     validar_captura(png)
     h8 = hash_de(png)
     saidas = []
     for largura in LARGURAS:
-        saida = tmp / lang / sub / f"{png.stem}.{h8}-{largura}.webp"
+        saida = destino / f"{png.stem}.{h8}-{largura}.webp"
         saida.parent.mkdir(parents=True, exist_ok=True)
         rodar("cwebp", "-q", QUALIDADE_WEBP, "-m", "6", "-resize", largura, 0, png, "-o", saida)
         saidas.append(saida)
@@ -68,7 +75,8 @@ def avisar_temas_diferentes(origem, lang, pngs):
         print(f"aviso: {lang}: as capturas do tema claro ({sorted(q.stem for q in pngs)}) não batem com as do escuro ({sorted(escuras)})")
 
 
-def capturas_do_idioma(origem, tmp, lang, sub):
+def capturas_do_idioma(ctx, lang, sub):
+    origem = ctx.origem
     pasta = origem / "capturas" / lang / sub
     pngs = sorted(pasta.glob("*.png"))
     if not pngs:
@@ -76,19 +84,20 @@ def capturas_do_idioma(origem, tmp, lang, sub):
         return 0
     novos = []
     for png in pngs:
-        novos += converter_captura(png, tmp, lang, sub)
+        novos += converter_captura(png, ctx.tmp / lang / sub)
     trocar(RAIZ / "assets" / "capturas" / lang / sub, novos, "*.*-*.webp")
     if sub:
         avisar_temas_diferentes(origem, lang, pngs)
     return len(novos)
 
 
-def capturas(origem, tmp, sub=""):
+def capturas(ctx, sub=""):
     """sub="" é o tema escuro; sub="claro" é o claro (subpasta). O tema claro é opcional: sem a pasta, pula em silêncio."""
-    return sum(capturas_do_idioma(origem, tmp, lang, sub) for lang in IDIOMAS)
+    return sum(capturas_do_idioma(ctx, lang, sub) for lang in IDIOMAS)
 
 
-def og_do_idioma(origem, tmp, lang):
+def og_do_idioma(ctx, lang):
+    origem, tmp = ctx
     pngs = sorted((origem / "capturas" / lang).glob("*.png"))[:3]
     if len(pngs) < 3:
         print(f"aviso: {lang} tem menos de 3 capturas, a imagem de compartilhamento dele não foi refeita")
@@ -99,9 +108,9 @@ def og_do_idioma(origem, tmp, lang):
     return 1
 
 
-def og_imagens(origem, tmp):
+def og_imagens(ctx):
     """og:image de cada idioma: as três primeiras capturas lado a lado (cortadas embaixo) sobre o fundo do tema escuro."""
-    return sum(og_do_idioma(origem, tmp, lang) for lang in IDIOMAS)
+    return sum(og_do_idioma(ctx, lang) for lang in IDIOMAS)
 
 
 def avisar_sem_video(lang, suf, mp4):
@@ -124,22 +133,22 @@ def extrair_quadro(mp4, quadro):
         rodar("ffmpeg", "-y", "-i", mp4, "-frames:v", "1", "-vf", f"scale={LARGURA_VIDEO}:-2", quadro)
 
 
-def converter_video(mp4, tmp, lang, suf, h):
-    """Converte para WebM e MP4 e gera o poster; devolve os três arquivos novos."""
-    base = tmp / f"demo-{lang}{suf}.{h}"
+def converter_video(mp4, tmp, nome):
+    """Converte para WebM e MP4 e gera o poster; devolve os três arquivos novos. `nome` é "<idioma>[-claro].<hash>"."""
+    base = tmp / f"demo-{nome}"
     for comando in comandos_video(mp4, base):
         rodar(*comando)
     largura, altura = tamanho_de(Path(f"{base}.mp4"))
-    quadro = tmp / f"_poster-{lang}{suf}.png"
+    quadro = tmp / f"_poster-{nome}.png"
     extrair_quadro(mp4, quadro)
-    poster = tmp / f"demo-{lang}{suf}.{h}-{largura}x{altura}.webp"
+    poster = tmp / f"demo-{nome}-{largura}x{altura}.webp"
     rodar("cwebp", "-q", QUALIDADE_WEBP, quadro, "-o", poster)
     quadro.unlink()
     return [Path(f"{base}.webm"), Path(f"{base}.mp4"), poster]
 
 
-def video_do_idioma(origem, tmp, lang, suf):
-    mp4 = origem / "video" / f"demo-{lang}{suf}.mp4"
+def video_do_idioma(ctx, lang, suf):
+    mp4 = ctx.origem / "video" / f"demo-{lang}{suf}.mp4"
     if not mp4.is_file():
         avisar_sem_video(lang, suf, mp4)
         return 0
@@ -149,16 +158,17 @@ def video_do_idioma(origem, tmp, lang, suf):
     if video_pronto(lang, suf, h):
         print(f"{lang}: vídeo já convertido com esta origem e estes parâmetros, mantido (o WebM não sai idêntico a cada execução)")
         return 0
-    trocar(RAIZ / "assets" / "video", converter_video(mp4, tmp, lang, suf, h), f"demo-{lang}{suf}.*")
+    trocar(RAIZ / "assets" / "video", converter_video(mp4, ctx.tmp, f"{lang}{suf}.{h}"), f"demo-{lang}{suf}.*")
     return 1
 
 
-def videos(origem, tmp, suf=""):
+def videos(ctx, suf=""):
     """suf="" é o tema escuro; suf="-claro" é o claro (opcional: sem o arquivo, pula em silêncio)."""
-    return sum(video_do_idioma(origem, tmp, lang, suf) for lang in IDIOMAS)
+    return sum(video_do_idioma(ctx, lang, suf) for lang in IDIOMAS)
 
 
-def main():
+def verificar_ambiente():
+    """Sai com mensagem clara se faltar algum programa externo ou a pasta de origem; devolve a pasta."""
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     for programa in ("ffmpeg", "ffprobe", "cwebp", "convert"):
@@ -167,11 +177,16 @@ def main():
     origem = Path(sys.argv[1])
     if not origem.is_dir():
         falhar(f"pasta não encontrada: {origem}")
+    return origem
+
+
+def main():
+    origem = verificar_ambiente()
     with tempfile.TemporaryDirectory() as t:
-        tmp = Path(t)
-        c = capturas(origem, tmp) + capturas(origem, tmp, "claro")
-        v = videos(origem, tmp) + videos(origem, tmp, "-claro")
-        o = og_imagens(origem, tmp)
+        ctx = Contexto(origem, Path(t))
+        c = capturas(ctx) + capturas(ctx, "claro")
+        v = videos(ctx) + videos(ctx, "-claro")
+        o = og_imagens(ctx)
     if not (c or v):
         falhar("nada encontrado: esperava capturas/<idioma>/*.png ou video/demo-<idioma>.mp4")
     print(f"{c} imagens, {o} imagens de compartilhamento e {v} vídeos gerados em assets/. Rode python3 gerar.py.")
