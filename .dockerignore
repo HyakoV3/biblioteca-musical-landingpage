@@ -6,3 +6,13 @@ gerar.py
 verificar_traducoes.py
 i18n
 __pycache__
+config.py
+textos.py
+svgs.py
+midia.py
+layout.py
+secoes.py
+paginas.py
+saidas.py
+midia_conversao.py
+preparar_midia.py
