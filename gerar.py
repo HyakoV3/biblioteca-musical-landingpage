@@ -318,7 +318,7 @@ def topo(lang, outras, home_path):
 def rodape(lang, com_video=False, com_carrossel=False):
     extra = ('  <script src="/js/carousel.js"></script>\n' if com_carrossel else "") + ('  <script src="/js/video.js"></script>\n' if com_video else "")
     return f'''  <footer class="footer">
-    <p class="footer-aviso">{escape(tr(lang, "site.rodape_dev"))} {escape(tr(lang, "site.rodape_aviso"))}</p>
+    <p class="footer-aviso">{escape(tr(lang, "site.rodape_dev"))} {escape(tr(lang, "site.rodape_aviso"))}<br>{escape(tr(lang, "site.rodape_marca"))}</p>
     <nav class="footer-links" aria-label="{escape(tr(lang, "site.rodape_links"))}">
       <a href="{CAMINHOS[lang][1]}">{escape(tr(lang, "site.nav_privacidade"))}</a>
       <a href="{GITHUB}">{icone("simple-icons", "github", "icone icone-link")}GitHub</a>
