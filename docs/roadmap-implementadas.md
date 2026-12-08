@@ -1,12 +1,12 @@
-# Roadmap: implementadas (I1–I13, I19)
+# Roadmap: implementadas (I1–I13, I19–I24)
 
 > **Implementada** = saiu do papel, está na `main` e foi testada. Este arquivo é o **sumário do histórico**: o que sobrou de pendência de cada item está em [roadmap-pendencias.md](./roadmap-pendencias.md), e o que ainda é ideia sem decisão em [roadmap-ideias.md](./roadmap-ideias.md). A proposta que originou tudo, já arquivada, está em [archive/proposta-melhorias.md](./archive/proposta-melhorias.md).
 >
-> O número é a identidade do item, não a ordem: nada é renumerado ao mudar de arquivo. Uma ideia nova entra como **I20 ou mais** em `roadmap-ideias.md` (I14 a I18 já estão lá).
+> O número é a identidade do item, não a ordem: nada é renumerado ao mudar de arquivo. Uma ideia nova entra como **I25 ou mais** em `roadmap-ideias.md` (I14 a I18 já estão lá).
 >
 > ⚠️ **Estar aqui não quer dizer "está no ar".** O deploy é automático (webhook do Dokploy a cada push na `main`), mas confira sempre o site depois do merge.
 
-Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do código (I12).
+Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do código (I12); I20 a I24 em 2026-12-08 (PRs #22 a #27 e configurações fora do código).
 
 | # | O que foi | PR | Estado | O que sobrou |
 |---|---|---|---|---|
@@ -24,6 +24,11 @@ Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do có
 | **I12** | Deploy automático: webhook do GitHub (evento `push`) para o Dokploy. O endereço tem um token e fica **só** na configuração do webhook, nunca em arquivo do repositório (público) | fora do código | ✅ ping 200 | — |
 | **I13** | Código do **tema claro** nas capturas e no vídeo: o CSS mostra a versão do tema atual (`html.dark-mode`); o vídeo troca no mesmo ponto; a versão clara só vale se vier do mesmo idioma da escura; sem os arquivos claros mostra as escuras | #9 | ✅ no ar: capturas e vídeos claros nos 3 idiomas | — |
 | **I19** | Ícones do Iconify **sem CDN**: `icones/subset.json` local (7 ícones: Lucide para os seis cartões de recurso e o logo do GitHub do Simple Icons), embutidos como SVG inline pelo `gerar.py`; `icones/atualizar_subset.py` atualiza o subset à mão. Nenhuma requisição externa | #13 | ✅ no ar | Selo oficial da Play → **P2** |
+| **I20** | Política e recursos acompanhando o app na `v0.3.42-rc42`: permissões `FOREGROUND_SERVICE_MEDIA_PLAYBACK` e `FOREGROUND_SERVICE_MICROPHONE` com o motivo, diagnóstico de som listando saída de áudio e memória, filtro de ruído do gravador processado no aparelho, escolhas por hino; cartões de karaokê e gravador citam pulo de parte, laço de trecho e filtro de ruído; data da política em 8 de dezembro de 2026. Conferido contra o `AndroidManifest.xml` e o `docs/funcionalidades.md` do app | #22 | ✅ no ar | "Só a minha voz", capturas e vídeo novos (esperam a rc43), cartões de recursos novos e estado da Play → [roadmap-ideas.md](./roadmap-ideas.md) |
+| **I21** | Rodapé em duas linhas também antes da frase da marca: "…ou instituição." e, abaixo, "Android é uma marca da Google LLC." (chave `site.rodape_marca`, nos 3 idiomas) | #24 | ✅ no ar | — |
+| **I22** | **vandame-bot** revisando as PRs (`claude-code-review.yml`, token enterprise com fallback para o pessoal, prompt adaptado a um site estático) e workflow manual `Vandame manual` (`diagnostico` dos tokens e `projeto-inteiro`, que abre uma issue). Os 4 secrets estão no repositório; os tokens do Claude falhavam por lixo de colagem (`0~` na frente), regravados e conferidos | #23, #25 | ✅ no ar | Revisão não roda em `synchronize` (só `opened`, `ready_for_review`, `reopened`) → **P10** |
+| **I23** | **Proteção da `main`**: só por PR, check obrigatório `Site (páginas geradas e imagem)`, conversas resolvidas, sem force push nem exclusão, vale também para administradores (mesmas regras do app) | fora do código | ✅ ativa | — |
+| **I24** | Correções da revisão do projeto inteiro (issue #26): alvos de toque de 44 px, indicadores do carrossel com contraste e área de 44 px, aviso de idioma sem sobreposição, `absolute_redirect off`, `server_tokens off`, `gzip_vary`, CSP sem `data:` e com `object-src 'none'`, `aria-pressed` no tema, erro de `<source>` do vídeo, CI com `git add -N`, README | #27 | ✅ no ar | Itens não aplicados e o motivo estão na issue #26 → **P10** |
 
 ## Como foi decidido (resumo das escolhas que não estão óbvias no código)
 
