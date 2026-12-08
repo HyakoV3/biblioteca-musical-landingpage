@@ -86,9 +86,10 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .section { padding: 48px 0 56px; border-top: 1px solid var(--border); }
 .section h2 { text-align: center; font-size: 1.6rem; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 32px; }
-.card { background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
-.card h3 { font-size: 1rem; color: var(--gold); }
-.card p { color: var(--text-dim); margin: 0; font-size: 0.95rem; }
+/* O ícone e o título (h3) ficam na mesma linha: o h3 é bloco e quebraria para baixo do ícone, então o cartão é uma grade de duas colunas e o texto ocupa as duas. */
+.card { display: grid; grid-template-columns: auto 1fr; align-items: center; align-content: start; column-gap: 0.75rem; background: var(--bg-raised); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.card h3 { margin: 0; font-size: 1rem; color: var(--gold); }
+.card p { grid-column: 1 / -1; margin: 0.75rem 0 0; color: var(--text-dim); font-size: 0.95rem; }
 
 .steps { max-width: 62ch; margin: 24px auto 0; padding-left: 1.2rem; color: var(--text-dim); }
 .steps li { margin: 0.5em 0; }
@@ -206,7 +207,7 @@ html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.
 
 /* Ícones inline (Lucide e Simple Icons, via icones/subset.json). Herdam a cor do texto. */
 .icone { flex: none; }
-.card-icone { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; margin-bottom: 0.75rem; border-radius: 12px; background: rgba(128, 128, 128, 0.12); color: var(--gold); }
+.card-icone { display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; border-radius: 12px; background: rgba(128, 128, 128, 0.12); color: var(--gold); }
 .card-icone .icone { width: 1.4rem; height: 1.4rem; }
 .icone-btn { margin-right: 0.55rem; width: 1.2rem; height: 1.2rem; }
 .icone-link { margin-right: 0.35rem; vertical-align: -0.2em; }
