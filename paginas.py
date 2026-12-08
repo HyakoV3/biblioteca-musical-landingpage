@@ -17,8 +17,7 @@ CARTAO = '''        <article class="card">
 CTA_BAIXAR = '''        <a class="btn primary" href="{home}#baixar">[[home.cta_baixar]]</a>
 '''
 
-SECAO_BAIXAR = '''
-    <section id="baixar" class="section">
+SECAO_BAIXAR = '''    <section id="baixar" class="section">
       <h2>[[home.baixar_titulo]]</h2>
       <ol class="steps">
 {passos}
@@ -30,7 +29,6 @@ SECAO_BAIXAR = '''
         <p>[[home.fonte_backup]]</p>
       </aside>
     </section>
-
 '''
 
 NOTA_PLAY = '''      <p class="note">[[home.nota_play]]</p>

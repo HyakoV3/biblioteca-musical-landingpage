@@ -1,6 +1,6 @@
 # biblioteca-musical-landingpage
 
-Landing page do app [Biblioteca Musical](https://github.com/HyakoV3/biblioteca-musical), em **https://bibliotecamusical.app**: apresentação, como instalar e a **política de privacidade** (URL exigida pela Google Play), em pt-BR, en e es.
+Landing page do app [Biblioteca Musical](https://github.com/HyakoV3/biblioteca-musical), em **https://bibliotecamusical.app**: apresentação (a seção "Como instalar" fica escondida até o app ser liberado: `INSTALACAO_LIBERADA` em `config.py`) e a **política de privacidade** (URL exigida pela Google Play), em pt-BR, en e es.
 
 Site estático (HTML, CSS e JS puros), servido por nginx, no mesmo molde do `qtzl-landing`. O tema (claro e escuro, padrão escuro) segue o padrão do `driit-site` e as cores vêm do próprio app.
 
@@ -52,7 +52,7 @@ Precisa de `ffmpeg` (com libvpx-vp9 e libx264), `ffprobe`, `cwebp` e ImageMagick
 
 ## Medir downloads sem rastreadores
 
-O botão de download da seção "Como instalar" aponta para `/baixar/github`, que o nginx redireciona (302) para os releases. O clique aparece no log do nginx, e o GoAccess conta sem JavaScript de análise. O `/baixar/` está no `Disallow` do `robots.txt`.
+Quando `INSTALACAO_LIBERADA` for `True`, o botão de download da seção "Como instalar" aponta para `/baixar/github`, que o nginx redireciona (302) para os releases. O clique aparece no log do nginx, e o GoAccess conta sem JavaScript de análise. O `/baixar/` está no `Disallow` do `robots.txt`.
 
 ## Rodar local
 

@@ -1,10 +1,11 @@
 """Grava os arquivos gerados: as páginas, o sitemap.xml, o robots.txt e o llms.txt."""
-from config import ATUALIZADO, CAMINHOS, GITHUB, RAIZ, SITE
+from config import ATUALIZADO, CAMINHOS, GITHUB, INSTALACAO_LIBERADA, RAIZ, SITE
 from paginas import pagina_inicial, pagina_politica
 
+INSTALAR = ", como instalar" if INSTALACAO_LIBERADA else ""
 LLMS = (
     "# Biblioteca Musical\n\n> App gratuito para Android: letra dos hinos com destaque no ritmo (karaokê), partituras por instrumento, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores.\n\n"
-    f"Esta página ({SITE}) é a landing do app: recursos, como instalar e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.\n\n"
+    f"Esta página ({SITE}) é a landing do app: recursos{INSTALAR} e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.\n\n"
     f"- Política de privacidade: {SITE}/privacidade/\n- Código e releases: {GITHUB}\n"
 )
 ROBOTS = f"User-agent: *\nAllow: /\nDisallow: /baixar/\n\nSitemap: {SITE}/sitemap.xml\n"

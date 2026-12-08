@@ -93,10 +93,10 @@ def json_ld(lang):
         "inLanguage": ["pt-BR", "en", "es"],
         "isAccessibleForFree": True,
         "license": "https://opensource.org/license/mit",
-        "downloadUrl": RELEASES,
+        **({"downloadUrl": RELEASES} if INSTALACAO_LIBERADA else {}),
         "url": SITE + CAMINHOS[lang][0],
         "image": SITE + "/assets/logo-512.png",
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        **({"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}} if INSTALACAO_LIBERADA else {}),
     }
     return json.dumps(dados, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
