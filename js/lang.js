@@ -23,19 +23,24 @@
     return null;
   }
 
-  function mostrarAviso(quero) {
-    const destino = raiz.getAttribute("data-lang-" + quero);
-    const texto = raiz.getAttribute("data-sugestao-" + quero);
-    if (!destino || !texto) return;
+  function criarFaixa(texto) {
     const faixa = document.createElement("div");
     faixa.className = "lang-aviso";
     faixa.setAttribute("role", "region");
     faixa.setAttribute("aria-label", texto);
+    return faixa;
+  }
+
+  function criarLink(destino, texto, quero) {
     const link = document.createElement("a");
     link.href = destino;
     link.lang = quero === "pt" ? "pt-BR" : quero;
     link.textContent = texto;
     link.addEventListener("click", () => gravar(CHAVE, quero));
+    return link;
+  }
+
+  function criarBotaoFechar(faixa) {
     const fechar = document.createElement("button");
     fechar.type = "button";
     fechar.className = "lang-aviso-fechar";
@@ -45,6 +50,16 @@
       gravar(CHAVE_AVISO, "1");
       faixa.remove();
     });
+    return fechar;
+  }
+
+  function mostrarAviso(quero) {
+    const destino = raiz.getAttribute("data-lang-" + quero);
+    const texto = raiz.getAttribute("data-sugestao-" + quero);
+    if (!destino || !texto) return;
+    const faixa = criarFaixa(texto);
+    const link = criarLink(destino, texto, quero);
+    const fechar = criarBotaoFechar(faixa);
     faixa.append(link, fechar);
     document.body.insertBefore(faixa, document.body.firstChild);
   }

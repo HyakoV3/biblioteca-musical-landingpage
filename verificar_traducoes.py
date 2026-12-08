@@ -26,27 +26,59 @@ def parametros(texto):
     return sorted(re.findall(r"\{(\w+)\}", texto))
 
 
-def main():
+def carregar():
     sys.path.insert(0, str(PASTA.parent))
-    dic = {c: importlib.import_module(f"i18n.{c}").TEXTOS for c in codigos()}
+    return {c: importlib.import_module(f"i18n.{c}").TEXTOS for c in codigos()}
+
+
+def problemas_de_chaves(c, d, ref):
+    faltando = [f"{c}: falta a chave {k!r}" for k in sorted(set(ref) - set(d))]
+    sobrando = [f"{c}: chave {k!r} não existe em {REFERENCIA}" for k in sorted(set(d) - set(ref))]
+    return faltando + sobrando
+
+
+def problemas_de_parametros(c, d, ref):
+    return [
+        f"{c}: {k!r} tem parâmetros {parametros(d[k])}, esperado {parametros(v)}"
+        for k, v in ref.items()
+        if k in d and parametros(v) != parametros(d[k])
+    ]
+
+
+def problemas_de_idioma(c, d, ref):
+    return problemas_de_chaves(c, d, ref) + problemas_de_parametros(c, d, ref)
+
+
+def problemas_de_vazios(dic):
+    return [f"{c}: {k!r} está vazio" for c, d in dic.items() for k, v in d.items() if not v.strip()]
+
+
+def listar_problemas(dic):
     ref = dic[REFERENCIA]
     problemas = []
     for c, d in dic.items():
-        if c == REFERENCIA:
-            continue
-        problemas += [f"{c}: falta a chave {k!r}" for k in sorted(set(ref) - set(d))]
-        problemas += [f"{c}: chave {k!r} não existe em {REFERENCIA}" for k in sorted(set(d) - set(ref))]
-        for k, v in ref.items():
-            if k in d and parametros(v) != parametros(d[k]):
-                problemas.append(f"{c}: {k!r} tem parâmetros {parametros(d[k])}, esperado {parametros(v)}")
-    for c, d in dic.items():
-        problemas += [f"{c}: {k!r} está vazio" for k, v in d.items() if not v.strip()]
+        if c != REFERENCIA:
+            problemas += problemas_de_idioma(c, d, ref)
+    return problemas + problemas_de_vazios(dic)
+
+
+def imprimir_resumo(dic):
     print(f"idiomas: {', '.join(dic)} | chaves por idioma: " + ", ".join(f"{c} {len(d)}" for c, d in dic.items()))
+
+
+def imprimir_resultado(problemas):
     if problemas:
         print(f"\n{len(problemas)} problema(s):")
         print("\n".join(f"  - {p}" for p in problemas))
         sys.exit(1)
     print("Traduções consistentes.")
+
+
+def main():
+    dic = carregar()
+    problemas = listar_problemas(dic)
+    imprimir_resumo(dic)
+    imprimir_resultado(problemas)
 
 
 if __name__ == "__main__":
