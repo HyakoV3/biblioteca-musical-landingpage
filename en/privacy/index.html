@@ -53,16 +53,16 @@
     <article class="prose">
       <p><a href="/en/">← Back to home</a></p>
       <h1>Privacy policy</h1>
-      <p class="meta">Updated December 2, 2026. Applies to the Music Library app (Android), identifier app.bibliotecamusical.</p>
+      <p class="meta">Updated December 8, 2026. Applies to the Music Library app (Android), identifier app.bibliotecamusical.</p>
       <h2>Summary</h2>
       <p>Music Library <strong>does not collect, sell or share personal data</strong>. It does not ask for an account or login, has no ads, analytics or crash reporting, and uses no tracking SDKs.</p>
       <h2>What stays on your device only</h2>
       <ul>
-        <li><strong>Preferences</strong> (theme, language, chosen instrument, lyrics size and the like): stored on the device.</li>
+        <li><strong>Preferences</strong> (theme, language, chosen instrument, lyrics size and the like, plus choices made hymn by hymn): stored on the device.</li>
         <li><strong>Recordings</strong> made in the recorder: stored in the app's storage on the device. Nothing is uploaded.</li>
-        <li><strong>Microphone audio</strong> used by the tuner, the recorder and the sound diagnostics: processed on the device, on the spot. It is only saved if you record; the diagnostics do not save audio, only numbers.</li>
+        <li><strong>Microphone audio</strong> used by the tuner, the recorder and the sound diagnostics: processed on the device, on the spot, including the noise filter of the recorder, which runs entirely on the device and downloads nothing. It is only saved if you record; the diagnostics do not save audio, only numbers.</li>
         <li><strong>Downloaded content</strong> (hymnal, scores and sounds): stored on the device.</li>
-        <li><strong>Sound diagnostics results</strong> (optional): if you run the test in Settings, the app keeps the latest results on the device. They only hold numbers and device data (model, Android version, media volume). No audio is recorded.</li>
+        <li><strong>Sound diagnostics results</strong> (optional): if you run the test in Settings, the app keeps the latest results on the device. They only hold numbers and device data (model, Android version, media volume, the audio output in use and memory readings, such as free RAM and low-memory warnings from Android). No audio is recorded.</li>
       </ul>
       <p>You erase everything by uninstalling the app. Inside it, you can also remove the downloaded content and each recording.</p>
       <h2>What uses the internet</h2>
@@ -72,11 +72,11 @@
       <ul>
         <li><strong>Microphone</strong> (RECORD_AUDIO): for the tuner, the recorder and the optional sound diagnostics. The app asks when you use one of them.</li>
         <li><strong>Internet</strong>: only for the optional downloads above.</li>
-        <li><strong>Foreground service, notifications and keep awake</strong> (FOREGROUND_SERVICE, POST_NOTIFICATIONS, WAKE_LOCK): to play the hymn and record with the screen off, with controls in the notification.</li>
+        <li><strong>Foreground service, notifications and keep awake</strong> (FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, FOREGROUND_SERVICE_MICROPHONE, POST_NOTIFICATIONS, WAKE_LOCK): to play the hymn (media service) and record (microphone service) with the screen off, with controls in the notification.</li>
         <li><strong>Audio settings</strong> (MODIFY_AUDIO_SETTINGS): to choose the audio output.</li>
       </ul>
       <h2>Sharing a recording or the diagnostics</h2>
-      <p>When you tap share (a recording or the sound diagnostics file), the app hands the file to the app <strong>you choose</strong> in the Android menu. From then on that app's policy applies. The diagnostics file only holds numbers and device data, and you can see its contents before sending. Music Library shares nothing on its own.</p>
+      <p>When you tap share (a recording or the sound diagnostics file), the app hands the file to the app <strong>you choose</strong> in the Android menu. From then on that app's policy applies. The diagnostics file only holds numbers and device data (including memory and audio output), and you can see its contents before sending. Music Library shares nothing on its own.</p>
       <h2>Children</h2>
       <p>The app is not directed at children under 13 and collects no data from anyone, of any age.</p>
       <h2>Your rights</h2>

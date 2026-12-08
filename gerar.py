@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 SITE = "https://bibliotecamusical.app"
 EMAIL = "contato@bibliotecamusical.app"
-ATUALIZADO = "2026-12-01"
+ATUALIZADO = "2026-12-08"
 GITHUB = "https://github.com/HyakoV3/biblioteca-musical"
 RELEASES = GITHUB + "/releases"
 BAIXAR = "/baixar/github"  # o nginx redireciona para os releases (o clique aparece no log, sem JavaScript de análise)
