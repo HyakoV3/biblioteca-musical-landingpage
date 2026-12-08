@@ -8,6 +8,8 @@ Site estático (HTML, CSS e JS puros), servido por nginx, no mesmo molde do `qtz
 
 ```
 gerar.py                  gera as páginas a partir do texto (pt, en, es); o HTML gerado fica versionado
+config.py, textos.py, svgs.py, midia.py, layout.py, secoes.py, paginas.py, saidas.py   módulos do gerador (o gerar.py só chama o main)
+midia_conversao.py        comandos e nomes com hash do preparar_midia.py
 index.html                início (pt-BR)        privacidade/index.html     política (pt-BR)
 en/index.html             início (en)           en/privacy/index.html      política (en)
 es/index.html             início (es)           es/privacidad/index.html   política (es)
