@@ -34,7 +34,7 @@ jobs:
           T_VAR="TOKEN_${{ matrix.conta }}"; T="${!T_VAR}"
           echo "conta: ${{ matrix.conta }}"
           echo "tamanho: ${#T}"
-          echo "prefixo: ${T:0:10}  (esperado: sk-ant-oat)"
+          if [ "${T:0:10}" = "sk-ant-oat" ]; then echo "prefixo: ok"; else echo "::error::prefixo diferente de sk-ant-oat"; fi
           if [[ "$T" =~ [[:space:]] ]]; then echo "::error::o token tem espaço ou quebra de linha"; fi
           [ -n "$T" ] || echo "::error::o secret está vazio"
       - name: Chamada mínima ao Claude
