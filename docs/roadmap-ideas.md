@@ -6,7 +6,7 @@
 >
 > Este arquivo é **só uma lista de trabalho** para quem for atualizar o site. Os textos moram em `i18n/pt.py`, `en.py` e `es.py` (as três línguas juntas, `python3 verificar_traducoes.py`); depois rode `python3 gerar.py` e commite o HTML gerado junto. A lista antiga de ideias do site continua em [`roadmap-ideias.md`](./roadmap-ideias.md) (I14 a I18, sitemap, `llms.txt`, teste do carrossel); não foi mexida.
 
-Legenda: **P1** = o site está errado ou incompleto de um jeito que engana; **P2** = recurso novo que merece aparecer; **P3** = acabamento.
+> Legenda (prioridade **só deste arquivo**, não confundir com P1–P10 de `roadmap-pendencias.md`): **P1** = o site está errado ou incompleto de um jeito que engana; **P2** = recurso novo que merece aparecer; **P3** = acabamento.
 >
 > **Feito em 2026-12-08 (I20 em [roadmap-implementadas.md](./roadmap-implementadas.md), PR #22):** P1 da política (permissões, diagnóstico, filtro de ruído, escolhas por hino, data), e os cartões de karaokê e gravador com pulo de parte, laço e filtro de ruído. **Continua aberto aqui:** estado da Google Play, "Como instalar", "Só a minha voz", capturas e vídeo novos (depois da rc43), cartões de recursos novos, números e promessas, e o P3.
 

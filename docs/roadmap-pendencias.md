@@ -1,6 +1,6 @@
 # Roadmap: pendências (P2–P10)
 
-> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-02. (P1, vídeos no tema claro, foi entregue: ver I3 e I13.)
+> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-08. (P1, vídeos no tema claro, foi entregue: ver I3 e I13.)
 
 | # | Pendência | Veio de | Depende de | Urgência |
 |---|---|---|---|---|
