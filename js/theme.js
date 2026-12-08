@@ -12,7 +12,7 @@
     root.classList.toggle("dark-mode", dark);
     root.style.colorScheme = dark ? "dark" : "light";
     const btn = document.getElementById("theme-toggle");
-    if (btn) btn.setAttribute("title", dark ? rotulos.claro : rotulos.escuro);
+    if (btn) { btn.setAttribute("title", dark ? rotulos.claro : rotulos.escuro); btn.setAttribute("aria-pressed", dark ? "true" : "false"); }
   }
 
   function toggleTheme() {

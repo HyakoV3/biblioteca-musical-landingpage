@@ -23,7 +23,7 @@ robots.txt, sitemap.xml, llms.txt   gerados pelo gerar.py
 
 ## Editar o conteúdo
 
-Os textos ficam no `gerar.py` (dicionários `T` e `POLITICA`). Depois de mexer:
+Os textos ficam em `i18n/pt.py`, `en.py` e `es.py` (as mesmas chaves nos três; `python3 verificar_traducoes.py` confere). Depois de mexer:
 
 ```bash
 python3 gerar.py        # reescreve as 6 páginas, o sitemap, o robots e o llms.txt

@@ -56,7 +56,7 @@
   });
   videos.forEach((v) => {
     // Falha só conta no vídeo à mostra (o outro tema pode nem ter sido pedido); vale também para falha nos <source>.
-    v.addEventListener("error", (ev) => { if (ev.currentTarget === ativo()) semBotao(); }, true);
+    v.addEventListener("error", (ev) => { if (ev.currentTarget === ativo() && (ev.target === ev.currentTarget ? ev.currentTarget.networkState === HTMLMediaElement.NETWORK_NO_SOURCE : ev.target === ev.currentTarget.querySelector("source:last-of-type"))) semBotao(); }, true);
     v.addEventListener("loadedmetadata", aplicarPendente);
     v.addEventListener("play", rotulo);
     v.addEventListener("pause", rotulo);

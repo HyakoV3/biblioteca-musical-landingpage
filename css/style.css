@@ -57,7 +57,7 @@ h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; }
 .theme-toggle {
   position: fixed; top: 1rem; right: 1rem; z-index: 1000;
   display: flex; align-items: center; justify-content: center;
-  width: 2.5rem; height: 2.5rem; padding: 0;
+  width: 2.75rem; height: 2.75rem; padding: 0;
   border: 0.15rem dashed currentColor; border-radius: 50%;
   background: transparent; color: var(--text); cursor: pointer; transition: background 0.2s;
 }
@@ -122,12 +122,12 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 /* Aviso de idioma (js/lang.js): uma faixa discreta no topo, sem redirecionar. */
 .lang-aviso {
   display: flex; align-items: center; justify-content: center; gap: 12px;
-  padding: 10px 16px; background: var(--bg-raised); border-bottom: 1px solid var(--border);
+  padding: 10px 4.5rem 10px 16px; background: var(--bg-raised); border-bottom: 1px solid var(--border);
   font-size: 0.95rem;
 }
 .lang-aviso a { font-weight: 600; }
 .lang-aviso-fechar {
-  min-width: 2.5rem; min-height: 2.5rem; padding: 0; border: 0; border-radius: 50%;
+  min-width: 2.75rem; min-height: 2.75rem; padding: 0; border: 0; border-radius: 50%;
   background: transparent; color: var(--text-dim); font-size: 1.4rem; line-height: 1; cursor: pointer;
 }
 .lang-aviso-fechar:hover { background: rgba(128, 128, 128, 0.15); color: var(--text); }
@@ -156,7 +156,7 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .p-carousel-js .p-carousel-item { width: auto; flex: 0 0 calc(100% / var(--n, 3)); scroll-snap-align: none; }
 .p-carousel-prev-button, .p-carousel-next-button {
   align-self: center; flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center; width: 2.5rem; height: 2.5rem; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
@@ -166,20 +166,22 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .p-carousel-pause:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 
 .p-carousel-footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; }
-.p-carousel-indicator-list { display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 1rem; margin: 0; list-style: none; }
+.p-carousel-indicator-list { display: flex; flex-direction: row; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1rem; margin: 0; list-style: none; }
 .p-carousel-indicator-button {
   display: flex; width: 1.75rem; height: 0.5rem; padding: 0; margin: 0; border: 0; border-radius: var(--radius);
-  background: var(--border); cursor: pointer; transition: background-color 0.2s;
+  background: var(--text-dim); opacity: 0.8; cursor: pointer; transition: background-color 0.2s, opacity 0.2s, width 0.2s;
+  position: relative;
 }
-.p-carousel-indicator-button:hover { background: var(--text-dim); }
-.p-carousel-indicator-active .p-carousel-indicator-button { background: var(--link); }
+.p-carousel-indicator-button::before { content: ""; position: absolute; inset: -1.25rem -0.5rem; }
+.p-carousel-indicator-button:hover { opacity: 1; }
+.p-carousel-indicator-active .p-carousel-indicator-button { background: var(--link); opacity: 1; width: 2.5rem; }
 .p-carousel-pause {
-  display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; padding: 0;
   border: 0; border-radius: 50%; background: transparent; color: var(--text-dim); cursor: pointer;
 }
 .p-carousel-pause[hidden] { display: none; }
 .p-carousel-pause:hover { background: rgba(128, 128, 128, 0.18); color: var(--text); }
-@media (max-width: 520px) { .p-carousel-prev-button, .p-carousel-next-button { width: 2rem; height: 2rem; } }
+@media (max-width: 520px) { .p-carousel-prev-button, .p-carousel-next-button { width: 2.75rem; height: 2.75rem; } }
 @media (prefers-reduced-motion: reduce) { .p-carousel-js .p-carousel-item-list { transition: none; } }
 
 /* Tema: com as duas versões, a do tema atual aparece (a classe dark-mode vem do theme-init.js, antes da pintura). */
