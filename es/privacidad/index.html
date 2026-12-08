@@ -53,16 +53,16 @@
     <article class="prose">
       <p><a href="/es/">← Volver al inicio</a></p>
       <h1>Política de privacidad</h1>
-      <p class="meta">Actualizada el 2 de diciembre de 2026. Vale para la app Biblioteca Musical (Android), identificador app.bibliotecamusical.</p>
+      <p class="meta">Actualizada el 8 de diciembre de 2026. Vale para la app Biblioteca Musical (Android), identificador app.bibliotecamusical.</p>
       <h2>Resumen</h2>
       <p>Biblioteca Musical <strong>no recopila, no vende y no comparte datos personales</strong>. No pide cuenta ni inicio de sesión, no tiene anuncios, analíticas ni informes de fallos, y no usa SDK de rastreo.</p>
       <h2>Lo que se queda solo en tu dispositivo</h2>
       <ul>
-        <li><strong>Preferencias</strong> (tema, idioma, instrumento elegido, tamaño de la letra y similares): guardadas en el dispositivo.</li>
+        <li><strong>Preferencias</strong> (tema, idioma, instrumento elegido, tamaño de la letra y similares, además de elecciones hechas himno por himno): guardadas en el dispositivo.</li>
         <li><strong>Grabaciones</strong> hechas en la grabadora: guardadas en el almacenamiento de la app, en el dispositivo. No se envía nada.</li>
-        <li><strong>Audio del micrófono</strong> usado por el afinador, la grabadora y el diagnóstico de sonido: procesado en el dispositivo, al instante. Solo se guarda si grabas; el diagnóstico no guarda audio, solo números.</li>
+        <li><strong>Audio del micrófono</strong> usado por el afinador, la grabadora y el diagnóstico de sonido: procesado en el dispositivo, al instante, incluido el filtro de ruido de la grabadora, que funciona por completo en el dispositivo y no descarga nada. Solo se guarda si grabas; el diagnóstico no guarda audio, solo números.</li>
         <li><strong>Contenido descargado</strong> (himnario, partituras y sonidos): guardado en el dispositivo.</li>
-        <li><strong>Resultado del diagnóstico de sonido</strong> (opcional): si haces la prueba en Ajustes, la app guarda en el dispositivo los últimos resultados, que solo tienen números y datos del dispositivo (modelo, versión de Android, volumen multimedia). No se graba ningún audio.</li>
+        <li><strong>Resultado del diagnóstico de sonido</strong> (opcional): si haces la prueba en Ajustes, la app guarda en el dispositivo los últimos resultados, que solo tienen números y datos del dispositivo (modelo, versión de Android, volumen multimedia, la salida de audio en uso y medidas de memoria, como la RAM libre y los avisos de poca memoria de Android). No se graba ningún audio.</li>
       </ul>
       <p>Lo borras todo desinstalando la app. Dentro de ella también puedes quitar el contenido descargado y cada grabación.</p>
       <h2>Lo que usa internet</h2>
@@ -72,11 +72,11 @@
       <ul>
         <li><strong>Micrófono</strong> (RECORD_AUDIO): para el afinador, la grabadora y el diagnóstico de sonido opcional. La app lo pide cuando usas uno de ellos.</li>
         <li><strong>Internet</strong>: solo para las descargas opcionales de arriba.</li>
-        <li><strong>Servicio en primer plano, notificaciones y mantener encendido</strong> (FOREGROUND_SERVICE, POST_NOTIFICATIONS, WAKE_LOCK): para reproducir el himno y grabar con la pantalla apagada, con los controles en la notificación.</li>
+        <li><strong>Servicio en primer plano, notificaciones y mantener encendido</strong> (FOREGROUND_SERVICE, FOREGROUND_SERVICE_MEDIA_PLAYBACK, FOREGROUND_SERVICE_MICROPHONE, POST_NOTIFICATIONS, WAKE_LOCK): para reproducir el himno (servicio de medios) y grabar (servicio de micrófono) con la pantalla apagada, con los controles en la notificación.</li>
         <li><strong>Ajustes de audio</strong> (MODIFY_AUDIO_SETTINGS): para elegir la salida de audio.</li>
       </ul>
       <h2>Compartir una grabación o el diagnóstico</h2>
-      <p>Cuando tocas compartir (una grabación o el archivo del diagnóstico de sonido), la app entrega el archivo a la aplicación que <strong>tú elijas</strong> en el menú de Android. Desde ahí vale la política de esa aplicación. El archivo del diagnóstico solo tiene números y datos del dispositivo, y puedes ver su contenido antes de enviarlo. Biblioteca Musical no comparte nada por su cuenta.</p>
+      <p>Cuando tocas compartir (una grabación o el archivo del diagnóstico de sonido), la app entrega el archivo a la aplicación que <strong>tú elijas</strong> en el menú de Android. Desde ahí vale la política de esa aplicación. El archivo del diagnóstico solo tiene números y datos del dispositivo (incluida la memoria y la salida de audio), y puedes ver su contenido antes de enviarlo. Biblioteca Musical no comparte nada por su cuenta.</p>
       <h2>Niños</h2>
       <p>La app no está dirigida a menores de 13 años y no recopila datos de nadie, de ninguna edad.</p>
       <h2>Tus derechos</h2>
