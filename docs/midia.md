@@ -11,7 +11,7 @@ python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/[claro/
 python3 gerar.py
 ```
 
-Precisa de `ffmpeg` (com libvpx-vp9 e libx264), `ffprobe`, `cwebp` e ImageMagick (`convert`, para a `og:image`). O código está em `preparar_midia.py` e `midia_conversao.py`; quem lê os nomes gerados é o `midia.py`.
+Precisa de `ffmpeg` (com libvpx-vp9 e libx264), `ffprobe`, `cwebp` e ImageMagick (`convert`, para a `og:image`). O tema claro é opcional. Use só o pacote de exemplo (hinos de domínio público) nas capturas e no vídeo. O código está em `preparar_midia.py` e `midia_conversao.py`; quem lê os nomes gerados é o `midia.py`.
 
 ## Tema claro e escuro
 
