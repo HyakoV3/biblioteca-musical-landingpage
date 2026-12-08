@@ -6,8 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent
-IDIOMAS = ("pt", "en", "es")
+from config import IDIOMAS, RAIZ
+
 LARGURAS = (360, 540, 720)
 LARGURA_VIDEO = 360  # o celular da página é pequeno: 360 px de largura bastam e mantêm o arquivo em ~1 a 2 MB
 QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS = 80, 38, 30, 24
@@ -15,7 +15,7 @@ QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS = 80, 38, 30, 24
 PARAMETROS = repr((LARGURAS, LARGURA_VIDEO, QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS)).encode()
 # O layout da og:image também entra no hash (largura, raio, fundo, qualidade, posições).
 PARAMETROS_OG = repr((1200, 630, 340, 24, "#0b1220", 85, 60, 370, 26)).encode()
-NOME_CAPTURA = re.compile(r"\d+-[a-z]+(?:-[a-z]+)*")  # o mesmo padrão que o gerar.py aceita
+NOME_CAPTURA = re.compile(r"\d+-[a-z]+(?:-[a-z]+)*")  # o mesmo nome que o midia.py (_ARQ_CAPTURA) aceita
 
 
 def falhar(msg):

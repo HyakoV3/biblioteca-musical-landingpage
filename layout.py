@@ -1,7 +1,6 @@
 """A moldura de cada página: cabeçalho (<head>), topo e rodapé."""
 import json
 from dataclasses import dataclass
-from html import escape
 
 from config import CAMINHOS, EMAIL, GITHUB, IDIOMAS, LANG_HTML, OG_LOCALE, RELEASES, SITE
 from midia import imagem_og

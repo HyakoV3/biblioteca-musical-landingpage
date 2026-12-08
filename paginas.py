@@ -72,9 +72,11 @@ POLITICA = '''  <main>
 
 def conferir_icones():
     """Confere cedo (com mensagem clara) que há um ícone para cada cartão e que todos estão no subset."""
-    assert contar("home.rec.{}.titulo") == len(ICONES_RECURSOS), "ICONES_RECURSOS precisa ter um ícone para cada cartão home.rec.N"
+    if contar("home.rec.{}.titulo") != len(ICONES_RECURSOS):
+        raise SystemExit("ICONES_RECURSOS precisa ter um ícone para cada cartão home.rec.N")
     for nome in ICONES_RECURSOS:
-        assert nome in SUBSET["lucide"]["icons"], f"o ícone lucide:{nome} não está em icones/subset.json (rode icones/atualizar_subset.py)"
+        if nome not in SUBSET["lucide"]["icons"]:
+            raise SystemExit(f"o ícone lucide:{nome} não está em icones/subset.json (rode icones/atualizar_subset.py)")
 
 
 def _cartoes():

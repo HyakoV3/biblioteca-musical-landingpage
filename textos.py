@@ -12,7 +12,7 @@ def carregar():
 
 
 DIC = carregar()
-_TOKEN = re.compile(r"\[\[([\w.]+)\]\]")
+_TOKEN = re.compile(r"\[\[([\w.-]+)\]\]")
 
 
 def tr(lang, chave, **params):

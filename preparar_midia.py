@@ -11,7 +11,7 @@ A pasta de origem tem (as pastas de idioma e o vídeo são opcionais; o que falt
 
 Saída (versionada, o deploy não tem build):
   assets/capturas/<idioma>[/claro]/<NN>-<nome>.<hash>-<largura>.webp   larguras 360, 540 e 720 (srcset)
-  assets/video/demo-<idioma>[-claro].<hash>.webm e .mp4, e o poster demo-<idioma>[-claro].<hash>-<largura>x<altura>.webp (o gerar.py lê o tamanho do nome)
+  assets/video/demo-<idioma>[-claro].<hash>.webm e .mp4, e o poster demo-<idioma>[-claro].<hash>-<largura>x<altura>.webp (o midia.py lê o tamanho do nome)
 
 Também gera a imagem de compartilhamento (og:image, 1200x630) de cada idioma, com as três primeiras capturas:
   assets/og-<idioma>.<hash>.jpg

@@ -4,7 +4,7 @@
 Só roda à mão, quando se troca ou acrescenta um ícone (precisa de internet). O gerar.py **não** usa rede: lê o subset.json já versionado
 e embute cada ícone como SVG inline nas páginas, então o site não faz nenhuma requisição a CDN.
 
-Para usar um ícone novo, acrescente "conjunto:nome" em ICONES, rode este script e use icone("conjunto", "nome") no gerar.py.
+Para usar um ícone novo, acrescente "conjunto:nome" em ICONES, rode este script e use icone("conjunto", "nome") (svgs.py) nos módulos de páginas.
 """
 import json
 import os

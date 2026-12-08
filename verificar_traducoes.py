@@ -6,7 +6,7 @@ Uso:  python3 verificar_traducoes.py     # sai com código 1 se achar algum prob
 Verifica, tendo o português (i18n/pt.py) como referência:
   - todo idioma tem exatamente as mesmas chaves (nenhuma faltando, nenhuma sobrando);
   - os parâmetros {entre chaves} de cada texto são os mesmos do português;
-  - nenhum texto está vazio.
+  - nenhum texto está vazio nem contém "[[" (reservado aos moldes do gerador).
 """
 import importlib
 import re
@@ -53,13 +53,18 @@ def problemas_de_vazios(dic):
     return [f"{c}: {k!r} está vazio" for c, d in dic.items() for k, v in d.items() if not v.strip()]
 
 
+def problemas_de_tokens(dic):
+    """"[[chave]]" é reservado aos moldes do gerador (textos.preencher): um texto traduzido não pode conter."""
+    return [f"{c}: {k!r} contém '[[', reservado aos moldes" for c, d in dic.items() for k, v in d.items() if "[[" in v]
+
+
 def listar_problemas(dic):
     ref = dic[REFERENCIA]
     problemas = []
     for c, d in dic.items():
         if c != REFERENCIA:
             problemas += problemas_de_idioma(c, d, ref)
-    return problemas + problemas_de_vazios(dic)
+    return problemas + problemas_de_vazios(dic) + problemas_de_tokens(dic)
 
 
 def imprimir_resumo(dic):
