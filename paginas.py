@@ -1,7 +1,7 @@
 """O corpo das páginas: a inicial e a política de privacidade."""
 from html import escape
 
-from config import BAIXAR, CAMINHOS, IDIOMAS
+from config import BAIXAR, CAMINHOS, IDIOMAS, INSTALACAO_LIBERADA
 from layout import Pagina, cabecalho, rodape, topo
 from midia import midia_capturas, midia_video
 from secoes import secao_capturas, secao_video
@@ -14,17 +14,37 @@ CARTAO = '''        <article class="card">
           <p>[[home.rec.{i}.texto]]</p>
         </article>'''
 
+CTA_BAIXAR = '''        <a class="btn primary" href="{home}#baixar">[[home.cta_baixar]]</a>
+'''
+
+SECAO_BAIXAR = '''
+    <section id="baixar" class="section">
+      <h2>[[home.baixar_titulo]]</h2>
+      <ol class="steps">
+{passos}
+      </ol>
+      <div class="cta"><a class="btn primary" href="{baixar}">{icone_github}[[home.baixar_btn]]</a></div>
+      <aside class="aviso-fonte" aria-labelledby="fonte-titulo">
+        <h3 id="fonte-titulo">[[home.fonte_titulo]]</h3>
+        <p>[[home.fonte_texto]]</p>
+        <p>[[home.fonte_backup]]</p>
+      </aside>
+    </section>
+
+'''
+
+NOTA_PLAY = '''      <p class="note">[[home.nota_play]]</p>
+'''
+
 HOME = '''  <main>
     <section class="hero">
       <img src="/assets/logo-512.png" alt="[[site.nome]]" class="hero-mark" width="180" height="180">
       <h1>[[home.h1]]</h1>
       <p class="hero-sub">[[home.sub]]</p>
       <div class="cta">
-        <a class="btn primary" href="{home}#baixar">[[home.cta_baixar]]</a>
-        <a class="btn" href="{privacidade}">[[home.cta_privacidade]]</a>
+{cta_baixar}        <a class="btn" href="{privacidade}">[[home.cta_privacidade]]</a>
       </div>
-      <p class="note">[[home.nota_play]]</p>
-      <ul class="provas">
+{nota_play}      <ul class="provas">
 {provas}
       </ul>
     </section>
@@ -42,19 +62,7 @@ HOME = '''  <main>
       <div class="cta"><a class="btn" href="{privacidade}">[[home.priv_link]]</a></div>
     </section>
 
-    <section id="baixar" class="section">
-      <h2>[[home.baixar_titulo]]</h2>
-      <ol class="steps">
-{passos}
-      </ol>
-      <div class="cta"><a class="btn primary" href="{baixar}">{icone_github}[[home.baixar_btn]]</a></div>
-      <aside class="aviso-fonte" aria-labelledby="fonte-titulo">
-        <h3 id="fonte-titulo">[[home.fonte_titulo]]</h3>
-        <p>[[home.fonte_texto]]</p>
-        <p>[[home.fonte_backup]]</p>
-      </aside>
-    </section>
-  </main>
+{secao_baixar}  </main>
 
 '''
 
@@ -95,8 +103,11 @@ def pagina_inicial(lang):
     outras = {l: CAMINHOS[l][0] for l in CAMINHOS}
     corpo = HOME.format(
         home=home, privacidade=privacidade, baixar=BAIXAR, cards=_cartoes(),
-        provas=_itens(lang, "home.prova"), passos=_itens(lang, "home.passo"),
-        capturas=secao_capturas(lang), video=secao_video(lang), icone_github=icone("simple-icons", "github", "icone icone-btn"),
+        provas=_itens(lang, "home.prova"),
+        cta_baixar=CTA_BAIXAR.format(home=home) if INSTALACAO_LIBERADA else "",
+        nota_play=NOTA_PLAY if INSTALACAO_LIBERADA else "",
+        secao_baixar=SECAO_BAIXAR.format(baixar=BAIXAR, passos=_itens(lang, "home.passo"), icone_github=icone("simple-icons", "github", "icone icone-btn")) if INSTALACAO_LIBERADA else "",
+        capturas=secao_capturas(lang), video=secao_video(lang),
     )
     pagina = Pagina(lang, "home", "site.titulo", "site.descricao", home, outras)
     com_video, com_carrossel = bool(midia_video(lang)), bool(midia_capturas(lang))
