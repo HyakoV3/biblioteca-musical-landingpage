@@ -2,7 +2,7 @@
 import json
 from dataclasses import dataclass
 
-from config import CAMINHOS, EMAIL, GITHUB, IDIOMAS, LANG_HTML, OG_LOCALE, RELEASES, SITE
+from config import CAMINHOS, EMAIL, GITHUB, IDIOMAS, INSTALACAO_LIBERADA, LANG_HTML, OG_LOCALE, RELEASES, SITE
 from midia import imagem_og
 from svgs import ICONE_PARA_CLARO, ICONE_PARA_ESCURO, icone
 from textos import preencher, tr
@@ -54,8 +54,7 @@ TOPO = '''  <header class="topbar">
     </a>
     <nav class="topbar-nav" aria-label="[[site.nome]]">
       <a href="{home}#recursos">[[site.nav_recursos]]</a>
-      <a href="{home}#baixar">[[site.nav_baixar]]</a>
-      <a href="{privacidade}">[[site.nav_privacidade]]</a>
+{nav_baixar}      <a href="{privacidade}">[[site.nav_privacidade]]</a>
       <span class="lang" role="group" aria-label="[[site.lang_rotulo]]">{seletor}</span>
     </nav>
   </header>
@@ -94,10 +93,10 @@ def json_ld(lang):
         "inLanguage": ["pt-BR", "en", "es"],
         "isAccessibleForFree": True,
         "license": "https://opensource.org/license/mit",
-        "downloadUrl": RELEASES,
+        **({"downloadUrl": RELEASES} if INSTALACAO_LIBERADA else {}),
         "url": SITE + CAMINHOS[lang][0],
         "image": SITE + "/assets/logo-512.png",
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+        **({"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}} if INSTALACAO_LIBERADA else {}),
     }
     return json.dumps(dados, ensure_ascii=False, indent=2).replace("</", "<\\/")
 
@@ -132,6 +131,7 @@ def _seletor(lang, outras):
 def topo(lang, outras, home_path):
     html = TOPO.format(
         home=home_path, privacidade=CAMINHOS[lang][1], seletor=_seletor(lang, outras),
+        nav_baixar='      <a href="{}#baixar">[[site.nav_baixar]]</a>\n'.format(home_path) if INSTALACAO_LIBERADA else "",
         icone_claro=ICONE_PARA_CLARO, icone_escuro=ICONE_PARA_ESCURO,
     )
     return preencher(lang, html)
