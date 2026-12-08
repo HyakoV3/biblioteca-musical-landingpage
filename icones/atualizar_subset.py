@@ -25,25 +25,38 @@ def baixar(url):
         return json.load(r)
 
 
-def main():
-    saida = {}
-    for prefixo, nomes in ICONES.items():
-        conjunto = baixar(f"{API}/{prefixo}.json?icons={','.join(nomes)}")
-        faltando = [n for n in nomes if n not in conjunto.get("icons", {})]
-        if faltando:
-            raise SystemExit(f"erro: {prefixo} não tem {faltando}")
-        info = baixar(f"{API}/collections?prefixes={prefixo}")[prefixo]
-        saida[prefixo] = {
-            "prefix": prefixo,
-            "info": {"name": info["name"], "author": info.get("author", {}), "license": info.get("license", {})},
-            "width": conjunto.get("width", info.get("width", 24)),
-            "height": conjunto.get("height", info.get("height", 24)),
-            "icons": conjunto["icons"],
-        }
+def buscar_conjunto(prefixo, nomes):
+    conjunto = baixar(f"{API}/{prefixo}.json?icons={','.join(nomes)}")
+    faltando = [n for n in nomes if n not in conjunto.get("icons", {})]
+    if faltando:
+        raise SystemExit(f"erro: {prefixo} não tem {faltando}")
+    return conjunto
+
+
+def montar_entrada(prefixo, conjunto, info):
+    return {
+        "prefix": prefixo,
+        "info": {"name": info["name"], "author": info.get("author", {}), "license": info.get("license", {})},
+        "width": conjunto.get("width", info.get("width", 24)),
+        "height": conjunto.get("height", info.get("height", 24)),
+        "icons": conjunto["icons"],
+    }
+
+
+def gravar_atomico(saida):
     # Escrita atômica: se o script morrer no meio, o subset.json anterior continua inteiro.
     tmp = DESTINO.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     os.replace(tmp, DESTINO)
+
+
+def main():
+    saida = {}
+    for prefixo, nomes in ICONES.items():
+        conjunto = buscar_conjunto(prefixo, nomes)
+        info = baixar(f"{API}/collections?prefixes={prefixo}")[prefixo]
+        saida[prefixo] = montar_entrada(prefixo, conjunto, info)
+    gravar_atomico(saida)
     print(f"{sum(len(c['icons']) for c in saida.values())} ícones em {DESTINO}")
 
 
