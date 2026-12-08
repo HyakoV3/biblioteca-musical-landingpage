@@ -1,0 +1,93 @@
+name: Vandame manual
+# Rodado à mão (Actions → Vandame manual → Run workflow). Dois modos:
+#  - diagnostico: testa cada token do Claude com uma chamada mínima e mostra o erro real (sem imprimir o token).
+#  - projeto-inteiro: o vandame revisa o repositório todo, como está, e abre uma issue com os achados.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "O que rodar"
+        type: choice
+        options: [diagnostico, projeto-inteiro]
+        default: diagnostico
+jobs:
+  diagnostico:
+    if: inputs.modo == 'diagnostico'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        conta: [ENTERPRISE, PESSOAL]
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Formato do token (sem mostrar o valor)
+        env:
+          TOKEN_ENTERPRISE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_ENTERPRISE }}
+          TOKEN_PESSOAL: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_PESSOAL }}
+        run: |
+          T_VAR="TOKEN_${{ matrix.conta }}"; T="${!T_VAR}"
+          echo "conta: ${{ matrix.conta }}"
+          echo "tamanho: ${#T}"
+          echo "prefixo: ${T:0:10}  (esperado: sk-ant-oat)"
+          if [[ "$T" =~ [[:space:]] ]]; then echo "::error::o token tem espaço ou quebra de linha"; fi
+          [ -n "$T" ] || echo "::error::o secret está vazio"
+      - name: Chamada mínima ao Claude
+        env:
+          TOKEN_ENTERPRISE: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_ENTERPRISE }}
+          TOKEN_PESSOAL: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_PESSOAL }}
+        run: |
+          T_VAR="TOKEN_${{ matrix.conta }}"
+          export CLAUDE_CODE_OAUTH_TOKEN="${!T_VAR}"
+          claude -p "Responda apenas: ok" --output-format json 2>&1 | sed -E 's/sk-ant-[A-Za-z0-9_-]+/sk-ant-***/g' | tee saida.txt
+          grep -q '"is_error":false' saida.txt || { echo "::error::a chamada falhou; leia a saída acima"; exit 1; }
+
+  projeto-inteiro:
+    if: inputs.modo == 'projeto-inteiro'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+      id-token: write
+    env:
+      PROMPT_REVIEW: >-
+        Revise o repositório inteiro, como está na branch atual (não há PR): leia os arquivos, não só o diff. Seja rigoroso: NÃO descarte achados por serem menores ou de baixa severidade. Reporte também: entradas vazias/nulas não tratadas, tratamento de erro ausente ou engolido, uso inseguro de dados externos e segredos hardcoded. Neste projeto (landing page estática do app Biblioteca Musical: HTML, CSS e JS puros gerados por gerar.py a partir de i18n/pt.py, en.py e es.py, servida por nginx, em pt, en e es) confira também: (1) a política de privacidade continua verdadeira em relação ao app (permissões, dados coletados, o que usa a internet) e nas três línguas; (2) as páginas geradas, o sitemap.xml e o llms.txt batem com o gerar.py, e todo texto existe nos três idiomas; (3) segurança: CSP e cabeçalhos do nginx, sem CDN, sem fonte ou script externo, sem rastreadores, links externos com rel adequado; (4) acessibilidade: alvos de toque de 44 px, contraste nos temas claro e escuro, movimento reduzido, texto alternativo, estado que não dependa só de cor; (5) promessas do site: nada que o app não faça (iOS, Google Play antes de confirmada, domínio público do hinário completo, funcionalidades só rascunhadas); (6) mídia: hash no nome, peso razoável, sem dado pessoal nas imagens; (7) workflows em .github/workflows e a Dockerfile. Ignore apenas estilo e preferências subjetivas. Ao terminar, abra UMA issue com `gh issue create --title "Revisão do projeto inteiro (vandame)" --body ...` listando cada achado com arquivo, linha, o problema e a correção sugerida; se não houver achados, diga isso na issue.
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.VANDAME_APP_ID }}
+          private-key: ${{ secrets.VANDAME_APP_PRIVATE_KEY }}
+      - uses: anthropics/claude-code-action@v1
+        id: claude_enterprise
+        continue-on-error: true
+        env:
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_ENTERPRISE }}
+          github_token: ${{ steps.app-token.outputs.token }}
+          prompt: ${{ env.PROMPT_REVIEW }}
+          claude_args: '--allowedTools "Bash(gh issue create:*)"'
+      - name: Aviso do fallback de token
+        if: steps.claude_enterprise.outcome == 'failure'
+        run: echo "::warning title=Fallback de token::O token enterprise do Claude falhou; a revisão está rodando com o token pessoal."
+      - uses: anthropics/claude-code-action@v1
+        if: steps.claude_enterprise.outcome == 'failure'
+        env:
+          CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN_PESSOAL }}
+          github_token: ${{ steps.app-token.outputs.token }}
+          prompt: ${{ env.PROMPT_REVIEW }}
+          claude_args: '--allowedTools "Bash(gh issue create:*)"'
