@@ -80,6 +80,79 @@ Fazer uma rodada nova de capturas (3 idiomas, escuro e claro), no fluxo do `prep
 - **Mencionar o repositório do app e as licenças de terceiros** (sons, RNNoise, GTCRN, ícones): o app tem a tela "Créditos e licenças". O site pode ter uma linha de créditos ou um link para `docs/licencas-de-terceiros.md` do repositório do app.
 - **Aviso de idioma e Search Console** (I17 da lista antiga): segue pendente, não depende do app.
 
+## Ideia: página "Apoie o projeto" (Pix e GitHub Sponsors)
+
+- **Status:** rascunho **revisado** (2026-12-17; revisão técnica de um Opus 5 conferida contra o código), **sem decisão final**. **Só publicar depois** de (1) a resposta da Play ao pedido de produção e (2) o responsável fechar a questão dos direitos do conteúdo dos hinos (ver "Por que esperar").
+- **Origem:** o responsável, 2026-12-17: criar um link de apoio com **chave Pix aleatória**, **QR Code do Pix** e o link do **GitHub Sponsors**, para atender quem apoia do Brasil (Pix) e de fora (GitHub Sponsors). "Pode ser uma modal ou uma página mesmo, bibliotecamusical.app, qualquer coisa."
+- **Prioridade:** P3 (acabamento), e **travada** pelo item "Por que esperar".
+
+### O que se deseja
+Um link discreto "Apoie o projeto" no **rodapé do site** (nunca no app nem na ficha da Play), levando a uma página com:
+1. **Pix:** o **QR Code** estático e dois botões de copiar: a **chave** (para "Pix com chave") e o **código "copia e cola"** (para "Pix copia e cola"). Quem abre a página no próprio celular não consegue escanear a tela; para ele, copiar é o caminho principal, e a página diz em que campo do banco colar cada um.
+2. **GitHub Sponsors:** link externo, para quem apoia de fora do Brasil. **Só entra quando o perfil de Sponsors estiver ativo e aprovado** (exige cadastro com dados fiscais e bancários; confirmar que a conta/região está habilitada).
+3. **Texto curto nas três línguas**, em forma **positiva** (ver "Texto"): o app é e continua gratuito, a contribuição não libera nada e cobre domínio, servidor e aparelhos de teste.
+
+### Leitura de Claude (marcada como tal)
+- **Página, não modal** (confirmado na revisão): funciona sem JavaScript, tem endereço próprio para compartilhar e imprimir, e não pede tratamento de foco. Alternativas piores: seção `#apoie` na home (a mais barata, mas fica na página que todo mundo vê primeiro, contra o "discreto"), `<dialog>` (JS novo, sem URL) e página só em pt (quebra a paridade do `verificar_traducoes.py`).
+- **Chave aleatória** não expõe CPF nem telefone. **O nome do titular aparece sempre** no app do banco do pagador (nome e CPF mascarado, do cadastro do Pix), seja qual for o texto do campo `59` do payload; pôr "BIBLIOTECA MUSICAL" no `59` só dá uma diferença visível na tela do pagador.
+- **A chave não é segredo, mas fica no Git para sempre:** o repositório é público e o HTML gerado é commitado. Para chave aleatória isso não é risco de segurança; não escrevê-la neste roadmap é só higiene. Se a chave mudar, o QR e o HTML mudam (ver "Troca de chave").
+- **Por que esperar:** o app lida com hinos de terceiros e a frase de direitos do conteúdo ainda está pendente de confirmação do responsável. Hoje o projeto é gratuito e sem anúncios; pedir dinheiro no site muda esse quadro. Com o pedido de produção na Play em análise, também não vale mexer em nada que sugira monetização.
+- **GitHub Sponsors pesa pouco para este público** (músicos no Brasil pagam em Pix); o link é para quem está fora.
+- **Fora do técnico:** doação a pessoa física pode ter ITCMD conforme o estado e entra na declaração do IR. O responsável deve saber antes.
+
+### Texto (proposta, o responsável revisa)
+- **Forma positiva**, porque a negativa ("não é pagamento pelo conteúdo dos hinos") chama atenção justamente para a questão de direitos pendente. Algo como: "O app é e continua gratuito. A contribuição não libera nada e ajuda a pagar o domínio, o servidor e os aparelhos de teste." E: "Não somos uma instituição; a contribuição não é dedutível."
+- **Evitar palavras religiosas** ("oferta", "dízimo"): o rodapé afirma "Sem vínculo com nenhuma igreja" (`i18n/pt.py:84`).
+
+### Pix estático (BR Code, padrão do Banco Central)
+- **Campos:** `00`=`01`; `26` com `00`=`br.gov.bcb.pix` (minúsculo) e `01`=a chave aleatória (UUID de 36 caracteres), no máximo 99 caracteres no total; `52`=`0000`; `53`=`986`; `58`=`BR`; `59` nome do recebedor (até 25); `60` cidade (até 15); `62` com `05`=`***` (estático sem identificador); `6304` + CRC. `01`=`11` é opcional no estático; **nunca** `12` (uso único). **Sem `54` (valor):** o pagador digita.
+- **CRC16/CCITT-FALSE** (polinômio 0x1021, início 0xFFFF) sobre o payload inteiro **incluindo** `6304`, em 4 dígitos hexa **maiúsculos**.
+- **Armadilhas:** acento ou ç em `59`/`60` (o tamanho deixa de bater e alguns bancos recusam: **ASCII, maiúsculo**); txid vazio, com espaço ou acima de 25; tamanho de campo com 1 dígito; CRC em minúsculas. O payload fica em torno de **150 caracteres** (com chave UUID, nome de até 25 e cidade de até 15) (o limite é 512).
+- **QR:** correção de erro **M**, zona de silêncio de 4 módulos, sem micro-QR (`segno.make(payload, micro=False, error="m")`). **Módulos escuros sobre fundo branco fixo nos dois temas** (o site é escuro por padrão; QR invertido falha em muitos leitores; não usar `currentColor`).
+
+### Perguntas em aberto
+1. Quando publicar: depois da resposta da Play e da decisão sobre os direitos? (proposta: sim, nessa ordem)
+2. Texto final da página (forma positiva acima), revisado pelo responsável.
+3. O perfil do GitHub Sponsors existe? Se não, a página sai só com o Pix e `SPONSORS_URL` fica vazio.
+4. Textos do `59` (nome) e `60` (cidade) do payload.
+5. A página é **indexada** (sitemap e `llms.txt`) ou `noindex` e fora deles, para ficar realmente discreta?
+6. O link "Apoie" aparece no rodapé das **páginas de política**? O app mostra `bibliotecamusical.app/privacidade` (como texto, sem link, em `CartoesSobre.svelte`) e a ficha da Play aponta para a política: risco baixo, mas o mais limpo é **não pôr o link no rodapé da política** enquanto o pedido de produção está em análise, ou ligá-lo só depois da aprovação (flag como `INSTALACAO_LIBERADA` em `config.py`).
+7. A seção **P6 ("Este site")** da política (pendente, em `roadmap-pendencias.md`) sai antes ou junto? Com o Pix, o recebedor passa a ver nome e CPF mascarado de quem doa: a política precisa dizer isso, que não se guarda nem publica em outro lugar e que não há lista de apoiadores sem consentimento.
+8. **Troca de chave:** procedimento para regenerar o QR e o payload (ver abaixo).
+
+### Impacto técnico (conferido no código do site)
+- **`CAMINHOS` é um dict por idioma cujo valor é uma tupla `(home, política)` lida por posição** (`CAMINHOS[lang][0]` e `[1]`) (`config.py:17-21`; usos em `paginas.py:100`, `:140-141`, `layout.py:97`, `:133`, `:143`, `saidas.py:24`, `:31`). A página nova exige trocar a tupla por um dict (`{"home","politica","apoie"}`) ou acrescentar um 3º elemento, e ajustar todos os usos. **O `sitemap()` e o `LLMS` (texto fixo) não acrescentam a página sozinhos** (`saidas.py:6-36`): mexer neles, conforme a decisão de indexar. O hreflang sai de graça (`_hreflangs`, `layout.py:104-108`; `data-lang-*` do `lang.js` vêm de `Pagina.outras`). Corrigir a mensagem "6 páginas" (`gerar.py:2` e `:21`) e o README.
+- **O `Dockerfile` copia cada pasta da raiz** (`Dockerfile:4-11`): sem `COPY apoie/ /usr/share/nginx/html/apoie/`, `/apoie/` dá 404 em produção (`/en/support/` e `/es/apoyo/` vão junto com `en/` e `es/`).
+- **CI** (`ci.yml:45`): incluir `/apoie/ /en/support/ /es/apoyo/` na lista do curl. O passo "páginas batem com o gerar.py" roda sem dependências: **o `gerar.py` não pode importar `segno`** (quebraria o CI e a regra "só precisa de Python 3" do README). Proposta: o **QR sai de um script à parte** (como `preparar_midia.py` e `icones/atualizar_subset.py`), que usa `segno` e grava um SVG versionado; o `gerar.py` só monta o payload e confere o CRC com a stdlib, o que vira teste barato no CI.
+- **Cache do SVG:** `.svg` leva `expires 30d` e `Cache-Control public` (`nginx.conf:53-57`). O nome do arquivo precisa levar **hash** (`pix-qr.<hash8>.svg`), como as capturas; senão uma troca de chave deixa visitantes até 30 dias com o QR velho.
+- **CSP** (`seguranca.conf:7`): `script-src 'self'; style-src 'self'; img-src 'self'; form-action 'none'`. O botão de copiar vai em `js/copiar.js` (inline e `onclick` são bloqueados), carregado só nessa página: hoje `rodape(lang, com_video=False, com_carrossel=False)` monta a variável local `extra` com os `<script>` (`layout.py:139-143`), então a página nova acrescenta um parâmetro `com_copiar=False` que põe `js/copiar.js` nesse `extra` (`layout.py:140-141`). O QR como `<img src="/assets/...svg">` é permitido (`data:` não); inline `<svg>` também (como `svgs.icone()`), mas sem `style=` nem `<style>` dentro (confira o SVG do `segno`). Nenhuma chamada externa.
+- **Clipboard:** `navigator.clipboard.writeText` exige contexto seguro e gesto do usuário (o clique basta); teste local por `http://IP-da-LAN` falha, use localhost ou produção. **Sem JS:** a chave e o código ficam em texto selecionável (`<code>` com `user-select: all`); os botões saem com `hidden` e o JS só os mostra se `navigator.clipboard` existir; "Copiado" numa região `aria-live="polite"`. O `Permissions-Policy` não bloqueia `clipboard-write`.
+- **GitHub Sponsors:** link simples, `rel="noreferrer"` (o `Referrer-Policy: strict-origin-when-cross-origin` mandaria a origem), sem `target=_blank` (os links externos de hoje, como o do GitHub no rodapé, não têm `rel` nenhum, então este seria o primeiro com `noreferrer`); a política pode citar o GitHub como terceiro, como já faz para os downloads.
+- **Acessibilidade:** reaproveitar `.btn` (alvo de 48 px) e o `:focus-visible` existente; CSS novo em rem, com px entre parênteses nos comentários; `alt` do QR descritivo, sem repetir a chave; a chave e o código rotulados (`<dt>`/`<dd>` ou `aria-describedby`) em vez de soletrados sem contexto.
+
+### Troca de chave
+Rodar o script (nova chave em `config.py`: `PIX_CHAVE`, `PIX_NOME`, `PIX_CIDADE`) para gerar o SVG com hash novo e o payload; `python3 gerar.py`; commitar o HTML e o SVG; remover o SVG antigo. O hash no nome evita o cache de 30 dias.
+
+### Plano de implementação (enxuto)
+1. **Script offline** (`pix_qr.py`): `payload(chave, nome, cidade)` e `crc16` só com stdlib; gera `assets/pix/qr.<hash8>.svg` com `segno`; imprime o payload. `SPONSORS_URL = None` em `config.py`.
+2. **`config.py`:** `CAMINHOS` vira dict com `apoie` (`/apoie/`, `/en/support/`, `/es/apoyo/`); ajustar todos os usos.
+3. **`paginas.py`:** `pagina_apoie(lang)` (QR por `<img>`, chave e código em `<code>`, botões ocultos, Sponsors só se `SPONSORS_URL`). **`layout.py`:** link no rodapé (por flag; fora das páginas de política enquanto a Play analisa) e `rodape(..., com_copiar=True)` carregando `js/copiar.js`.
+4. **`js/copiar.js` e `css/style.css`:** mostrar os botões, copiar, `aria-live`; caixa branca do QR; `.btn` reaproveitado.
+5. **Textos** em `i18n/pt.py`, `en.py`, `es.py` (`apoie.*` e `site.nav_apoie`); `python3 verificar_traducoes.py`.
+6. **`saidas.py`:** sitemap e `LLMS` conforme a decisão de indexar.
+7. **Infra e docs:** `Dockerfile` (`COPY apoie/`), `ci.yml:45` e uma conferência de CRC no CI (stdlib); `gerar.py` e README ("6 páginas" vira 9).
+8. **Política:** seção "Este site" (P6) com os dados que chegam pelo Pix e pelo GitHub, e a data `ATUALIZADO`.
+9. **Verificação:** `python3 gerar.py` e `git diff`; `docker build` e `run`, curl nas 3 rotas e no SVG; navegador com JS ligado e desligado, tema claro e escuro, só teclado e leitor de tela; escanear e colar em 2 ou 3 bancos; DevTools sem nenhuma requisição externa.
+
+### Critérios de aceitação (propostos)
+- O link "Apoie" aparece só no rodapé do site nas três línguas (e **não** no rodapé da política enquanto a Play analisa); não há link no app nem na ficha da Play.
+- O payload passa na conferência de CRC no CI; o QR e o "copia e cola" foram testados em pelo menos 2 bancos.
+- O QR é escuro sobre branco nos dois temas; o SVG tem hash no nome.
+- A página funciona com JS desligado (chave e código selecionáveis, botões ocultos); o botão tem rótulo, foco visível e alvo de 48 px; o "Copiado" é anunciado ao leitor de tela.
+- `/apoie/`, `/en/support/` e `/es/apoyo/` dão 200 na imagem do nginx; nenhum `style=` nem script inline; nenhuma requisição externa; a CSP segue estrita; `verificar_traducoes.py` passa.
+- O texto está na forma positiva nas três línguas e a política (P6) cita os dados que chegam pelo Pix.
+- Só é mesclada depois da resposta da Play e da decisão sobre os direitos.
+
 ## O que **não** mudar
 
 - **Nada de iOS.** O app tem build iOS sem assinatura no CI, mas não há conta Apple paga nem distribuição; o site não deve sugerir iPhone.
