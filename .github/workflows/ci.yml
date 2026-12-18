@@ -24,7 +24,7 @@ jobs:
           from pathlib import Path
           raiz = Path(".")
           ruim = []
-          REDIRECIONAMENTOS = {"/baixar/github"}  # existem só no nginx (testados no passo da imagem)
+          REDIRECIONAMENTOS = {"/baixar/github", "/baixar/play"}  # existem só no nginx (testados no passo da imagem)
           for html in raiz.rglob("*.html"):
               for alvo in re.findall(r'(?:href|src)="(/[^"#?]*)', html.read_text(encoding="utf-8")):
                   if alvo in REDIRECIONAMENTOS:
@@ -49,3 +49,7 @@ jobs:
           cab=$(curl -s -o /dev/null -D - http://127.0.0.1:8080/baixar/github)
           echo "$cab" | head -1 | grep -q ' 302' || { echo "::error::/baixar/github não devolveu 302"; exit 1; }
           echo "$cab" | grep -i '^location: https://github.com/HyakoV3/biblioteca-musical/releases' || { echo "::error::/baixar/github não aponta para os releases"; exit 1; }
+          # O botão da Google Play também: 302 para a página do app na loja.
+          cab=$(curl -s -o /dev/null -D - http://127.0.0.1:8080/baixar/play)
+          echo "$cab" | head -1 | grep -q ' 302' || { echo "::error::/baixar/play não devolveu 302"; exit 1; }
+          echo "$cab" | grep -i '^location: https://play.google.com/store/apps/details?id=app.bibliotecamusical' || { echo "::error::/baixar/play não aponta para a Google Play"; exit 1; }
