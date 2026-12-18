@@ -79,6 +79,10 @@ main { max-width: var(--max-width); margin: 0 auto; padding: 0 16px; }
   border-radius: var(--radius); border: 1px solid var(--border); background: var(--bg-raised); color: var(--text); font-weight: 600;
 }
 .btn:hover { text-decoration: none; border-color: var(--link); }
+/* Selo oficial da Google Play: sem alterar cor nem layout (diretrizes do Google); altura de 56 px (mínimo de 28 px) e espaço livre de 1/4 da altura (14 px) em volta. */
+.selo-play { display: inline-flex; padding: 14px; border-radius: var(--radius); }
+.selo-play img { display: block; height: 56px; width: auto; }
+.selo-play:hover { text-decoration: none; opacity: 0.9; }
 .btn.primary { background: var(--link); border-color: var(--link); color: var(--bg); }
 html:not(.dark-mode) .btn.primary { color: #fff; }
 .note { color: var(--text-dim); font-size: 0.9rem; margin-top: 14px; }

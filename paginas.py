@@ -23,7 +23,7 @@ SECAO_BAIXAR = '''    <section id="baixar" class="section">
 {passos}
       </ol>
       <div class="cta">
-        <a class="btn primary" href="{baixar_play}">[[home.baixar_play]]</a>
+        <a class="selo-play" href="{baixar_play}"><img src="/assets/selos/google-play-{lang}.png" alt="[[home.baixar_play]]" width="188" height="56"></a>
         <a class="btn" href="{baixar}">{icone_github}[[home.baixar_btn]]</a>
       </div>
       <p class="note">[[home.apk_nota]]</p>
@@ -104,7 +104,7 @@ def pagina_inicial(lang):
         home=home, privacidade=privacidade, baixar=BAIXAR, cards=_cartoes(),
         provas=_itens(lang, "home.prova"),
         cta_baixar=CTA_BAIXAR.format(home=home) if INSTALACAO_LIBERADA else "",
-        secao_baixar=SECAO_BAIXAR.format(baixar=BAIXAR, baixar_play=BAIXAR_PLAY, passos=_itens(lang, "home.passo"), icone_github=icone("simple-icons", "github", "icone icone-btn")) if INSTALACAO_LIBERADA else "",
+        secao_baixar=SECAO_BAIXAR.format(baixar=BAIXAR, baixar_play=BAIXAR_PLAY, lang=lang, passos=_itens(lang, "home.passo"), icone_github=icone("simple-icons", "github", "icone icone-btn")) if INSTALACAO_LIBERADA else "",
         capturas=secao_capturas(lang), video=secao_video(lang),
     )
     pagina = Pagina(lang, "home", "site.titulo", "site.descricao", home, outras)

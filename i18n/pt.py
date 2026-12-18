@@ -35,7 +35,7 @@ TEXTOS = {
     'home.passo.1': 'Abra a página do app na Google Play e toque em Instalar.',
     'home.passo.2': 'No app, em Ajustes → Conteúdo, baixe o hinário e as partituras do seu instrumento.',
     'home.baixar_btn': 'APK no GitHub',
-    'home.baixar_play': 'Baixar na Google Play',
+    'home.baixar_play': 'Disponível no Google Play',
     'home.apk_nota': 'Prefere o APK? Baixe o release mais recente no GitHub e permita a instalação de apps desconhecidos, se o Android pedir.',
     'site.rodape_dev': 'Biblioteca Musical é um app independente.',
     'site.rodape_contato': 'Contato',
