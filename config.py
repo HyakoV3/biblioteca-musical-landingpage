@@ -7,9 +7,11 @@ EMAIL = "contato@bibliotecamusical.app"
 ATUALIZADO = "2026-12-08"
 GITHUB = "https://github.com/HyakoV3/biblioteca-musical"
 RELEASES = GITHUB + "/releases"
-# Enquanto o app não está liberado ao público, a seção "Como instalar", os botões "Baixar" que levam a ela e a nota "Em breve na Google Play" ficam fora das páginas.
-# Mude para True quando for liberar: os textos (home.baixar_*, home.passo.*, home.fonte_*, home.nota_play) continuam nos i18n.
-INSTALACAO_LIBERADA = False
+# Enquanto o app não está liberado ao público (na Google Play), a seção "Como instalar" e os botões "Baixar" que levam a ela ficam fora das páginas.
+# True quando o app estiver na loja: o botão principal leva à Google Play (PLAY) e o APK do GitHub fica como opção secundária.
+INSTALACAO_LIBERADA = True
+PLAY = "https://play.google.com/store/apps/details?id=app.bibliotecamusical"
+BAIXAR_PLAY = "/baixar/play"  # o nginx redireciona para a Google Play (o clique aparece no log, sem JavaScript de análise)
 BAIXAR = "/baixar/github"  # o nginx redireciona para os releases (o clique aparece no log, sem JavaScript de análise)
 
 IDIOMAS = ("pt", "en", "es")

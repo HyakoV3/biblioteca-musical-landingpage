@@ -1,7 +1,7 @@
 """O corpo das páginas: a inicial e a política de privacidade."""
 from html import escape
 
-from config import BAIXAR, CAMINHOS, IDIOMAS, INSTALACAO_LIBERADA
+from config import BAIXAR, BAIXAR_PLAY, CAMINHOS, IDIOMAS, INSTALACAO_LIBERADA
 from layout import Pagina, cabecalho, rodape, topo
 from midia import midia_capturas, midia_video
 from secoes import secao_capturas, secao_video
@@ -22,16 +22,17 @@ SECAO_BAIXAR = '''    <section id="baixar" class="section">
       <ol class="steps">
 {passos}
       </ol>
-      <div class="cta"><a class="btn primary" href="{baixar}">{icone_github}[[home.baixar_btn]]</a></div>
+      <div class="cta">
+        <a class="btn primary" href="{baixar_play}">[[home.baixar_play]]</a>
+        <a class="btn" href="{baixar}">{icone_github}[[home.baixar_btn]]</a>
+      </div>
+      <p class="note">[[home.apk_nota]]</p>
       <aside class="aviso-fonte" aria-labelledby="fonte-titulo">
         <h3 id="fonte-titulo">[[home.fonte_titulo]]</h3>
         <p>[[home.fonte_texto]]</p>
         <p>[[home.fonte_backup]]</p>
       </aside>
     </section>
-'''
-
-NOTA_PLAY = '''      <p class="note">[[home.nota_play]]</p>
 '''
 
 HOME = '''  <main>
@@ -42,7 +43,7 @@ HOME = '''  <main>
       <div class="cta">
 {cta_baixar}        <a class="btn" href="{privacidade}">[[home.cta_privacidade]]</a>
       </div>
-{nota_play}      <ul class="provas">
+      <ul class="provas">
 {provas}
       </ul>
     </section>
@@ -103,8 +104,7 @@ def pagina_inicial(lang):
         home=home, privacidade=privacidade, baixar=BAIXAR, cards=_cartoes(),
         provas=_itens(lang, "home.prova"),
         cta_baixar=CTA_BAIXAR.format(home=home) if INSTALACAO_LIBERADA else "",
-        nota_play=NOTA_PLAY if INSTALACAO_LIBERADA else "",
-        secao_baixar=SECAO_BAIXAR.format(baixar=BAIXAR, passos=_itens(lang, "home.passo"), icone_github=icone("simple-icons", "github", "icone icone-btn")) if INSTALACAO_LIBERADA else "",
+        secao_baixar=SECAO_BAIXAR.format(baixar=BAIXAR, baixar_play=BAIXAR_PLAY, passos=_itens(lang, "home.passo"), icone_github=icone("simple-icons", "github", "icone icone-btn")) if INSTALACAO_LIBERADA else "",
         capturas=secao_capturas(lang), video=secao_video(lang),
     )
     pagina = Pagina(lang, "home", "site.titulo", "site.descricao", home, outras)
