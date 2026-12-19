@@ -22,7 +22,7 @@ A regra do README: se o app mudou o que coleta, envia ou pede, a política muda 
 4. **Frase "A única coisa que usa a internet é o download opcional"** (`home.priv_texto`, `politica.3.b.1`): continua verdadeira hoje (hinário, partituras e sons, só no repositório `biblioteca-musical-pacotes`). Só reconferir se algo novo entrar no app antes da publicação.
 5. **Preferências guardadas no aparelho (`politica.2.b.1.li.1`).** A lista "tema, idioma, instrumento escolhido, tamanho da letra e semelhantes" continua certa. O app passou a guardar também escolhas **por hino** (por exemplo a voz em destaque do "Só a minha voz", até 200 hinos), sempre só no aparelho. Não exige mudança, mas dá para acrescentar "e a escolha de vozes de cada hino".
 
-## P1. Estado da Google Play (`home.nota_play`, `home.fonte_titulo`, `home.fonte_texto`, `home.fonte_backup`)
+## P1. Estado da Google Play (`home.nota_play`, `home.fonte_titulo`, `home.fonte_texto`, `home.fonte_backup`) **(resolvido em 2026-12-18: app em produção; botão e selo da Google Play no site, PRs #38 e #40; o texto abaixo é o histórico)**
 
 - Hoje o site diz: "Em breve na Google Play (teste fechado em andamento). Por enquanto, o APK está nos releases do GitHub."
 - O responsável disse em 2026-12-08 que **já criou o pacote no console Android**. **Perguntar a ele** o que isso significa na prática (teste fechado ativo? aprovado? já em produção? link público do app?) e só então reescrever. **Não afirmar** "disponível na Play" sem confirmação: no nosso registro o teste fechado do rc23 tinha aprovação **não confirmada**.
@@ -82,21 +82,23 @@ Fazer uma rodada nova de capturas (3 idiomas, escuro e claro), no fluxo do `prep
 
 ## Ideia: página "Apoie o projeto" (Pix e GitHub Sponsors)
 
-- **Status:** rascunho **revisado** (2026-12-17; revisão técnica de um Opus 5 conferida contra o código), **sem decisão final**. **Só publicar depois** de (1) a resposta da Play ao pedido de produção e (2) o responsável fechar a questão dos direitos do conteúdo dos hinos (ver "Por que esperar").
+- **Status:** rascunho **revisado** (2026-12-17; revisão técnica de um Opus 5 conferida contra o código), **com decisões parciais do responsável em 2026-12-18** (linha abaixo). **Só publicar depois** de o responsável fechar a questão dos direitos do conteúdo dos hinos (ver "Por que esperar"). A condição da resposta da Play já foi cumprida: o app está em produção na Play desde 2026-12-18 (conferido pelo link público da loja; o site já traz o botão da Google Play, PRs #38 e #40).
+- **Decisões do responsável (2026-12-18):** (1) **página, não modal**; (2) a chave do Pix pode ser o **e-mail `contato@bibliotecamusical.app`** em vez da aleatória (ver "Chave por e-mail"); (3) a página abre com **ajuda com o tempo** (preparar músicas de domínio público e programar) e a parte do **dinheiro fica enxuta**. Prévia feita à mão, fora do repositório, com QR, chave e Sponsors de exemplo. **A condição "resposta da Play" já foi cumprida** (o app está em produção desde 2026-12-18); falta só a questão dos direitos do conteúdo dos hinos.
 - **Origem:** o responsável, 2026-12-17: criar um link de apoio com **chave Pix aleatória**, **QR Code do Pix** e o link do **GitHub Sponsors**, para atender quem apoia do Brasil (Pix) e de fora (GitHub Sponsors). "Pode ser uma modal ou uma página mesmo, bibliotecamusical.app, qualquer coisa."
 - **Prioridade:** P3 (acabamento), e **travada** pelo item "Por que esperar".
 
 ### O que se deseja
-Um link discreto "Apoie o projeto" no **rodapé do site** (nunca no app nem na ficha da Play), levando a uma página com:
-1. **Pix:** o **QR Code** estático e dois botões de copiar: a **chave** (para "Pix com chave") e o **código "copia e cola"** (para "Pix copia e cola"). Quem abre a página no próprio celular não consegue escanear a tela; para ele, copiar é o caminho principal, e a página diz em que campo do banco colar cada um.
-2. **GitHub Sponsors:** link externo, para quem apoia de fora do Brasil. **Só entra quando o perfil de Sponsors estiver ativo e aprovado** (exige cadastro com dados fiscais e bancários; confirmar que a conta/região está habilitada).
-3. **Texto curto nas três línguas**, em forma **positiva** (ver "Texto"): o app é e continua gratuito, a contribuição não libera nada e cobre domínio, servidor e aparelhos de teste.
+Um link discreto "Apoie o projeto" no **rodapé do site** (nunca no app nem na ficha da Play), levando a uma página (decidido: **página, não modal**) que abre com a **ajuda com o tempo** e só depois, e de forma enxuta, o dinheiro:
+0. **Ajude com o seu tempo** (primeiro bloco, decidido em 2026-12-18): (a) **preparar músicas de domínio público**: transcrever ou revisar partituras (de preferência em MuseScore, que é o que o conversor lê) de hinos e canções livres de direitos, **sempre com a fonte e a prova de domínio público**, para entrarem nas bibliotecas do app; (b) **programar**: o código é aberto (corrigir erros, melhorar telas, testar em aparelhos diferentes). Dois caminhos de contato: as tarefas abertas no GitHub e `contato@bibliotecamusical.app`. Possíveis extras, a decidir: tradução dos textos do app e teste em aparelhos. Cuidado: a página **não aceita arquivos nem partituras sem prova de domínio público**; a triagem de direitos é do responsável, e a linguagem não pode sugerir que qualquer partitura serve.
+1. **Pix (bloco enxuto, uma frase de contexto: "cobre o domínio, o servidor e os aparelhos de teste; não libera nada no app"):** o **QR Code** estático e dois botões de copiar: a **chave** (para "Pix com chave") e o **código "copia e cola"** (para "Pix copia e cola"). Quem abre a página no próprio celular não consegue escanear a tela; para ele, copiar é o caminho principal, e a página diz em que campo do banco colar cada um.
+2. **GitHub Sponsors:** uma linha ("De fora do Brasil: GitHub Sponsors"), link externo, para quem apoia de fora do Brasil. **Só entra quando o perfil de Sponsors estiver ativo e aprovado** (exige cadastro com dados fiscais e bancários; confirmar que a conta/região está habilitada).
+3. **Texto curto nas três línguas** (abertura: "O app é e continua gratuito"; evitar "feito por voluntários" se não for verdade no momento), em forma **positiva** (ver "Texto"): o app é e continua gratuito, a contribuição não libera nada e cobre domínio, servidor e aparelhos de teste.
 
 ### Leitura de Claude (marcada como tal)
 - **Página, não modal** (confirmado na revisão): funciona sem JavaScript, tem endereço próprio para compartilhar e imprimir, e não pede tratamento de foco. Alternativas piores: seção `#apoie` na home (a mais barata, mas fica na página que todo mundo vê primeiro, contra o "discreto"), `<dialog>` (JS novo, sem URL) e página só em pt (quebra a paridade do `verificar_traducoes.py`).
 - **Chave aleatória** não expõe CPF nem telefone. **O nome do titular aparece sempre** no app do banco do pagador (nome e CPF mascarado, do cadastro do Pix), seja qual for o texto do campo `59` do payload; pôr "BIBLIOTECA MUSICAL" no `59` só dá uma diferença visível na tela do pagador.
 - **A chave não é segredo, mas fica no Git para sempre:** o repositório é público e o HTML gerado é commitado. Para chave aleatória isso não é risco de segurança; não escrevê-la neste roadmap é só higiene. Se a chave mudar, o QR e o HTML mudam (ver "Troca de chave").
-- **Por que esperar:** o app lida com hinos de terceiros e a frase de direitos do conteúdo ainda está pendente de confirmação do responsável. Hoje o projeto é gratuito e sem anúncios; pedir dinheiro no site muda esse quadro. Com o pedido de produção na Play em análise, também não vale mexer em nada que sugira monetização.
+- **Por que esperar:** o app lida com hinos de terceiros e a frase de direitos do conteúdo ainda está pendente de confirmação do responsável. Hoje o projeto é gratuito e sem anúncios; pedir dinheiro no site muda esse quadro. (Atualizado em 2026-12-18: a Play já aprovou e o app está em produção; o que falta aqui é só a questão dos direitos.)
 - **GitHub Sponsors pesa pouco para este público** (músicos no Brasil pagam em Pix); o link é para quem está fora.
 - **Fora do técnico:** doação a pessoa física pode ter ITCMD conforme o estado e entra na declaração do IR. O responsável deve saber antes.
 
@@ -104,19 +106,28 @@ Um link discreto "Apoie o projeto" no **rodapé do site** (nunca no app nem na f
 - **Forma positiva**, porque a negativa ("não é pagamento pelo conteúdo dos hinos") chama atenção justamente para a questão de direitos pendente. Algo como: "O app é e continua gratuito. A contribuição não libera nada e ajuda a pagar o domínio, o servidor e os aparelhos de teste." E: "Não somos uma instituição; a contribuição não é dedutível."
 - **Evitar palavras religiosas** ("oferta", "dízimo"): o rodapé afirma "Sem vínculo com nenhuma igreja" (`i18n/pt.py:84`).
 
+### Chave por e-mail (ideia do responsável, 2026-12-18)
+Em vez da chave aleatória, usar **`contato@bibliotecamusical.app`** como chave Pix, e **manter a aleatória cadastrada como reserva** (duas chaves apontam para a mesma conta; cada pessoa pode ter até 5).
+- **Ganhos:** dá para **digitar** (36 caracteres de UUID viram um endereço conhecido); o banco mostra um e-mail que **bate com o domínio do site**, o que passa confiança; o payload fica menor (campo `26` com o e-mail, bem abaixo do limite de 99 caracteres) e o QR mais simples de ler e imprimir; **nada novo é exposto**, porque o e-mail já é público no rodapé (e o nome do titular aparece em qualquer chave).
+- **LEMBRETE (pedido do responsável, 2026-12-18): quando entrar dinheiro, o primeiro uso é pagar o domínio por muitos anos (até o máximo do registrador, uns 10).** Ele sustenta a chave por e-mail, o site e o `contato@`; é o gasto que mais protege o projeto.
+- **Domínio (decidido pelo responsável, 2026-12-18):** dependendo da entrada, **pagar uns 10 anos do domínio de uma vez** (confirmar o limite do `.app` no registrador), com renovação automática ligada e um e-mail de recuperação que não dependa do próprio domínio; o serviço da caixa `contato@` também precisa ficar pago e funcionando.
+- **Riscos e cuidados:** (1) **se o domínio vencer**, quem registrar o endereço depois pode reivindicar a chave: manter a renovação automática do domínio e saber trocar a chave na página rápido (seção "Troca de chave"); a aleatória de reserva não tem esse risco; (2) o banco manda um **código de confirmação** para o e-mail ao registrar: a caixa precisa **receber**, não só encaminhar; (3) um pouco mais de spam no endereço de contato (já público, aumento pequeno); (4) no payload o e-mail entra **em minúsculas** e sem espaços.
+- **No texto da página:** "Pix com chave: contato@bibliotecamusical.app" (a chave pode aparecer escrita, já que é pública); o botão "Copiar chave" e o QR continuam.
+- **Onde muda neste card:** onde está "chave aleatória" (origem, leitura de Claude, campos do payload e `PIX_CHAVE` em `config.py`) vale agora "chave Pix" (e-mail ou aleatória).
+
 ### Pix estático (BR Code, padrão do Banco Central)
-- **Campos:** `00`=`01`; `26` com `00`=`br.gov.bcb.pix` (minúsculo) e `01`=a chave aleatória (UUID de 36 caracteres), no máximo 99 caracteres no total; `52`=`0000`; `53`=`986`; `58`=`BR`; `59` nome do recebedor (até 25); `60` cidade (até 15); `62` com `05`=`***` (estático sem identificador); `6304` + CRC. `01`=`11` é opcional no estático; **nunca** `12` (uso único). **Sem `54` (valor):** o pagador digita.
+- **Campos:** `00`=`01`; `26` com `00`=`br.gov.bcb.pix` (minúsculo) e `01`=a chave Pix (o e-mail em minúsculas, ou a aleatória: UUID de 36 caracteres), no máximo 99 caracteres no total; `52`=`0000`; `53`=`986`; `58`=`BR`; `59` nome do recebedor (até 25); `60` cidade (até 15); `62` com `05`=`***` (estático sem identificador); `6304` + CRC. `01`=`11` é opcional no estático; **nunca** `12` (uso único). **Sem `54` (valor):** o pagador digita.
 - **CRC16/CCITT-FALSE** (polinômio 0x1021, início 0xFFFF) sobre o payload inteiro **incluindo** `6304`, em 4 dígitos hexa **maiúsculos**.
 - **Armadilhas:** acento ou ç em `59`/`60` (o tamanho deixa de bater e alguns bancos recusam: **ASCII, maiúsculo**); txid vazio, com espaço ou acima de 25; tamanho de campo com 1 dígito; CRC em minúsculas. O payload fica em torno de **150 caracteres** (com chave UUID, nome de até 25 e cidade de até 15) (o limite é 512).
 - **QR:** correção de erro **M**, zona de silêncio de 4 módulos, sem micro-QR (`segno.make(payload, micro=False, error="m")`). **Módulos escuros sobre fundo branco fixo nos dois temas** (o site é escuro por padrão; QR invertido falha em muitos leitores; não usar `currentColor`).
 
 ### Perguntas em aberto
-1. Quando publicar: depois da resposta da Play e da decisão sobre os direitos? (proposta: sim, nessa ordem)
+1. Quando publicar: depois da decisão sobre os direitos? (a resposta da Play já veio, em 2026-12-18)
 2. Texto final da página (forma positiva acima), revisado pelo responsável.
 3. O perfil do GitHub Sponsors existe? Se não, a página sai só com o Pix e `SPONSORS_URL` fica vazio.
 4. Textos do `59` (nome) e `60` (cidade) do payload.
 5. A página é **indexada** (sitemap e `llms.txt`) ou `noindex` e fora deles, para ficar realmente discreta?
-6. O link "Apoie" aparece no rodapé das **páginas de política**? O app mostra `bibliotecamusical.app/privacidade` (como texto, sem link, em `CartoesSobre.svelte`) e a ficha da Play aponta para a política: risco baixo, mas o mais limpo é **não pôr o link no rodapé da política** enquanto o pedido de produção está em análise, ou ligá-lo só depois da aprovação (flag como `INSTALACAO_LIBERADA` em `config.py`).
+6. O link "Apoie" aparece no rodapé das **páginas de política**? O app mostra `bibliotecamusical.app/privacidade` (como texto, sem link, em `CartoesSobre.svelte`) e a ficha da Play aponta para a política: risco baixo, mas o mais limpo é **não pôr o link no rodapé da política** por prudência, já que a ficha da Play aponta para a política (a aprovação já veio; a decisão agora é de estilo), ou ligá-lo por uma flag como a `INSTALACAO_LIBERADA` de `config.py`.
 7. A seção **P6 ("Este site")** da política (pendente, em `roadmap-pendencias.md`) sai antes ou junto? Com o Pix, o recebedor passa a ver nome e CPF mascarado de quem doa: a política precisa dizer isso, que não se guarda nem publica em outro lugar e que não há lista de apoiadores sem consentimento.
 8. **Troca de chave:** procedimento para regenerar o QR e o payload (ver abaixo).
 
@@ -136,7 +147,7 @@ Rodar o script (nova chave em `config.py`: `PIX_CHAVE`, `PIX_NOME`, `PIX_CIDADE`
 ### Plano de implementação (enxuto)
 1. **Script offline** (`pix_qr.py`): `payload(chave, nome, cidade)` e `crc16` só com stdlib; gera `assets/pix/qr.<hash8>.svg` com `segno`; imprime o payload. `SPONSORS_URL = None` em `config.py`.
 2. **`config.py`:** `CAMINHOS` vira dict com `apoie` (`/apoie/`, `/en/support/`, `/es/apoyo/`); ajustar todos os usos.
-3. **`paginas.py`:** `pagina_apoie(lang)` (QR por `<img>`, chave e código em `<code>`, botões ocultos, Sponsors só se `SPONSORS_URL`). **`layout.py`:** link no rodapé (por flag; fora das páginas de política enquanto a Play analisa) e `rodape(..., com_copiar=True)` carregando `js/copiar.js`.
+3. **`paginas.py`:** `pagina_apoie(lang)` (QR por `<img>`, chave e código em `<code>`, botões ocultos, Sponsors só se `SPONSORS_URL`). **`layout.py`:** link no rodapé (por flag; fora das páginas de política, a decidir (pergunta 6)) e `rodape(..., com_copiar=True)` carregando `js/copiar.js`.
 4. **`js/copiar.js` e `css/style.css`:** mostrar os botões, copiar, `aria-live`; caixa branca do QR; `.btn` reaproveitado.
 5. **Textos** em `i18n/pt.py`, `en.py`, `es.py` (`apoie.*` e `site.nav_apoie`); `python3 verificar_traducoes.py`.
 6. **`saidas.py`:** sitemap e `LLMS` conforme a decisão de indexar.
@@ -145,13 +156,14 @@ Rodar o script (nova chave em `config.py`: `PIX_CHAVE`, `PIX_NOME`, `PIX_CIDADE`
 9. **Verificação:** `python3 gerar.py` e `git diff`; `docker build` e `run`, curl nas 3 rotas e no SVG; navegador com JS ligado e desligado, tema claro e escuro, só teclado e leitor de tela; escanear e colar em 2 ou 3 bancos; DevTools sem nenhuma requisição externa.
 
 ### Critérios de aceitação (propostos)
-- O link "Apoie" aparece só no rodapé do site nas três línguas (e **não** no rodapé da política enquanto a Play analisa); não há link no app nem na ficha da Play.
+- O link "Apoie" aparece só no rodapé do site nas três línguas (e, se a pergunta 6 for decidida assim, **não** no rodapé da política); não há link no app nem na ficha da Play.
 - O payload passa na conferência de CRC no CI; o QR e o "copia e cola" foram testados em pelo menos 2 bancos.
 - O QR é escuro sobre branco nos dois temas; o SVG tem hash no nome.
 - A página funciona com JS desligado (chave e código selecionáveis, botões ocultos); o botão tem rótulo, foco visível e alvo de 48 px; o "Copiado" é anunciado ao leitor de tela.
 - `/apoie/`, `/en/support/` e `/es/apoyo/` dão 200 na imagem do nginx; nenhum `style=` nem script inline; nenhuma requisição externa; a CSP segue estrita; `verificar_traducoes.py` passa.
 - O texto está na forma positiva nas três línguas e a política (P6) cita os dados que chegam pelo Pix.
-- Só é mesclada depois da resposta da Play e da decisão sobre os direitos.
+- A abertura traz a ajuda com o tempo (músicas de domínio público e programação) com a exigência de fonte e prova de domínio público, e o bloco do dinheiro é curto.
+- Só é mesclada depois da decisão sobre os direitos (a resposta da Play já veio).
 
 ## O que **não** mudar
 
@@ -161,6 +173,6 @@ Rodar o script (nova chave em `config.py`: `PIX_CHAVE`, `PIX_NOME`, `PIX_CIDADE`
 
 ## Ordem sugerida
 
-1. P1 da política e do estado da Play (confirmar com o responsável o que "pacote criado" significa).
+1. P1 da política e do estado da Play (o estado da Play está resolvido desde 2026-12-18; a P1 da política segue).
 2. Esperar a **rc43** (que leva o "Só a minha voz") e então: capturas e vídeo novos, cartões de recursos novos (P2).
 3. P3 e a limpeza dos números.
