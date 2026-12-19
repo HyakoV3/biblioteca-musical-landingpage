@@ -83,14 +83,16 @@ Fazer uma rodada nova de capturas (3 idiomas, escuro e claro), no fluxo do `prep
 ## Ideia: página "Apoie o projeto" (Pix e GitHub Sponsors)
 
 - **Status:** rascunho **revisado** (2026-12-17; revisão técnica de um Opus 5 conferida contra o código), **sem decisão final**. **Só publicar depois** de (1) a resposta da Play ao pedido de produção e (2) o responsável fechar a questão dos direitos do conteúdo dos hinos (ver "Por que esperar").
+- **Decisões do responsável (2026-12-18):** (1) **página, não modal**; (2) a página abre com **ajuda com o tempo** (preparar músicas de domínio público e programar) e a parte do **dinheiro fica enxuta**. Prévia feita à mão, fora do repositório, com QR, chave e Sponsors de exemplo. **A condição "resposta da Play" já foi cumprida** (o app está em produção desde 2026-12-18); falta só a questão dos direitos do conteúdo dos hinos.
 - **Origem:** o responsável, 2026-12-17: criar um link de apoio com **chave Pix aleatória**, **QR Code do Pix** e o link do **GitHub Sponsors**, para atender quem apoia do Brasil (Pix) e de fora (GitHub Sponsors). "Pode ser uma modal ou uma página mesmo, bibliotecamusical.app, qualquer coisa."
 - **Prioridade:** P3 (acabamento), e **travada** pelo item "Por que esperar".
 
 ### O que se deseja
-Um link discreto "Apoie o projeto" no **rodapé do site** (nunca no app nem na ficha da Play), levando a uma página com:
-1. **Pix:** o **QR Code** estático e dois botões de copiar: a **chave** (para "Pix com chave") e o **código "copia e cola"** (para "Pix copia e cola"). Quem abre a página no próprio celular não consegue escanear a tela; para ele, copiar é o caminho principal, e a página diz em que campo do banco colar cada um.
-2. **GitHub Sponsors:** link externo, para quem apoia de fora do Brasil. **Só entra quando o perfil de Sponsors estiver ativo e aprovado** (exige cadastro com dados fiscais e bancários; confirmar que a conta/região está habilitada).
-3. **Texto curto nas três línguas**, em forma **positiva** (ver "Texto"): o app é e continua gratuito, a contribuição não libera nada e cobre domínio, servidor e aparelhos de teste.
+Um link discreto "Apoie o projeto" no **rodapé do site** (nunca no app nem na ficha da Play), levando a uma página (decidido: **página, não modal**) que abre com a **ajuda com o tempo** e só depois, e de forma enxuta, o dinheiro:
+0. **Ajude com o seu tempo** (primeiro bloco, decidido em 2026-12-18): (a) **preparar músicas de domínio público**: transcrever ou revisar partituras (de preferência em MuseScore, que é o que o conversor lê) de hinos e canções livres de direitos, **sempre com a fonte e a prova de domínio público**, para entrarem nas bibliotecas do app; (b) **programar**: o código é aberto (corrigir erros, melhorar telas, testar em aparelhos diferentes). Dois caminhos de contato: as tarefas abertas no GitHub e `contato@bibliotecamusical.app`. Possíveis extras, a decidir: tradução dos textos do app e teste em aparelhos. Cuidado: a página **não aceita arquivos nem partituras sem prova de domínio público**; a triagem de direitos é do responsável, e a linguagem não pode sugerir que qualquer partitura serve.
+1. **Pix (bloco enxuto, uma frase de contexto: "cobre o domínio, o servidor e os aparelhos de teste; não libera nada no app"):** o **QR Code** estático e dois botões de copiar: a **chave** (para "Pix com chave") e o **código "copia e cola"** (para "Pix copia e cola"). Quem abre a página no próprio celular não consegue escanear a tela; para ele, copiar é o caminho principal, e a página diz em que campo do banco colar cada um.
+2. **GitHub Sponsors:** uma linha ("De fora do Brasil: GitHub Sponsors"), link externo, para quem apoia de fora do Brasil. **Só entra quando o perfil de Sponsors estiver ativo e aprovado** (exige cadastro com dados fiscais e bancários; confirmar que a conta/região está habilitada).
+3. **Texto curto nas três línguas** (abertura: "O app é e continua gratuito"; evitar "feito por voluntários" se não for verdade no momento), em forma **positiva** (ver "Texto"): o app é e continua gratuito, a contribuição não libera nada e cobre domínio, servidor e aparelhos de teste.
 
 ### Leitura de Claude (marcada como tal)
 - **Página, não modal** (confirmado na revisão): funciona sem JavaScript, tem endereço próprio para compartilhar e imprimir, e não pede tratamento de foco. Alternativas piores: seção `#apoie` na home (a mais barata, mas fica na página que todo mundo vê primeiro, contra o "discreto"), `<dialog>` (JS novo, sem URL) e página só em pt (quebra a paridade do `verificar_traducoes.py`).
@@ -151,7 +153,8 @@ Rodar o script (nova chave em `config.py`: `PIX_CHAVE`, `PIX_NOME`, `PIX_CIDADE`
 - A página funciona com JS desligado (chave e código selecionáveis, botões ocultos); o botão tem rótulo, foco visível e alvo de 48 px; o "Copiado" é anunciado ao leitor de tela.
 - `/apoie/`, `/en/support/` e `/es/apoyo/` dão 200 na imagem do nginx; nenhum `style=` nem script inline; nenhuma requisição externa; a CSP segue estrita; `verificar_traducoes.py` passa.
 - O texto está na forma positiva nas três línguas e a política (P6) cita os dados que chegam pelo Pix.
-- Só é mesclada depois da resposta da Play e da decisão sobre os direitos.
+- A abertura traz a ajuda com o tempo (músicas de domínio público e programação) com a exigência de fonte e prova de domínio público, e o bloco do dinheiro é curto.
+- Só é mesclada depois da decisão sobre os direitos (a resposta da Play já veio).
 
 ## O que **não** mudar
 
