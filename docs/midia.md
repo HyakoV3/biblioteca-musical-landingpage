@@ -4,14 +4,14 @@ Voltar ao [README](../README.md).
 
 ## Preparar as mídias
 
-As imagens e o vídeo vêm de uma pasta de trabalho (fora do repositório) e passam pelo `preparar_midia.py`, que gera WebP em 3 larguras (360, 540 e 720 px), o vídeo em WebM e MP4 leves e o poster, **com um hash do conteúdo no nome**. O nginx manda cache de 1 ano (`immutable`) para esses arquivos: trocar uma imagem muda o nome, então ninguém fica com a antiga.
+As imagens e o vídeo vêm de uma pasta de trabalho (fora do repositório) e passam pelo `preparar_midia.py`, que gera WebP em 3 larguras (360, 540 e 720 px), o vídeo em WebM e MP4 leves e o poster (o quadro dos 20 s, com a letra aberta), **com um hash do conteúdo no nome**. O nginx manda cache de 1 ano (`immutable`) para esses arquivos: trocar uma imagem muda o nome, então ninguém fica com a antiga.
 
 ```bash
-python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/[claro/]*.png e video/demo-<idioma>[-claro].mp4
+python3 preparar_midia.py /caminho/da/pasta/site   # capturas/<pt|en|es>/[claro/]*.png e video/demo-completo-<idioma>[-claro].mp4
 python3 gerar.py
 ```
 
-Precisa de `ffmpeg` (com libvpx-vp9 e libx264), `ffprobe`, `cwebp` e ImageMagick (`convert`, para a `og:image`). O tema claro é opcional. Use só o pacote de exemplo (hinos de domínio público) nas capturas e no vídeo. O código está em `preparar_midia.py` e `midia_conversao.py`; quem lê os nomes gerados é o `midia.py`.
+Precisa de `ffmpeg` (com libvpx-vp9 e libx264), `ffprobe`, `cwebp` e ImageMagick (`convert`, para a `og:image`). O tema claro é opcional. O vídeo tem **~59 s** a 360 px de largura (CRF 38): ~0,45 a 0,54 MB por arquivo WebM. Use só o pacote de exemplo (hinos de domínio público) nas capturas e no vídeo. O código está em `preparar_midia.py` e `midia_conversao.py`; quem lê os nomes gerados é o `midia.py`.
 
 ## Capturar as mídias (método)
 
@@ -20,16 +20,19 @@ O script `tools/capturar-midia.py` gera as capturas e os vídeos no emulador And
 ```
 capturas/<pt|en|es>[/claro]/NN-nome.png     1080x1920, barra de status "9:41"
 capturas/<idioma>[/claro]/extras/*.png        telas a mais (não entram no carrossel)
-video/demo-<idioma>[-claro].mp4               mudo, h264, 1080x1920, ~21 s
+video/demo-completo-<idioma>[-claro].mp4      mudo, h264, 1080x1920, ~59 s
 ```
 
-Ordem das 10 telas (iguais nos 3 idiomas e nos 2 temas): `01-lista`, `02-letra-karaoke`, `03-partitura`, `04-afinador`, `05-metronomo`, `06-gravador`, `07-ouvir`, `08-contagem`, `09-primeiro-uso`, `10-ajustes`. A ordem e os nomes do carrossel estão em `CAPTURAS` no `midia.py`.
+Telas (nomes iguais nos 3 idiomas e nos 2 temas): `01-lista`, `02-letra-karaoke`, `03-partitura`, `04-afinador`, `05-metronomo`, `06-gravador`, `07-ouvir`, `08-contagem`, `09-primeiro-uso`, `10-ajustes` (método da rodada 1, `tools/capturar-midia.py`) e, da rodada 2 (`tools/capturar-rodada2.py`), `11-instrumentos`, `12-andamento-tom`, `13-afinador-instrumento`, `14-gravador-gravando`, `15-letra-estilos`, `16-busca`, `17-primeiro-uso-voz`, `18-aparencia`, `19-alto-contraste`, `21-partitura-grande` e `22-ouvir-voz`. **Não existe `20-sobre`**: o cartão "Sobre" cita uma instituição pelo nome. **`19-alto-contraste` só existe no tema escuro** (o Alto contraste usa cores próprias, sem variante clara): no tema claro o slide mostra a mesma captura escura (o `secoes.py` já faz isso quando falta a versão clara; o `preparar_midia.py` só avisa que os conjuntos diferem). O número do arquivo é só da captura; a **ordem do carrossel** está em `CAPTURAS` no `midia.py`: letra, Ouvir, partitura, partitura ampliada, andamento e tom, contagem, instrumentos, Só a minha voz, afinador, afinador com instrumento, metrônomo, gravador, gravador gravando, lista, busca, letra com estilos, aparência, alto contraste, primeiro uso (voz), primeiro uso e ajustes (21 telas; as 3 primeiras são as que o visitante vê já na carga).
+
+Vídeo completo (rodada 2): lista com busca, hino 1 na aba Ouvir (Só a minha voz, andamento e tom), Tocar com contagem e clique, Letra com karaokê, Partitura, Afinador, Metrônomo em 6/8, Gravador gravando e Ajustes (Aparência: Pergaminho, Marinho e ouro, Alto contraste). São 9 trechos de `screenrecord`, cada um com menos de 12 s, juntados com `ffmpeg -f concat`; o roteiro está em `video_completo()` do `capturar-rodada2.py`. A troca entre a partitura e a lista fica fora da gravação (corte seco).
 
 Dependências: `adb`, `ffmpeg` (libx264), `ffprobe`, Python 3 e um emulador Android 1080x1920 ligado (serial padrão `emulator-5554`), com o APK `x86_64` do app instalável (pacote `app.bibliotecamusical`).
 
 ```bash
 python3 tools/capturar-midia.py --apk app-x86_64.apk --saida /caminho/da/pasta/site --idiomas pt,en,es --temas escuro,claro
 python3 tools/capturar-midia.py --sem-preparar --so capturas ...   # só as capturas (ou --so video)
+python3 tools/capturar-rodada2.py --apk app-x86_64.apk --saida /caminho/da/pasta/site   # capturas 11-22 e o vídeo completo (~7 min por idioma e tema); aceita --so capturas|video|21
 python3 preparar_midia.py /caminho/da/pasta/site && python3 gerar.py
 ```
 
@@ -57,20 +60,21 @@ Limitações:
 
 ## Tema claro e escuro
 
-Cada captura e o vídeo aceitam uma versão clara (`capturas/<idioma>/claro/` e `demo-<idioma>-claro.mp4` na pasta de origem). O CSS mostra a versão do tema atual e, no vídeo, a troca continua do mesmo ponto. Sem as versões claras, o site mostra sempre as escuras. A imagem de compartilhamento (`og:image`) de cada idioma também sai do `preparar_midia.py`.
+Cada captura e o vídeo aceitam uma versão clara (`capturas/<idioma>/claro/` e `demo-completo-<idioma>-claro.mp4` na pasta de origem). O CSS mostra a versão do tema atual e, no vídeo, a troca continua do mesmo ponto. Sem as versões claras, o site mostra sempre as escuras. A imagem de compartilhamento (`og:image`) de cada idioma também sai do `preparar_midia.py`.
 
 ## Carrossel de capturas
 
 O `gerar.py` monta o carrossel sozinho quando há capturas em `assets/` (sem elas, a seção não aparece; o que faltar num idioma é completado com o português). É um clone do Carousel do PrimeVue v4 (classes `p-carousel-*`): setas, indicadores, circular e autoplay de 4 s.
 
-- `srcset` 360/540/720. O carrossel tem 10 telas por idioma: as 3 primeiras (`SLIDES_IMEDIATOS` no `secoes.py`) **sem `loading="lazy"`, de propósito** (as imagens dos dois temas baixam logo, para a troca de tema ser instantânea); da 4ª em diante, `loading="lazy"`, e só baixam ao chegar perto da faixa visível.
+- `srcset` 360/540/720. O carrossel tem 21 telas por idioma: as 3 primeiras (`SLIDES_IMEDIATOS` no `secoes.py`) **sem `loading="lazy"`, de propósito** (as imagens dos dois temas baixam logo, para a troca de tema ser instantânea); da 4ª em diante, `loading="lazy"`, e só baixam ao chegar perto da faixa visível.
 - `js/carousel.js` pausa com o mouse ou o foco dentro, com a aba oculta ou fora da tela; tem botão de pausa e **não gira sozinho com `prefers-reduced-motion`**.
+- Com 21 telas, as bolinhas só aparecem a partir de 760 px (passo de 24 px entre os centros, alvo mínimo do WCAG 2.5.8); abaixo disso o carrossel mostra um contador "3 / 21" entre as setas.
 - Sem JavaScript, vira uma faixa com rolagem horizontal.
 - Textos: `home.cap.*` e `home.carrossel_*`.
 
 ## Vídeo de demonstração
 
-`js/video.js`: mudo e em loop, só começa a tocar ao entrar na tela, respeita `prefers-reduced-motion` e sempre tem botão de pausa; sem JavaScript, fica com os controles do navegador. Usa `preload="auto"`: baixa na carga (~185 a 230 KB por arquivo, só o do idioma da página). `display: none` não impede o download, então, com os dois temas, a mídia soma cerca de 0,85 MB em tela 2x. Textos: `home.video_*`.
+`js/video.js`: mudo e em loop, só começa a tocar ao entrar na tela, respeita `prefers-reduced-motion` e sempre tem botão de pausa; sem JavaScript, fica com os controles do navegador. Usa `preload="auto"`: baixa na carga (~0,45 a 0,54 MB por WebM, só o do idioma da página). `display: none` não impede o download, então, com os dois temas, a mídia soma cerca de 1,05 MB. O poster é o quadro dos 20 s (a letra com o karaokê). Textos: `home.video_*`.
 
 ## Medir downloads sem rastreadores
 

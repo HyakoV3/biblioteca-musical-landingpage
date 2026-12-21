@@ -1,6 +1,6 @@
 # Roadmap: pendências (P3–P10)
 
-> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-21. (P2, Google Play e selo oficial, foi entregue: ver I26.) (P1, vídeos no tema claro, foi entregue: ver I3 e I13.) (A barra de status estilo iOS nas capturas, antes em P10, foi resolvida em 2026-12-21 com o "9:41" do modo demonstração do Android: ver I27.)
+> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-21. (P2, Google Play e selo oficial, foi entregue: ver I26.) (Rodada 2 da mídia, de 2026-12-21, entregue: carrossel de 21 telas e vídeo completo, ver I28; P4 segue aberto até o dono mandar as URLs do YouTube.) (P1, vídeos no tema claro, foi entregue: ver I3 e I13.) (A barra de status estilo iOS nas capturas, antes em P10, foi resolvida em 2026-12-21 com o "9:41" do modo demonstração do Android: ver I27.)
 
 | # | Pendência | Veio de | Depende de | Urgência |
 |---|---|---|---|---|

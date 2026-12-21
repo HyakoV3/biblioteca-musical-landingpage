@@ -6,8 +6,8 @@ Uso:  python3 preparar_midia.py /caminho/da/pasta/site
 A pasta de origem tem (as pastas de idioma e o vídeo são opcionais; o que faltar é avisado e pulado):
   capturas/<pt|en|es>/<NN>-<nome>.png          capturas na proporção 9:16 (1080x1920), tema escuro
   capturas/<pt|en|es>/claro/<NN>-<nome>.png    as mesmas, no tema claro (opcional)
-  video/demo-<pt|en|es>.mp4                    vídeo mudo de 15 a 25 s, tema escuro
-  video/demo-<pt|en|es>-claro.mp4              o mesmo, no tema claro (opcional)
+  video/demo-completo-<pt|en|es>.mp4         vídeo completo, mudo, de ~40 a 60 s, tema escuro
+  video/demo-completo-<pt|en|es>-claro.mp4   o mesmo, no tema claro (opcional)
 
 Saída (versionada, o deploy não tem build):
   assets/capturas/<idioma>[/claro]/<NN>-<nome>.<hash>-<largura>.webp   larguras 360, 540 e 720 (srcset)
@@ -27,7 +27,7 @@ import tempfile
 from pathlib import Path
 from typing import NamedTuple
 
-from midia_conversao import (IDIOMAS, LARGURAS, LARGURA_VIDEO, QUALIDADE_WEBP, NOME_CAPTURA, RAIZ,
+from midia_conversao import (IDIOMAS, LARGURAS, LARGURA_VIDEO, QUALIDADE_WEBP, NOME_CAPTURA, RAIZ, SEGUNDO_POSTER,
                              comando_og, comandos_video, falhar, hash_de, hash_og, rodar, tamanho_de, trocar)
 
 
@@ -127,8 +127,8 @@ def video_pronto(lang, suf, h):
 
 
 def extrair_quadro(mp4, quadro):
-    """Um segundo depois do início; se o vídeo for mais curto que isso, pega o primeiro quadro."""
-    rodar("ffmpeg", "-y", "-ss", "1", "-i", mp4, "-frames:v", "1", "-vf", f"scale={LARGURA_VIDEO}:-2", quadro)
+    """O quadro em SEGUNDO_POSTER; se o vídeo for mais curto que isso, pega o primeiro quadro."""
+    rodar("ffmpeg", "-y", "-ss", SEGUNDO_POSTER, "-i", mp4, "-frames:v", "1", "-vf", f"scale={LARGURA_VIDEO}:-2", quadro)
     if not quadro.exists():
         rodar("ffmpeg", "-y", "-i", mp4, "-frames:v", "1", "-vf", f"scale={LARGURA_VIDEO}:-2", quadro)
 
@@ -148,7 +148,7 @@ def converter_video(mp4, tmp, nome):
 
 
 def video_do_idioma(ctx, lang, suf):
-    mp4 = ctx.origem / "video" / f"demo-{lang}{suf}.mp4"
+    mp4 = ctx.origem / "video" / f"demo-completo-{lang}{suf}.mp4"
     if not mp4.is_file():
         avisar_sem_video(lang, suf, mp4)
         return 0
@@ -188,7 +188,7 @@ def main():
         v = videos(ctx) + videos(ctx, "-claro")
         o = og_imagens(ctx)
     if not (c or v):
-        falhar("nada encontrado: esperava capturas/<idioma>/*.png ou video/demo-<idioma>.mp4")
+        falhar("nada encontrado: esperava capturas/<idioma>/*.png ou video/demo-completo-<idioma>.mp4")
     print(f"{c} imagens, {o} imagens de compartilhamento e {v} vídeos gerados em assets/. Rode python3 gerar.py.")
 
 
