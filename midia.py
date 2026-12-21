@@ -4,7 +4,10 @@ import re
 from config import RAIZ
 from textos import tx
 
-CAPTURAS = ("lista", "letra-karaoke", "partitura", "afinador", "metronomo", "gravador", "ouvir", "contagem", "primeiro-uso", "ajustes")  # a ordem da faixa (a primeira é a do topo)
+CAPTURAS = (
+    "letra-karaoke", "ouvir", "partitura", "partitura-grande", "andamento-tom", "contagem", "instrumentos", "ouvir-voz", "afinador", "afinador-instrumento",
+    "metronomo", "gravador", "gravador-gravando", "lista", "busca", "letra-estilos", "aparencia", "alto-contraste", "primeiro-uso-voz", "primeiro-uso", "ajustes",
+)  # a ordem da faixa (a primeira é a do topo)
 _ARQ_CAPTURA = re.compile(r"(\d+)-([a-z]+(?:-[a-z]+)*)\.([0-9a-f]{8})-(\d+)")
 
 

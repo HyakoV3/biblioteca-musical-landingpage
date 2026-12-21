@@ -47,7 +47,7 @@ TAG_VIDEO = (
 )
 
 
-SLIDES_IMEDIATOS = 3  # os slides visíveis na carga; os seguintes usam loading="lazy" (o carrossel tem 10 telas por idioma)
+SLIDES_IMEDIATOS = 3  # os slides visíveis na carga; os seguintes usam loading="lazy" (o carrossel tem 21 telas por idioma)
 
 
 def img_captura(alt, tamanhos, classe, lazy=False):

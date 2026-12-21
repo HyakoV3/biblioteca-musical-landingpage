@@ -11,8 +11,9 @@ from config import IDIOMAS, RAIZ
 LARGURAS = (360, 540, 720)
 LARGURA_VIDEO = 360  # o celular da página é pequeno: 360 px de largura bastam e mantêm o arquivo em ~1 a 2 MB
 QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS = 80, 38, 30, 24
+SEGUNDO_POSTER = 20  # o quadro do poster: no vídeo completo, aos 20 s a letra do hino está aberta com o karaokê (o início é a busca com o teclado)
 # Entra no hash: se um parâmetro muda, o nome muda (senão o cache imutável serviria o arquivo antigo).
-PARAMETROS = repr((LARGURAS, LARGURA_VIDEO, QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS)).encode()
+PARAMETROS = repr((LARGURAS, LARGURA_VIDEO, QUALIDADE_WEBP, CRF_VP9, CRF_H264, FPS, SEGUNDO_POSTER)).encode()
 # O layout da og:image também entra no hash (largura, raio, fundo, qualidade, posições).
 PARAMETROS_OG = repr((1200, 630, 340, 24, "#0b1220", 85, 60, 370, 26)).encode()
 NOME_CAPTURA = re.compile(r"\d+-[a-z]+(?:-[a-z]+)*")  # o mesmo nome que o midia.py (_ARQ_CAPTURA) aceita
