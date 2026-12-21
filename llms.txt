@@ -7,3 +7,4 @@ Esta página (https://bibliotecamusical.app) é a landing do app: recursos, como
 - Política de privacidade: https://bibliotecamusical.app/privacidade/
 - Google Play: https://play.google.com/store/apps/details?id=app.bibliotecamusical
 - Código e releases (APK): https://github.com/HyakoV3/biblioteca-musical
+- Vídeo completo no YouTube (não listado): pt https://youtu.be/yKzonZAxCYc, en https://youtu.be/5gf-RfCY9JE, es https://youtu.be/POScnrKv1AI

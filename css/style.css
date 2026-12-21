@@ -220,6 +220,9 @@ html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.
 .video-btn:focus-visible { outline: 3px solid var(--link); outline-offset: -3px; }
 .video-btn svg { flex: none; width: 1.1rem; height: 1.1rem; color: var(--gold); }
 .video-btn[hidden] { display: none; }
+/* Link de texto para o vídeo no YouTube: alvo de toque de 3rem (48 px), sem player embutido. */
+.video-yt { margin: 0.5rem 0 0; }
+.video-yt a { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 0.75rem; }
 
 /* Ícones inline (Lucide e Simple Icons, via icones/subset.json). Herdam a cor do texto. */
 .icone { flex: none; }

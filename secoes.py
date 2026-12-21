@@ -1,4 +1,5 @@
 """As seções de mídia da página inicial: o carrossel de capturas e o vídeo de demonstração."""
+from config import YOUTUBE
 from midia import midia_capturas, midia_video
 from svgs import ICONE_ANT, ICONE_PROX
 from textos import preencher, tx
@@ -35,6 +36,7 @@ VIDEO = """    <section class="section" aria-labelledby="video-titulo">
 {videos}        <button id="video-btn" class="video-btn" type="button" hidden data-pausar="[[home.video_pausar]]" data-tocar="[[home.video_tocar]]">[[home.video_tocar]]</button>
       </div>
       <p id="video-desc" class="hero-sub centro">[[home.video_desc]]</p>
+      <p class="video-yt centro"><a href="{youtube}" target="_blank" rel="noopener noreferrer">[[home.video_youtube]]</a></p>
     </section>
 
 """
@@ -110,4 +112,4 @@ def secao_video(lang):
     videos = tag_video(escuro, "demo", "so-escuro" if claro else "")
     if claro:
         videos += tag_video(claro, "demo-claro", "so-claro")
-    return preencher(lang, VIDEO.format(videos=videos))
+    return preencher(lang, VIDEO.format(videos=videos, youtube=YOUTUBE[lang]))
