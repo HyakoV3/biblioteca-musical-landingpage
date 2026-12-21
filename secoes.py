@@ -47,31 +47,35 @@ TAG_VIDEO = (
 )
 
 
-def img_captura(alt, tamanhos, classe):
+SLIDES_IMEDIATOS = 3  # os slides visíveis na carga; os seguintes usam loading="lazy" (o carrossel tem 10 telas por idioma)
+
+
+def img_captura(alt, tamanhos, classe, lazy=False):
     larguras = sorted(tamanhos)
     srcset = ", ".join(f"{tamanhos[w]} {w}w" for w in larguras)
     cls = f' class="{classe}"' if classe else ""
-    # Sem loading="lazy" de propósito: as imagens dos dois temas baixam já (também a do tema escondido, display: none), para a
-    # troca de tema e a volta do carrossel serem instantâneas, sem caixa vazia. São WebP de ~20 a 50 KB cada.
+    # Os primeiros slides (SLIDES_IMEDIATOS) não usam loading="lazy" de propósito: as imagens dos dois temas baixam já (também a do tema
+    # escondido, display: none), para a troca de tema ser instantânea. Os demais ficam fora da faixa visível e só baixam ao chegar perto.
+    carga = ' loading="lazy"' if lazy else ""
     return (
         f'<img{cls} src="{tamanhos[larguras[-1]]}" srcset="{srcset}" sizes="240px" '
-        f'width="360" height="640" decoding="async" alt="{alt}">'
+        f'width="360" height="640"{carga} decoding="async" alt="{alt}">'
     )
 
 
-def _imgs_do_slide(lang, captura, claras):
+def _imgs_do_slide(lang, captura, claras, lazy):
     """A(s) imagem(ns) de um slide: com a versão clara do mesmo idioma, as duas (o CSS mostra a do tema atual); senão só a escura."""
     nome, tamanhos, origem = captura
     alt = tx(lang, f"home.cap.{nome}.alt")
     if nome in claras and claras[nome][1] == origem:
-        return img_captura(alt, tamanhos, "so-escuro") + img_captura(alt, claras[nome][0], "so-claro")
-    return img_captura(alt, tamanhos, "")
+        return img_captura(alt, tamanhos, "so-escuro", lazy) + img_captura(alt, claras[nome][0], "so-claro", lazy)
+    return img_captura(alt, tamanhos, "", lazy)
 
 
 def _slides(lang, escuras, claras):
     total = len(escuras)
     return "\n".join(
-        SLIDE.format(rotulo=tx(lang, "home.carrossel_slide", n=i, total=total), imgs=_imgs_do_slide(lang, captura, claras))
+        SLIDE.format(rotulo=tx(lang, "home.carrossel_slide", n=i, total=total), imgs=_imgs_do_slide(lang, captura, claras, i > SLIDES_IMEDIATOS))
         for i, captura in enumerate(escuras, 1)
     )
 
