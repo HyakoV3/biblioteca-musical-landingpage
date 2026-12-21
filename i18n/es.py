@@ -110,6 +110,7 @@ TEXTOS = {
     'home.video_titulo': 'Míralo en uso',
     'home.video_desc': 'El video, sin sonido, muestra la lista de himnos con la búsqueda, la pestaña Escuchar (con Solo mi voz, el tempo y el tono), la cuenta antes de tocar, la letra con el karaoke acompañando la música, la partitura con las notas sonando, el afinador, el metrónomo, la grabadora y los temas de apariencia.',
     'home.video_pausar': 'Pausar el video',
+    'home.video_youtube': 'Ver el video completo en YouTube',
     'home.video_tocar': 'Reproducir el video',
     'site.og_alt': 'Tres pantallas de la app Biblioteca Musical: la lista de himnos, la letra con la palabra del momento resaltada y la partitura.',
     'home.carrossel_ant': 'Captura anterior',

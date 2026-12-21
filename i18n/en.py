@@ -110,6 +110,7 @@ TEXTOS = {
     'home.video_titulo': 'See it in use',
     'home.video_desc': 'The silent video shows the hymn list with search, the Listen tab (with My voice only, tempo and key), the count-in before playing, the lyrics with the karaoke highlight following the music, the sheet music with the notes sounding, the tuner, the metronome, the recorder and the appearance themes.',
     'home.video_pausar': 'Pause the video',
+    'home.video_youtube': 'Watch the full video on YouTube',
     'home.video_tocar': 'Play the video',
     'site.og_alt': 'Three screens of the Biblioteca Musical app: the hymn list, the lyrics with the current word highlighted, and the sheet music.',
     'home.carrossel_ant': 'Previous screenshot',

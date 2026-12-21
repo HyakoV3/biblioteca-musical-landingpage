@@ -110,6 +110,7 @@ TEXTOS = {
     'home.video_titulo': 'Veja em uso',
     'home.video_desc': 'O vídeo, sem som, mostra a lista de hinos com a busca, a aba Ouvir (com Só a minha voz, o andamento e o tom), a contagem antes de tocar, a letra com o destaque do karaokê acompanhando a música, a partitura com as notas soando, o afinador, o metrônomo, o gravador e os temas de aparência.',
     'home.video_pausar': 'Pausar o vídeo',
+    'home.video_youtube': 'Ver o vídeo completo no YouTube',
     'home.video_tocar': 'Tocar o vídeo',
     'site.og_alt': 'Três telas do app Biblioteca Musical: a lista de hinos, a letra com a palavra da vez destacada e a partitura.',
     'home.carrossel_ant': 'Captura anterior',

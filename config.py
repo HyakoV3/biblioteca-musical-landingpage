@@ -11,6 +11,12 @@ RELEASES = GITHUB + "/releases"
 # True quando o app estiver na loja: o botão principal leva à Google Play (PLAY) e o APK do GitHub fica como opção secundária.
 INSTALACAO_LIBERADA = True
 PLAY = "https://play.google.com/store/apps/details?id=app.bibliotecamusical"
+# Vídeo completo (não listado) no YouTube, um por idioma: só um link de texto, sem iframe nem script (nada do YouTube carrega até a pessoa clicar).
+YOUTUBE = {
+    "pt": "https://youtu.be/yKzonZAxCYc",
+    "en": "https://youtu.be/5gf-RfCY9JE",
+    "es": "https://youtu.be/POScnrKv1AI",
+}
 BAIXAR_PLAY = "/baixar/play"  # o nginx redireciona para a Google Play (o clique aparece no log, sem JavaScript de análise)
 BAIXAR = "/baixar/github"  # o nginx redireciona para os releases (o clique aparece no log, sem JavaScript de análise)
 
