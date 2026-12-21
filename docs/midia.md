@@ -68,6 +68,7 @@ O `gerar.py` monta o carrossel sozinho quando há capturas em `assets/` (sem ela
 
 - `srcset` 360/540/720. O carrossel tem 21 telas por idioma: as 3 primeiras (`SLIDES_IMEDIATOS` no `secoes.py`) **sem `loading="lazy"`, de propósito** (as imagens dos dois temas baixam logo, para a troca de tema ser instantânea); da 4ª em diante, `loading="lazy"`, e só baixam ao chegar perto da faixa visível.
 - `js/carousel.js` pausa com o mouse ou o foco dentro, com a aba oculta ou fora da tela; tem botão de pausa e **não gira sozinho com `prefers-reduced-motion`**.
+- Com 21 telas, as bolinhas só aparecem a partir de 760 px (passo de 24 px entre os centros, alvo mínimo do WCAG 2.5.8); abaixo disso o carrossel mostra um contador "3 / 21" entre as setas.
 - Sem JavaScript, vira uma faixa com rolagem horizontal.
 - Textos: `home.cap.*` e `home.carrossel_*`.
 

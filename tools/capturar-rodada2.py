@@ -14,7 +14,6 @@ Vídeo: video/demo-completo-<idioma>[-claro].mp4 (mudo, h264, 1080x1920, ~59 s).
 import argparse
 import importlib.util
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -325,11 +324,16 @@ def cena_ajustes(lang):
 
 
 def video_completo(lang, tema):
+    """Os trechos do screenrecord ficam numa pasta temporária, apagada mesmo se algo falhar no meio."""
+    with tempfile.TemporaryDirectory(prefix="trechos-") as t:
+        gravar_video_completo(lang, tema, Path(t))
+
+
+def gravar_video_completo(lang, tema, tmp):
     nome = f"demo-completo-{lang}" + ("-claro" if tema == "claro" else "")
     print(f"== vídeo {nome}")
     destino = b.saida / "video"
     destino.mkdir(parents=True, exist_ok=True)
-    tmp = Path(tempfile.mkdtemp(prefix=f"seg-{nome}-"))  # os trechos do screenrecord; apagada no fim
     b.iniciar_rodada(lang, tema)
     preparar_video(lang)
     cenas = [("01-lista", cena_lista), ("02-ouvir", cena_abrir_ouvir), ("03-tocar", cena_tocar),
@@ -369,7 +373,6 @@ def video_completo(lang, tema):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lista), "-an",
                     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "22", "-preset", "slow",
                     "-movflags", "+faststart", str(final)], check=True)
-    shutil.rmtree(tmp, ignore_errors=True)
     b.tap(b.PARAR, 0.3)
 
 

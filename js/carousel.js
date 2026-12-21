@@ -25,6 +25,10 @@
   let visivel = true;
   let timer = null;
   let botoes = [];
+  // Em telas estreitas 21 bolinhas ficariam com alvo de toque pequeno demais: o CSS troca as bolinhas por este contador ("3 / 21").
+  const contador = document.createElement("span");
+  contador.className = "p-carousel-contador";
+  contador.setAttribute("aria-hidden", "true"); // cada slide já anuncia "n de total"
 
   // matchMedia().addEventListener não existe no Safari < 14 (lá é addListener).
   const escutar = (m, fn) => (m.addEventListener ? m.addEventListener("change", fn) : m.addListener(fn));
@@ -40,6 +44,7 @@
     itens.forEach((item, i) => {
       if (i >= pos && i < pos + n) item.removeAttribute("aria-hidden"); else item.setAttribute("aria-hidden", "true");
     });
+    contador.textContent = n > 1 ? `${pos + 1}–${pos + n} / ${itens.length}` : `${pos + 1} / ${itens.length}`;
     botoes.forEach((b, i) => {
       b.parentElement.classList.toggle("p-carousel-indicator-active", i === pos);
       if (i === pos) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
@@ -90,7 +95,7 @@
       : '<svg width="1rem" height="1rem" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
   }
   pausa.addEventListener("click", () => { pausadoPelaPessoa = !pausadoPelaPessoa; rotuloPausa(); iniciar(); });
-  rodape.appendChild(pausa);
+  rodape.append(contador, pausa);
   rotuloPausa();
 
   function medir() {
@@ -99,7 +104,7 @@
     montarIndicadores();
     // Sem páginas para trocar (itens <= visíveis), não há o que navegar: esconde os controles.
     const navegavel = max() > 0;
-    [ant, prox, indicadores, pausa].forEach((el) => { if (el) el.hidden = !navegavel; });
+    [ant, prox, indicadores, contador, pausa].forEach((el) => { if (el) el.hidden = !navegavel; });
     ir(pos);
     iniciar();
   }
