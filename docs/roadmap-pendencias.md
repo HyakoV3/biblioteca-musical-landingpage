@@ -11,7 +11,7 @@
 | **P7** | **Confirmar o texto "sem vínculo com nenhuma igreja ou instituição"** (está em todas as páginas; o projeto se chamava BibliotecaMusical-CCB) | I6 | dono | 💤 |
 | **P8** | **Conferir o vídeo e a descrição em texto**: o vídeo mostra "Carregando a partitura…" por um instante, e a descrição fala em lista, letra e partitura (não cita o gravador). Publicar o **SHA-256 do certificado** e o `SHA256SUMS` do APK na página | I3, revisão | dono | 💤 |
 | **P9** | **Medição dos downloads**: confirmar no GoAccess que `/baixar/github` aparece e lembrar que bots e pré-visualização de link inflam a contagem. Clique em link externo (GitHub direto, no JSON-LD e no `llms.txt`) não é medido | I5 | deploy rodando | 💤 |
-| **P10** | **Restante da revisão do projeto inteiro** (issue #26, aberta): seção "Este site" (→ P6), `llms.txt` e `lastmod` por idioma/página, `hash` no nome do CSS/JS, Dockerfile com versão fixa e sem root, `preload` do vídeo do tema escondido, nome "Music Library" em inglês, barra de status estilo iOS nas capturas, revisão também em `synchronize` | I24 | dono (nome, capturas, direitos) | 💤 |
+| **P10** | **Restante da revisão do projeto inteiro** (issue #26, aberta): seção "Este site" (→ P6), `llms.txt` e `lastmod` por idioma/página, `hash` no nome do CSS/JS, Dockerfile com versão fixa e sem root, `preload` do vídeo do tema escondido, barra de status estilo iOS nas capturas, revisão também em `synchronize` | I24 | dono (nome, capturas, direitos) | 💤 |
 
 ## Como fechar uma pendência
 
