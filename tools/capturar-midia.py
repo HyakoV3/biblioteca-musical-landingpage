@@ -11,6 +11,7 @@ passa pelo primeiro uso (opções padrão, sem baixar nada), grava 3 trechos, e 
 """
 import argparse
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -26,7 +27,7 @@ ESC = {  # textos que a automação procura na tela, por idioma
     "es": dict(loc="es-419", cont="Continuar", agora="Ahora no", concordo="De acuerdo", salvar="Guardar",
                cond="Contenido", apar="Apariencia", nome="Ensayo%sde%sla%sestrofa%s1"),
 }
-# Coordenadas (tela 1080x1920). Ver LEIA-ME.md.
+# Coordenadas (tela 1080x1920). Ver docs/midia.md.
 TAB4 = {"hinos": (135, 1790), "afinador": (405, 1790), "gravador": (675, 1790), "metronomo": (945, 1790)}
 TAB3 = {"ouvir": (180, 1790), "letra": (540, 1790), "partitura": (900, 1790)}
 VOLTAR = (80, 142)
@@ -175,10 +176,16 @@ def gravador(rel, lang):
     tapt(e["salvar"], 1.5)
     # favoritar a 2ª: rolar um pouco e tocar na 2ª estrela
     swipe(540, 1500, 540, 1100)
-    estrelas = sorted(b for t, d, b in nos() if t == "☆" or d in ("☆",))
-    estrelas = [((b[0] + b[2]) // 2, (b[1] + b[3]) // 2) for b in estrelas]
-    if len(estrelas) >= 2:
-        tap(estrelas[1], 1.0)
+    estrelas = []
+    for _ in range(4):  # a árvore do WebView pode vir vazia: tenta de novo antes de desistir
+        estrelas = sorted(b for t, d, b in nos() if t == "☆" or d in ("☆",))
+        if len(estrelas) >= 2:
+            break
+        time.sleep(1.0)
+    if len(estrelas) < 2:
+        raise SystemExit("não achei a 2ª estrela de favoritar no Gravador (a captura 06 prometeria uma favorita)")
+    b = estrelas[1]
+    tap(((b[0] + b[2]) // 2, (b[1] + b[3]) // 2), 1.0)
     swipe(540, 700, 540, 1700)
     time.sleep(0.8)
     shot(f"{rel}/06-gravador.png")
@@ -259,7 +266,8 @@ def video(lang, tema):
     print(f"== vídeo {nome}")
     iniciar_rodada(lang, tema)
     real = saida
-    saida = Path(tempfile.mkdtemp(prefix="capturar-midia-"))  # as capturas do preparo não interessam
+    descarte = Path(tempfile.mkdtemp(prefix="capturar-midia-"))
+    saida = descarte  # as capturas do preparo não interessam
     try:
         primeiro_uso("x", lang)
         tap(HINO1, 2.0)                                    # prepara: contagem e clique ligados
@@ -272,6 +280,7 @@ def video(lang, tema):
         tap(VOLTAR, 1.2)
     finally:
         saida = real
+        shutil.rmtree(descarte, ignore_errors=True)
     adb("shell", "rm", "-f", "/sdcard/demo.mp4")
     rec = subprocess.Popen(["adb", "-s", serial, "shell", "screenrecord", "--size", "1080x1920",
                             "--bit-rate", "8000000", "--time-limit", "40", "/sdcard/demo.mp4"])
@@ -285,7 +294,11 @@ def video(lang, tema):
     adb("shell", "input", "tap", str(PARAR[0]), "1")      # (sem efeito na partitura; só para dar tempo)
     time.sleep(0.5)
     adb("shell", "pkill", "-2", "screenrecord", check=False)  # encerra a gravação do próprio vídeo (no aparelho)
-    rec.wait(timeout=30)
+    try:
+        rec.wait(timeout=30)
+    except subprocess.TimeoutExpired:
+        rec.kill()
+        raise SystemExit("o screenrecord não encerrou em 30 s")
     time.sleep(1.5)
     bruto = destino / f"{nome}.bruto.mp4"
     adb("pull", "/sdcard/demo.mp4", str(bruto))
@@ -329,11 +342,16 @@ def main():
     a = ap.parse_args()
     serial = a.serial
     saida = Path(a.saida)
-    if not a.sem_preparar:
-        preparar_emulador(a.apk)
+    temas, idiomas = a.temas.split(","), a.idiomas.split(",")
+    if not set(temas) <= {"escuro", "claro"}:
+        ap.error(f"--temas aceita só escuro e claro (recebeu {a.temas!r})")
+    if not set(idiomas) <= set(ESC):
+        ap.error(f"--idiomas aceita só {','.join(ESC)} (recebeu {a.idiomas!r})")
     try:
-        for tema in a.temas.split(","):
-            for lang in a.idiomas.split(","):
+        if not a.sem_preparar:
+            preparar_emulador(a.apk)
+        for tema in temas:
+            for lang in idiomas:
                 if a.so != "video":
                     rodada(lang, tema)
                 if a.so != "capturas":
