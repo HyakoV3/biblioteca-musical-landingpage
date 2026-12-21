@@ -8,7 +8,7 @@ TEXTOS = {
     'site.nome': 'Biblioteca Musical',
     'site.titulo': 'Biblioteca Musical: hymnal with lyrics, sheet music, tuner and metronome',
     'site.descricao': 'Free Android app: practice hymns voice by voice, with synced lyrics, sheet music, tuner, metronome and recorder. No ads, no account, no trackers.',
-    'home.h1': 'Music in your hand, from rehearsal to service.',
+    'home.h1': 'Every note, every voice, at your own pace.',
     'home.sub': 'Practice hymns voice by voice, with lyrics highlighted to the rhythm, sheet music for your instrument, tuner, metronome and recorder, all in one app. No ads, no account, no trackers.',
     'site.nav_recursos': 'Features',
     'site.nav_baixar': 'Download',

@@ -8,7 +8,7 @@ TEXTOS = {
     'site.nome': 'Biblioteca Musical',
     'site.titulo': 'Biblioteca Musical: hinário com letra, partitura, afinador e metrônomo',
     'site.descricao': 'App gratuito para Android: estude hinos voz a voz, com letra no ritmo, partitura, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores.',
-    'home.h1': 'Música na palma da mão, do ensaio ao culto.',
+    'home.h1': 'Cada nota, cada voz, no seu ritmo.',
     'home.sub': 'Estude hinos voz a voz, com letra no ritmo, partitura para o seu instrumento, afinador, metrônomo e gravador, num app só. Sem anúncios, sem conta e sem rastreadores.',
     'site.nav_recursos': 'Recursos',
     'site.nav_baixar': 'Baixar',
