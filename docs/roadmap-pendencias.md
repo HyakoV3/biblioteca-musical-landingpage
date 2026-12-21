@@ -1,6 +1,6 @@
 # Roadmap: pendências (P3–P10)
 
-> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-18. (P2, Google Play e selo oficial, foi entregue: ver I26.) (P1, vídeos no tema claro, foi entregue: ver I3 e I13.)
+> **Pendência** = coisa já decidida, ou já prometida, que não foi entregue. Ideia sem decisão do dono está em [roadmap-ideias.md](./roadmap-ideias.md); o que já virou código, em [roadmap-implementadas.md](./roadmap-implementadas.md). Atualizado em 2026-12-21. (P2, Google Play e selo oficial, foi entregue: ver I26.) (P1, vídeos no tema claro, foi entregue: ver I3 e I13.) (A barra de status estilo iOS nas capturas, antes em P10, foi resolvida em 2026-12-21 com o "9:41" do modo demonstração do Android: ver I27.)
 
 | # | Pendência | Veio de | Depende de | Urgência |
 |---|---|---|---|---|
@@ -9,9 +9,9 @@
 | **P5** | **Verificação de desenvolvedor do Android** (a revisão cita vigência no Brasil desde 30/09/2026 e global em 2027, **a confirmar**) e o que isso muda nos passos de instalação da página ("permita apps desconhecidos"). Pode exigir cadastrar a chave de envio no Play Console. Fonte: <https://developer.android.com/developer-verification/guides> | revisão | conferir as datas | ⚠️ Os passos de instalação podem ficar desatualizados |
 | **P6** | **Seção "Este site" na política de privacidade**: a política diz "Vale para o app", mas o site guarda IPs nos logs do nginx e do proxy. Falta dizer o que (logs, prazo de guarda, `localStorage` só para tema e idioma) e usar `--anonymize-ip` no GoAccess | revisão | **dono decidir o prazo de guarda dos logs** | ⚠️ A promessa de privacidade do site precisa ser verdadeira também para o site |
 | **P7** | **Confirmar o texto "sem vínculo com nenhuma igreja ou instituição"** (está em todas as páginas; o projeto se chamava BibliotecaMusical-CCB) | I6 | dono | 💤 |
-| **P8** | **Conferir o vídeo e a descrição em texto**: o vídeo mostra "Carregando a partitura…" por um instante, e a descrição fala em lista, letra e partitura (não cita o gravador). Publicar o **SHA-256 do certificado** e o `SHA256SUMS` do APK na página | I3, revisão | dono | 💤 |
+| **P8** | **Publicar o SHA-256 do certificado** e o `SHA256SUMS` do APK na página. (O vídeo sem "Carregando a partitura…" e a descrição em texto citando contagem, Ouvir e partitura foram feitos em 2026-12-21: ver I27.) | I3, revisão | dono | 💤 |
 | **P9** | **Medição dos downloads**: confirmar no GoAccess que `/baixar/github` aparece e lembrar que bots e pré-visualização de link inflam a contagem. Clique em link externo (GitHub direto, no JSON-LD e no `llms.txt`) não é medido | I5 | deploy rodando | 💤 |
-| **P10** | **Restante da revisão do projeto inteiro** (issue #26, aberta): seção "Este site" (→ P6), `llms.txt` e `lastmod` por idioma/página, `hash` no nome do CSS/JS, Dockerfile com versão fixa e sem root, `preload` do vídeo do tema escondido, barra de status estilo iOS nas capturas, revisão também em `synchronize` | I24 | dono (nome, capturas, direitos) | 💤 |
+| **P10** | **Restante da revisão do projeto inteiro** (issue #26, aberta): seção "Este site" (→ P6), `llms.txt` e `lastmod` por idioma/página, `hash` no nome do CSS/JS, Dockerfile com versão fixa e sem root, `preload` do vídeo do tema escondido, revisão também em `synchronize` | I24 | dono (nome, capturas, direitos) | 💤 |
 
 ## Como fechar uma pendência
 

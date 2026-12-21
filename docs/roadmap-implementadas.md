@@ -1,4 +1,4 @@
-# Roadmap: implementadas (I1–I13, I19–I25)
+# Roadmap: implementadas (I1–I13, I19–I27)
 
 > **Implementada** = saiu do papel, está na `main` e foi testada. Este arquivo é o **sumário do histórico**: o que sobrou de pendência de cada item está em [roadmap-pendencias.md](./roadmap-pendencias.md), e o que ainda é ideia sem decisão em [roadmap-ideias.md](./roadmap-ideias.md). A proposta que originou tudo, já arquivada, está em [archive/proposta-melhorias.md](./archive/proposta-melhorias.md).
 >
@@ -40,3 +40,4 @@ Feito em 2026-12-02, em treze PRs (#1 a #13) mais uma configuração fora do có
 - **Ícones: sem logo da Play nem da App Store.** O logo da Play só entra como o selo oficial, quando o app for publicado (P2); não há app para iOS, então um ícone da App Store prometeria o que não existe.
 - **Mídia no repositório, não no GitHub em tempo real.** A página promete "sem rastreadores" e tem CSP restrita; carregar de `raw.githubusercontent.com` faria o navegador de cada visitante falar com o GitHub.
 - **A Play re-assina o app** (App Signing), então o APK do GitHub e a versão da Play não se atualizam um pelo outro. O texto do aviso vem do `release.yml` e do `apk-de-teste.md` do app.
+| **I27** | **Capturas e vídeo do app 1.3.0 (2026-12-21):** carrossel com 10 telas por idioma e tema (lista, letra, partitura, afinador, metrônomo em 6/8, gravador com gravações, Ouvir, contagem, primeiro uso e ajustes), 6 vídeos novos sem "Carregando a partitura…" e com a contagem antes de tocar, ícone novo e barra de status "9:41" (resolve P10 nesse ponto e o vídeo do P8). `tools/capturar-midia.py` refaz tudo no emulador; slides a partir do 4º com `loading="lazy"`; textos alternativos e descrição do vídeo atualizados nos 3 idiomas | PR da rodada | ✅ no ar | — |
