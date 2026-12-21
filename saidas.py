@@ -4,7 +4,7 @@ from paginas import pagina_inicial, pagina_politica
 
 INSTALAR = ", como instalar" if INSTALACAO_LIBERADA else ""
 LLMS = (
-    "# Biblioteca Musical\n\n> App gratuito para Android: letra dos hinos com destaque no ritmo (karaokê), partituras por instrumento, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores.\n\n"
+    "# Biblioteca Musical\n\n> App gratuito para Android: estude hinos voz a voz, com letra no ritmo (karaokê), partitura por instrumento, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores. Interface em português, inglês e espanhol; código livre (MIT).\n\n"
     f"Esta página ({SITE}) é a landing do app: recursos{INSTALAR} e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.\n\n"
     f"- Política de privacidade: {SITE}/privacidade/\n- Google Play: {PLAY}\n- Código e releases (APK): {GITHUB}\n"
 )
