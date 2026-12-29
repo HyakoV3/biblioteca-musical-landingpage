@@ -29,3 +29,9 @@ CAMINHOS = {
 }
 LANG_HTML = {"pt": "pt-BR", "en": "en", "es": "es"}
 OG_LOCALE = {"pt": "pt_BR", "en": "en_US", "es": "es_419"}
+# (idioma) -> (caminho da página inicial, caminho da página Novidades)
+CAMINHOS_NOVIDADES = {
+    "pt": ("/", "/novidades/"),
+    "en": ("/en/", "/en/whats-new/"),
+    "es": ("/es/", "/es/novedades/"),
+}

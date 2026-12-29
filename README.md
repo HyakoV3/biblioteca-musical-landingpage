@@ -7,7 +7,7 @@ Site estático (HTML, CSS e JS puros) servido por nginx. O HTML é **gerado** po
 ## Começando
 
 ```bash
-python3 gerar.py                 # reescreve as 6 páginas, o sitemap, o robots e o llms.txt
+python3 gerar.py                 # reescreve as 9 páginas, o sitemap, o robots e o llms.txt
 python3 -m http.server 8080      # abrir http://localhost:8080
 # com o nginx de verdade (necessário para /baixar/github, que é um redirecionamento do nginx):
 docker build -t bibliotecamusical-landing . && docker run --rm -p 8080:80 bibliotecamusical-landing
@@ -26,6 +26,14 @@ python3 gerar.py                 # regenera o HTML
 # 2. commite o HTML gerado junto: o CI roda o gerar.py e falha se as páginas versionadas não baterem
 ```
 
+**Novidades por versão** (`/novidades/`, `/en/whats-new/`, `/es/novedades/`). Duas camadas: o resumo e a lista em linguagem simples ficam à mão em `novidades_dados.py` (um texto por idioma); os "Detalhes técnicos" (accordion recolhido) vêm do `CHANGELOG.md` do app. A cada versão nova:
+
+```bash
+# 1. acrescente a versão no topo de VERSOES em novidades_dados.py (tldr e itens em pt, en e es; sem as versões só de teste)
+python3 importar_changelog.py ../BibliotecaMusical/CHANGELOG.md   # grava novidades_tecnico.py (itens técnicos, em português)
+python3 gerar.py
+```
+
 **A política de privacidade precisa continuar verdadeira.** Se o app passar a coletar ou enviar qualquer dado, ou a pedir outra permissão, atualize a política (e `ATUALIZADO` em `config.py`) **antes** de lançar a versão. Os fatos vêm do `AndroidManifest.xml` e de `src-tauri/capabilities/default.json` do repositório do app.
 
 **Instalação escondida.** Enquanto o app não está liberado, `INSTALACAO_LIBERADA = False` em `config.py` esconde a seção "Como instalar", os botões "Baixar" e a nota da Google Play (também no `llms.txt` e no JSON-LD). Para liberar: mude para `True` e rode `python3 gerar.py`.
@@ -38,9 +46,10 @@ O site **não redireciona sozinho** por idioma (o Google desaconselha): se o idi
 
 ```
 gerar.py                  ponto de entrada do gerador (só chama o main)
-config.py textos.py svgs.py midia.py layout.py secoes.py paginas.py saidas.py
+config.py textos.py svgs.py midia.py layout.py secoes.py paginas.py novidades.py saidas.py
                           módulos do gerador: constantes, i18n, ícones, mídia, moldura, carrossel/vídeo, páginas e arquivos de saída
 i18n/                     textos por idioma (pt, en, es)
+novidades_dados.py        as versões (resumo e lista, à mão); novidades_tecnico.py vem do importar_changelog.py
 index.html, en/, es/, privacidade/, ...   páginas geradas (não edite à mão)
 robots.txt, sitemap.xml, llms.txt         gerados também
 css/, js/                 estilo, tema, carrossel, vídeo e aviso de idioma

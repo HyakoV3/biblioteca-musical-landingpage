@@ -1,0 +1,28 @@
+"""Gerado por importar_changelog.py a partir do CHANGELOG.md do app: não edite à mão."""
+TECNICO = {'1.3.5': [('Código',
+            ['hinario.numerado opcional no pacote (ausente = true), lido pelo leitor Rust e tolerante a valor malformado (#788)',
+             'lista simples só com os exemplos, teste e2e (#792)',
+             'instalar, atualizar e remover vários pacotes extras de hinos sem tocar nos outros (Rust) (#778)',
+             'pacotes[] opcional no índice remoto (#777)',
+             'crédito, licença e risco por hino e licença/faixa do pacote, opcionais e retrocompatíveis (#776)',
+             'congela o contrato do formato (fixture do conversor no app e teste do exemplo) (#770)',
+             'teste do invariante da faixa dos pacotes extras (#783)',
+             'o leitor real aceita o hinario.json gerado de um pacote extra (#784)',
+             'pacotes extras de hinos num Chrome de verdade, teste e2e (#786)',
+             'gerador de pacotes aceita --fontes, --id, --nome e --saida (#764)']),
+           ('Conteúdo',
+            ['Abide With Me (Eventide), Silent Night em alemão (transcrição própria da edição de 1908), Adeste Fideles e A Mighty Fortress '
+             'para o pacote de hinos tradicionais (#766, #768, #767, #765)']),
+           ('Dependências',
+            ['svelte 5.61.1 para 5.62.0 (#762)',
+             'grupo tudo: 5 atualizações (#760) e 3 em src-tauri, incluindo o Tauri (#758)',
+             'taiki-e/install-action (#759)',
+             'dependabot passa a rodar uma vez por mês (#761)']),
+           ('Documentação',
+            ['lista em coleções em funcionalidades.md (#792)',
+             'desenho e contrato dos pacotes extras de hinos (#775)',
+             'adendo da I-72 com os achados de direitos e do suporte técnico (2026-12-22) (#763)']),
+           ('Migração',
+            ['a geração dos pacotes migra para o repositório de pacotes: fontes (#771), scripts de montagem e docs (#772), geradores, '
+             'conversor mscx2json e pipeline de sons (#773), links, créditos e pesquisa de domínio público (#774)'])],
+ '1.3.6': []}

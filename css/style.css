@@ -123,7 +123,8 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 }
 @media (max-width: 520px) {
   .topbar { flex-wrap: wrap; }
-  .topbar-nav { gap: 14px; font-size: 0.85rem; }
+  .topbar-nav { flex-wrap: wrap; gap: 0 14px; font-size: 0.85rem; }
+  .topbar-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .hero { padding: 32px 0 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -230,3 +231,21 @@ html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.
 .card-icone .icone { width: 1.4rem; height: 1.4rem; }
 .icone-btn { margin-right: 0.55rem; width: 1.2rem; height: 1.2rem; }
 .icone-link { margin-right: 0.35rem; vertical-align: -0.2em; }
+
+/* Novidades: uma seção por versão, com resumo (TL;DR) e a lista do que mudou. */
+.novidades .versao { margin-top: 2.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+.novidades .versao-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem 1rem; }
+.novidades .versao-cab h2 { margin: 1rem 0 0; }
+.novidades .versao-cab time { color: var(--text-dim); font-size: 0.92rem; }
+.novidades .tldr { margin: 1rem 0; padding: 0.9rem 1.1rem; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg-raised); }
+.novidades .tldr-rotulo { display: block; margin-bottom: 0.25rem; color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.novidades .tldr p { margin: 0; }
+.novidades .tecnico { margin-top: 1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-raised); }
+.novidades .tecnico summary { padding: 0.7rem 1.1rem; color: var(--text-dim); font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+.novidades .tecnico summary:hover { color: var(--link); }
+.novidades .tecnico[open] summary { border-bottom: 1px solid var(--border); }
+.novidades .tecnico > :not(summary) { margin-left: 1.1rem; margin-right: 1.1rem; }
+.novidades .tecnico .tecnico-nota { margin-top: 0.75rem; color: var(--text-dim); font-size: 0.88rem; }
+.novidades .tecnico h3 { margin: 1rem 1.1rem 0; font-size: 0.95rem; color: var(--gold); }
+.novidades .tecnico ul { margin-top: 0.4rem; margin-bottom: 1rem; font-size: 0.92rem; }
+.novidades .tecnico li { color: var(--text-dim); }
