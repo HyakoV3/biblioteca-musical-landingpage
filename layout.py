@@ -2,7 +2,7 @@
 import json
 from dataclasses import dataclass
 
-from config import CAMINHOS, EMAIL, GITHUB, IDIOMAS, INSTALACAO_LIBERADA, LANG_HTML, OG_LOCALE, PLAY, SITE
+from config import CAMINHOS, CAMINHOS_NOVIDADES, EMAIL, GITHUB, IDIOMAS, INSTALACAO_LIBERADA, LANG_HTML, OG_LOCALE, PLAY, SITE
 from midia import imagem_og
 from svgs import ICONE_PARA_CLARO, ICONE_PARA_ESCURO, icone
 from textos import preencher, tr
@@ -54,7 +54,8 @@ TOPO = '''  <header class="topbar">
     </a>
     <nav class="topbar-nav" aria-label="[[site.nome]]">
       <a href="{home}#recursos">[[site.nav_recursos]]</a>
-{nav_baixar}      <a href="{privacidade}">[[site.nav_privacidade]]</a>
+{nav_baixar}      <a href="{novidades}">[[site.nav_novidades]]</a>
+      <a href="{privacidade}">[[site.nav_privacidade]]</a>
       <span class="lang" role="group" aria-label="[[site.lang_rotulo]]">{seletor}</span>
     </nav>
   </header>
@@ -130,7 +131,7 @@ def _seletor(lang, outras):
 
 def topo(lang, outras, home_path):
     html = TOPO.format(
-        home=home_path, privacidade=CAMINHOS[lang][1], seletor=_seletor(lang, outras),
+        home=home_path, privacidade=CAMINHOS[lang][1], novidades=CAMINHOS_NOVIDADES[lang][1], seletor=_seletor(lang, outras),
         nav_baixar='      <a href="{}#baixar">[[site.nav_baixar]]</a>\n'.format(home_path) if INSTALACAO_LIBERADA else "",
         icone_claro=ICONE_PARA_CLARO, icone_escuro=ICONE_PARA_ESCURO,
     )

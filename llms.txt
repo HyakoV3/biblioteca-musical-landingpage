@@ -5,6 +5,7 @@
 Esta página (https://bibliotecamusical.app) é a landing do app: recursos, como instalar e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.
 
 - Política de privacidade: https://bibliotecamusical.app/privacidade/
+- Novidades (o que mudou em cada versão): https://bibliotecamusical.app/novidades/
 - Google Play: https://play.google.com/store/apps/details?id=app.bibliotecamusical
 - Código e releases (APK): https://github.com/HyakoV3/biblioteca-musical
 - Vídeo completo no YouTube (não listado): pt https://youtu.be/yKzonZAxCYc, en https://youtu.be/5gf-RfCY9JE, es https://youtu.be/POScnrKv1AI

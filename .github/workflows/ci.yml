@@ -42,7 +42,7 @@ jobs:
           docker build -t landing .
           docker run -d --name landing-teste -p 8080:80 landing
           sleep 2
-          for u in / /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /robots.txt /sitemap.xml; do
+          for u in / /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /novidades/ /en/whats-new/ /es/novedades/ /robots.txt /sitemap.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080$u); echo "$u $code"; [ "$code" = 200 ] || exit 1
           done
           # O botão de download passa por um redirecionamento do nginx (o clique entra no log): precisa ser 302 para os releases.
