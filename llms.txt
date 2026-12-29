@@ -2,7 +2,7 @@
 
 > App gratuito para Android: estude hinos voz a voz, com letra no ritmo (karaokê), partitura por instrumento, afinador, metrônomo e gravador. Sem anúncios, sem conta, sem rastreadores. Interface em português, inglês e espanhol; código livre (MIT).
 
-Esta página (https://bibliotecamusical.app) é a landing do app: recursos, como instalar e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.
+Esta página (https://bibliotecamusical.app) é a landing do app: recursos, como instalar, as novidades de cada versão e a política de privacidade (pt-BR, en e es). O app não coleta dados pessoais; a única conexão com a internet é o download opcional do hinário, das partituras e dos sons, pelo GitHub.
 
 - Política de privacidade: https://bibliotecamusical.app/privacidade/
 - Novidades (o que mudou em cada versão): https://bibliotecamusical.app/novidades/

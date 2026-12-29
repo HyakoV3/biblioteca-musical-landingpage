@@ -60,7 +60,7 @@ SECOES = {
     "Desempenho": {"en": "Performance", "es": "Rendimiento"},
     "Outras mudanças": {"en": "Other changes", "es": "Otros cambios"},
 }
-PR = re.compile(r"#(\d+)")
+PR = re.compile(r"(?<![\w&])#(\d+)\b")
 
 MESES = {
     "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"],
@@ -82,17 +82,17 @@ def _item_tecnico(texto):
 
 def _tecnico(lang, versao):
     secoes = TECNICO.get(versao, [])
-    if not secoes:
+    if not any(itens for _, itens in secoes):
         return ""
     grupos = "\n".join(
         GRUPO.format(titulo=escape(SECOES.get(nome, {}).get(lang, nome)), itens="\n".join(f"            <li>{_item_tecnico(i)}</li>" for i in itens))
         for nome, itens in secoes if itens
     )
-    return TECNICO_BLOCO.format(grupos=grupos)
+    return preencher(lang, TECNICO_BLOCO).format(grupos=grupos)
 
 
 def _versao(lang, v):
-    return VERSAO.format(
+    return preencher(lang, VERSAO).format(
         id=v["versao"].replace(".", "-"), versao=v["versao"], iso=v["data"], data=data_por_extenso(lang, v["data"]),
         tldr=escape(v["tldr"][lang]), itens="\n".join(f"          <li>{escape(i)}</li>" for i in v["itens"][lang]), tecnico=_tecnico(lang, v["versao"]),
     )
@@ -101,6 +101,7 @@ def _versao(lang, v):
 def pagina_novidades(lang):
     home = CAMINHOS_NOVIDADES[lang][0]
     outras = {l: CAMINHOS_NOVIDADES[l][1] for l in CAMINHOS_NOVIDADES}
-    corpo = PAGINA.format(home=home, releases=RELEASES, versoes="\n".join(_versao(lang, v) for v in VERSOES))
+    # Os moldes são preenchidos (chaves [[...]]) ANTES de receber os dados: um "[[x]]" vindo do CHANGELOG não pode virar chave de texto.
+    corpo = preencher(lang, PAGINA).format(home=home, releases=RELEASES, versoes="\n".join(_versao(lang, v) for v in VERSOES))
     pagina = Pagina(lang, "novidades", "novidades.titulo_pag", "novidades.descricao", outras[lang], outras)
-    return cabecalho(pagina) + topo(lang, outras, home) + preencher(lang, corpo) + rodape(lang)
+    return cabecalho(pagina) + topo(lang, outras, home) + corpo + rodape(lang)

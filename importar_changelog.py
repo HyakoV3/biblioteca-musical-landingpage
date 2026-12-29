@@ -18,17 +18,22 @@ PRIMEIRA_CAMADA = {"Novidades", "Correções"}
 
 def ler(caminho):
     """{versao: [(secao, [itens])]} de tudo o que não é a primeira camada."""
-    saida, versao, secao = {}, None, None
-    for linha in Path(caminho).read_text(encoding="utf-8").splitlines():
-        if m := re.match(r"## \[([\d.]+)\]", linha):
-            versao, secao = m.group(1), None
+    try:
+        linhas = Path(caminho).read_text(encoding="utf-8").splitlines()
+    except OSError as erro:
+        raise SystemExit(f"não consegui ler {caminho}: {erro}")
+    saida, versao, secao, em_mudancas = {}, None, None, False
+    for linha in linhas:
+        if linha.startswith("## "):  # todo "## " encerra a versão atual; "## [Unreleased]" e afins não casam e ficam sem versão
+            m = re.match(r"## \[([^\]]+)\]", linha)
+            versao, secao, em_mudancas = (m.group(1) if m else None), None, False
         elif linha.startswith("### "):
-            secao = None  # "### Mudanças" abre as seções; "### 🔬 Code Quality" e afins não contam
+            em_mudancas, secao = linha.strip() == "### Mudanças", None  # só "### Mudanças" tem as seções; "### 🔬 Code Quality" fica de fora
         elif m := re.match(r"#### (.+)", linha):
             secao = m.group(1).strip()
-            if versao and secao not in PRIMEIRA_CAMADA:
+            if versao and em_mudancas and secao not in PRIMEIRA_CAMADA:
                 saida.setdefault(versao, []).append((secao, []))
-        elif linha.startswith("* ") and versao and secao and secao not in PRIMEIRA_CAMADA:
+        elif re.match(r"[*+-] ", linha) and versao and em_mudancas and secao and secao not in PRIMEIRA_CAMADA:
             saida[versao][-1][1].append(linha[2:].strip())
     return saida
 
@@ -37,6 +42,9 @@ def main():
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
     tudo = ler(sys.argv[1])
+    faltando = [v["versao"] for v in VERSOES if v["versao"] not in tudo]
+    if faltando:  # pode ser só uma versão sem itens técnicos, ou um erro de digitação em novidades_dados.py: o bloco "Detalhes técnicos" some nela
+        print("aviso: sem itens técnicos no CHANGELOG para:", ", ".join(faltando), file=sys.stderr)
     escolhidas = {v["versao"]: tudo.get(v["versao"], []) for v in VERSOES}
     destino = Path(__file__).resolve().parent / "novidades_tecnico.py"
     destino.write_text('"""Gerado por importar_changelog.py a partir do CHANGELOG.md do app: não edite à mão."""\nTECNICO = ' + pprint.pformat(escolhidas, width=140) + "\n", encoding="utf-8")
