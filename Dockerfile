@@ -5,6 +5,7 @@ COPY index.html /usr/share/nginx/html/index.html
 COPY en/ /usr/share/nginx/html/en/
 COPY es/ /usr/share/nginx/html/es/
 COPY privacidade/ /usr/share/nginx/html/privacidade/
+COPY novidades/ /usr/share/nginx/html/novidades/
 COPY css/ /usr/share/nginx/html/css/
 COPY js/ /usr/share/nginx/html/js/
 COPY assets/ /usr/share/nginx/html/assets/
