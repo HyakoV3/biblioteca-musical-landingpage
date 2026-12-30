@@ -74,6 +74,6 @@ Imagem do `Dockerfile` (nginx) publicada pelo Dokploy a partir deste repositóri
 
 ## Roadmap e contato
 
-O que foi feito, o que falta e as ideias: [implementadas](docs/roadmap-implementadas.md), [pendências](docs/roadmap-pendencias.md) e [ideias](docs/roadmap-ideias.md) (o que foi superado vai para `docs/archive/`).
+O que foi feito, o que falta e as ideias: [implementadas](docs/roadmap-implementadas.md), [pendências](docs/roadmap-pendencias.md) e [ideias](docs/roadmap-ideas.md) (o que foi superado vai para `docs/archive/`).
 
 Contato público: `contato@bibliotecamusical.app` (política e rodapé); a caixa precisa existir para receber e responder.

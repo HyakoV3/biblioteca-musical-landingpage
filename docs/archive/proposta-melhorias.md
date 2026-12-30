@@ -1,6 +1,6 @@
 # Proposta: melhorias da landing page (arquivada)
 
-> **Arquivada em 2026-12-02: a proposta foi executada.** O que saiu está em [../roadmap-implementadas.md](../roadmap-implementadas.md), o que falta em [../roadmap-pendencias.md](../roadmap-pendencias.md) e o que ficou como ideia em [../roadmap-ideias.md](../roadmap-ideias.md). Este texto é histórico: **não reflete o estado atual** (por exemplo, a decisão "só tema escuro" foi revertida: o site mostra os dois temas, e a faixa estática virou carrossel).
+> **Arquivada em 2026-12-02: a proposta foi executada.** O que saiu está em [../roadmap-implementadas.md](../roadmap-implementadas.md), o que falta em [../roadmap-pendencias.md](../roadmap-pendencias.md) e o que ficou como ideia em [../roadmap-ideas.md](../roadmap-ideas.md). Este texto é histórico: **não reflete o estado atual** (por exemplo, a decisão "só tema escuro" foi revertida: o site mostra os dois temas, e a faixa estática virou carrossel).
 
 Estado original: rascunho para decisão. Pesquisa feita em 2026-12-02.
 
