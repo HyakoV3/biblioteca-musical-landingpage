@@ -45,6 +45,15 @@ jobs:
           for u in / /en/ /es/ /privacidade/ /en/privacy/ /es/privacidad/ /novidades/ /en/whats-new/ /es/novedades/ /robots.txt /sitemap.xml; do
             code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080$u); echo "$u $code"; [ "$code" = 200 ] || exit 1
           done
+          # A 404 própria de cada idioma: o status segue 404, o idioma vem do prefixo do endereço e a página fica fora do índice.
+          for par in "/nao-existe:Página não encontrada" "/en/nao-existe:Page not found" "/es/nao-existe:Página no encontrada"; do
+            u=${par%%:*}; titulo=${par#*:}
+            corpo=$(curl -s -w '\n%{http_code}' http://127.0.0.1:8080$u)
+            [ "$(echo "$corpo" | tail -1)" = 404 ] || { echo "::error::$u não devolveu 404"; exit 1; }
+            echo "$corpo" | grep -q "<h1>$titulo</h1>" || { echo "::error::$u não mostrou a página 404 própria ($titulo)"; exit 1; }
+            echo "$corpo" | grep -q 'name="robots" content="noindex"' || { echo "::error::$u sem noindex"; exit 1; }
+            echo "$u 404 ok"
+          done
           # O botão de download passa por um redirecionamento do nginx (o clique entra no log): precisa ser 302 para os releases.
           cab=$(curl -s -o /dev/null -D - http://127.0.0.1:8080/baixar/github)
           echo "$cab" | head -1 | grep -q ' 302' || { echo "::error::/baixar/github não devolveu 302"; exit 1; }

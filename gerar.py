@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Gera as 9 páginas do site (início, política de privacidade e novidades em pt-BR, en e es).
+"""Gera as 12 páginas do site (início, política de privacidade, novidades e 404 em pt-BR, en e es).
 
-Uso:  python3 gerar.py          # reescreve index.html, en/, es/, privacidade/, novidades/, sitemap.xml, robots.txt e llms.txt
+Uso:  python3 gerar.py          # reescreve index.html, en/, es/, privacidade/, novidades/, 404.html, sitemap.xml, robots.txt e llms.txt
 O HTML gerado fica versionado (o deploy não tem build: o Dockerfile só copia os arquivos para o nginx).
 
 Os textos ficam em i18n/pt.py (referência), i18n/en.py e i18n/es.py, com as mesmas chaves nos três (python3 verificar_traducoes.py
@@ -18,7 +18,7 @@ def main():
     conferir_icones()
     escrever_paginas()
     escrever_auxiliares()
-    print("gerado: 9 páginas, sitemap.xml, robots.txt e llms.txt")
+    print("gerado: 12 páginas, sitemap.xml, robots.txt e llms.txt")
 
 
 if __name__ == "__main__":

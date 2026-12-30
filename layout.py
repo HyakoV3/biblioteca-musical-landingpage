@@ -118,6 +118,9 @@ def cabecalho(pagina):
         titulo=pagina.titulo, descricao=pagina.descricao, canonico=SITE + pagina.canonico,
         hreflangs=_hreflangs(outras), og_locale=OG_LOCALE[lang], og_imagem=SITE + og["caminho"], og_extra=og["extra"], ld=ld,
     )
+    if pagina.tipo == "404":  # uma 404 não tem endereço próprio: nada de canonical, hreflang nem og:url, e fica fora do índice
+        linhas = [l for l in html.split("\n") if 'rel="canonical"' not in l and 'rel="alternate"' not in l and 'og:url' not in l]
+        html = "\n".join(linhas).replace('  <meta name="description"', '  <meta name="robots" content="noindex">\n  <meta name="description"', 1)
     return preencher(lang, html)
 
 

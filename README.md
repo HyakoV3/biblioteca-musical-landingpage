@@ -7,7 +7,7 @@ Site estático (HTML, CSS e JS puros) servido por nginx. O HTML é **gerado** po
 ## Começando
 
 ```bash
-python3 gerar.py                 # reescreve as 9 páginas, o sitemap, o robots e o llms.txt
+python3 gerar.py                 # reescreve as 12 páginas, o sitemap, o robots e o llms.txt
 python3 -m http.server 8080      # abrir http://localhost:8080
 # com o nginx de verdade (necessário para /baixar/github, que é um redirecionamento do nginx):
 docker build -t bibliotecamusical-landing . && docker run --rm -p 8080:80 bibliotecamusical-landing
