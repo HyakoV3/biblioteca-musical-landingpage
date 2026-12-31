@@ -35,3 +35,11 @@ CAMINHOS_NOVIDADES = {
     "en": ("/en/", "/en/whats-new/"),
     "es": ("/es/", "/es/novedades/"),
 }
+
+POR_PAGINA = 10  # versões por página na Novidades (a página 1 tem as mais novas)
+
+
+def caminho_novidades(lang, pagina=1):
+    """O endereço da página `pagina` da Novidades: a 1 é a base (/novidades/); as outras, base + número (/novidades/2/)."""
+    base = CAMINHOS_NOVIDADES[lang][1]
+    return base if pagina == 1 else f"{base}{pagina}/"

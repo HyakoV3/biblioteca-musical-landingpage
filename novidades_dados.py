@@ -1,35 +1,33 @@
 """Os dados da página Novidades: uma entrada por versão publicada, do mais novo para o mais antigo.
 
 Curadoria à mão a partir do CHANGELOG.md do app (só o que a pessoa que usa o app percebe: nada de Código, Dependências ou Code Quality).
-`tldr` e `itens` têm um texto por idioma (pt, en, es); as versões de teste fechado (1.3.3 e 1.3.4) não entram: a 1.3.5 cobre tudo desde a 1.3.2.
+`tldr` e `itens` têm um texto por idioma (pt, en, es); todas as versões do CHANGELOG entram, das mais novas às mais antigas (as 0.3.x são versões de teste).
 """
+from novidades_dados_03x import VERSOES_03X
+from novidades_dados_1x import VERSOES_1X
+from novidades_modelo import versao
+
 VERSOES = [
-    {
-        "versao": "1.5.1",
-        "data": "2026-12-31",
-        "tldr": {
-            "pt": "O Gravador ganha a opção de silenciar o celular enquanto grava: sem toques nem notificações na gravação, e tudo volta ao normal ao parar.",
-            "en": "The Recorder gets an option to silence the phone while recording: no ringing or notifications during the take, and everything goes back to normal when you stop.",
-            "es": "El Grabador gana la opción de silenciar el teléfono mientras graba: sin timbres ni notificaciones en la grabación, y todo vuelve a la normalidad al parar.",
-        },
-        "itens": {
-            "pt": [
-                'Na primeira vez que você toca em Gravar, o app pergunta se quer silenciar o celular enquanto grava. Se aceitar, liga o Não Perturbe só durante a gravação: ligações e notificações ficam mudas e não entram no áudio; o hino e o metrônomo continuam tocando. Ao parar, o celular volta como estava.',
-                'Depois, a opção fica em Ajustes → Gravação, onde dá para ligar ou desligar. Ela precisa do acesso a Não Perturbe, concedido nos ajustes do Android.',
-                'O rodapé da Biblioteca, com pacotes extras instalados, mostra o total de coleções e de hinos.',
-            ],
-            "en": [
-                "The first time you tap Record, the app asks whether you want to silence the phone while recording. If you accept, it turns on Do Not Disturb only during the recording: calls and notifications are muted and stay out of the audio; the hymn and the metronome keep playing. When you stop, the phone goes back to how it was.",
-                "Afterwards, the option lives in Settings → Recording, where you can turn it on or off. It needs Do Not Disturb access, granted in Android settings.",
-                "The Library footer, with extra packs installed, shows the total number of collections and hymns.",
-            ],
-            "es": [
-                "La primera vez que tocas Grabar, la app pregunta si quieres silenciar el teléfono mientras graba. Si aceptas, activa No molestar solo durante la grabación: las llamadas y notificaciones quedan en silencio y no entran en el audio; el himno y el metrónomo siguen sonando. Al parar, el teléfono vuelve a como estaba.",
-                "Después, la opción queda en Ajustes → Grabación, donde puedes activarla o desactivarla. Necesita el acceso a No molestar, concedido en los ajustes de Android.",
-                "El pie de la Biblioteca, con paquetes extra instalados, muestra el total de colecciones y de himnos.",
-            ],
-        },
-    },
+    versao("1.5.1", "2026-12-31",
+        ("A opção de silenciar o celular ao gravar vai para Ajustes, e o app pergunta na primeira gravação se você quer ativá-la.",
+         "The option to silence the phone while recording moves to Settings, and the app asks on your first recording whether you want it.",
+         "La opción de silenciar el teléfono al grabar pasa a Ajustes, y la app pregunta en la primera grabación si la quieres activar."),
+        [("Na primeira vez que você toca em Gravar, uma janela pergunta se quer silenciar o celular e as notificações enquanto grava (Ativar ou Agora não). A pergunta aparece uma vez só.",
+          "The first time you tap Record, a dialog asks whether you want to silence the phone and notifications while recording (Turn on or Not now). It appears only once.",
+          "La primera vez que tocas Grabar, una ventana pregunta si quieres silenciar el teléfono y las notificaciones mientras grabas (Activar o Ahora no). Aparece una sola vez."),
+         ("A opção sai da tela do Gravador e fica em Ajustes → Gravação, com o interruptor do app. Ela precisa do acesso a Não Perturbe, concedido nos ajustes do Android, e fica travada enquanto você grava.",
+          "The option leaves the Recorder screen and lives in Settings → Recording, with the app's switch. It needs Do Not Disturb access, granted in Android settings, and is locked while you record.",
+          "La opción sale de la pantalla del Grabador y queda en Ajustes → Grabación, con el interruptor de la app. Necesita el acceso a No molestar, concedido en los ajustes de Android, y queda bloqueada mientras grabas.")]),
+    versao("1.5.0", "2026-12-30",
+        ("O Gravador ganha a opção de silenciar o celular enquanto grava.",
+         "The Recorder gets an option to silence the phone while recording.",
+         "El Grabador gana la opción de silenciar el teléfono mientras graba."),
+        [("No Gravador, a opção Silenciar o celular enquanto grava liga o Não Perturbe só durante a gravação: ligações e notificações ficam mudas e não entram no áudio, e o hino e o metrônomo continuam tocando. Ao parar, o celular volta como estava. Vem desligada e precisa do acesso a Não Perturbe, concedido nos ajustes do Android.",
+          "In the Recorder, the Silence the phone while recording option turns on Do Not Disturb only during the recording: calls and notifications are muted and stay out of the audio, and the hymn and the metronome keep playing. When you stop, the phone goes back to how it was. It is off by default and needs Do Not Disturb access, granted in Android settings.",
+          "En el Grabador, la opción Silenciar el teléfono mientras graba activa No molestar solo durante la grabación: las llamadas y notificaciones quedan en silencio y no entran en el audio, y el himno y el metrónomo siguen sonando. Al parar, el teléfono vuelve a como estaba. Viene desactivada y necesita el acceso a No molestar, concedido en los ajustes de Android."),
+         ("Correção: o rodapé da Biblioteca, com pacotes extras instalados, mostra o total de coleções e de hinos.",
+          "Fix: the Library footer, with extra packs installed, shows the total number of collections and hymns.",
+          "Corrección: el pie de la Biblioteca, con paquetes extra instalados, muestra el total de colecciones y de himnos.")]),
     {
         "versao": "1.4.0",
         "data": "2026-12-30",
@@ -111,4 +109,4 @@ VERSOES = [
             ],
         },
     },
-]
+] + VERSOES_1X + VERSOES_03X

@@ -3,22 +3,37 @@ import re
 from datetime import date
 from html import escape
 
-from config import CAMINHOS_NOVIDADES, GITHUB, RELEASES
+from config import CAMINHOS_NOVIDADES, GITHUB, POR_PAGINA, RELEASES, caminho_novidades
 from layout import Pagina, cabecalho, rodape, topo
 from novidades_dados import VERSOES
 from novidades_tecnico import TECNICO
-from textos import preencher, tr
+from textos import preencher, tr, tx
 
 PAGINA = '''  <main>
     <article class="prose novidades">
       <p><a href="{home}">[[site.voltar]]</a></p>
       <h1>[[novidades.h1]]</h1>
-      <p class="meta">[[novidades.sub]]</p>
-{versoes}
-      <p class="note"><a href="{releases}">[[novidades.todas]]</a></p>
+      <p class="meta">[[novidades.sub]] {posicao}</p>
+{sumario}{paginacao}{versoes}
+{paginacao}      <p class="note"><a href="{releases}">[[novidades.todas]]</a></p>
     </article>
   </main>
 
+'''
+
+SUMARIO = '''      <nav class="sumario" aria-label="[[novidades.sumario]]">
+        <p class="sumario-titulo">[[novidades.sumario]]</p>
+        <ul>
+{links}
+        </ul>
+      </nav>
+'''
+
+PAGINACAO = '''      <nav class="paginacao" aria-label="[[novidades.paginacao]]">
+{anterior}        <ul>
+{numeros}
+        </ul>
+{proxima}      </nav>
 '''
 
 VERSAO = '''      <section class="versao" id="v{id}">
@@ -98,10 +113,57 @@ def _versao(lang, v):
     )
 
 
-def pagina_novidades(lang):
+def total_de_paginas():
+    return max(1, -(-len(VERSOES) // POR_PAGINA))  # ao menos uma página: a /novidades/ base sempre existe
+
+
+def versoes_da_pagina(numero):
+    return VERSOES[(numero - 1) * POR_PAGINA : numero * POR_PAGINA]
+
+
+def _sumario(lang, versoes):
+    links = "\n".join(f'          <li><a href="#v{v["versao"].replace(".", "-")}">{v["versao"]}</a></li>' for v in versoes)
+    return preencher(lang, SUMARIO).format(links=links)
+
+
+def _paginacao(lang, atual, total):
+    """Mais novas, os números e mais antigas; vazio se só há uma página."""
+    if total < 2:
+        return ""
+    numeros = "\n".join(
+        f'          <li><a href="{caminho_novidades(lang, n)}"{" aria-current=" + chr(34) + "page" + chr(34) if n == atual else ""} '
+        f'aria-label="{tx(lang, "novidades.pagina", n=n, total=total)}">{n}</a></li>'
+        for n in range(1, total + 1)
+    )
+    anterior = f'        <a class="pag-seta" rel="prev" href="{caminho_novidades(lang, atual - 1)}">&larr; [[novidades.mais_novas]]</a>\n' if atual > 1 else ""
+    proxima = f'        <a class="pag-seta" rel="next" href="{caminho_novidades(lang, atual + 1)}">[[novidades.mais_antigas]] &rarr;</a>\n' if atual < total else ""
+    return preencher(lang, PAGINACAO).format(anterior=preencher(lang, anterior), numeros=numeros, proxima=preencher(lang, proxima))
+
+
+def _com_pagina(texto, lang, numero, total):
+    """Acrescenta "(página N de T)" ao título (antes do " | nome do site") ou à descrição, para as páginas 2 em diante terem textos próprios."""
+    marca = tr(lang, "novidades.pagina", n=numero, total=total)
+    if " | " in texto:
+        titulo, site = texto.rsplit(" | ", 1)
+        return f"{titulo} ({marca.lower()}) | {site}"
+    return f"{texto} {marca}."
+
+
+def pagina_novidades(lang, numero=1):
+    total = total_de_paginas()
     home = CAMINHOS_NOVIDADES[lang][0]
-    outras = {l: CAMINHOS_NOVIDADES[l][1] for l in CAMINHOS_NOVIDADES}
+    outras = {l: caminho_novidades(l, numero) for l in CAMINHOS_NOVIDADES}
+    versoes = versoes_da_pagina(numero)
+    posicao = tx(lang, "novidades.pagina", n=numero, total=total) + "." if total > 1 else ""
     # Os moldes são preenchidos (chaves [[...]]) ANTES de receber os dados: um "[[x]]" vindo do CHANGELOG não pode virar chave de texto.
-    corpo = preencher(lang, PAGINA).format(home=home, releases=RELEASES, versoes="\n".join(_versao(lang, v) for v in VERSOES))
+    corpo = preencher(lang, PAGINA).format(
+        home=home, releases=RELEASES, versoes="\n".join(_versao(lang, v) for v in versoes), posicao=posicao,
+        sumario=_sumario(lang, versoes), paginacao=_paginacao(lang, numero, total),
+    )
     pagina = Pagina(lang, "novidades", "novidades.titulo_pag", "novidades.descricao", outras[lang], outras)
-    return cabecalho(pagina) + topo(lang, outras, home) + corpo + rodape(lang)
+    cab = cabecalho(pagina)
+    if numero > 1:
+        for chave in ("novidades.titulo_pag", "novidades.descricao"):
+            base = preencher(lang, f"[[{chave}]]")
+            cab = cab.replace(base, escape(_com_pagina(tr(lang, chave), lang, numero, total)))
+    return cab + topo(lang, outras, home) + corpo + rodape(lang)

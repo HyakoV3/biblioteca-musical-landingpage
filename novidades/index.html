@@ -54,7 +54,33 @@
     <article class="prose novidades">
       <p><a href="/">← Voltar ao início</a></p>
       <h1>Novidades</h1>
-      <p class="meta">O que mudou em cada versão do app, da mais nova para a mais antiga.</p>
+      <p class="meta">O que mudou em cada versão do app, da mais nova para a mais antiga. Página 1 de 6.</p>
+      <nav class="sumario" aria-label="Nesta página">
+        <p class="sumario-titulo">Nesta página</p>
+        <ul>
+          <li><a href="#v1-5-1">1.5.1</a></li>
+          <li><a href="#v1-5-0">1.5.0</a></li>
+          <li><a href="#v1-4-0">1.4.0</a></li>
+          <li><a href="#v1-3-6">1.3.6</a></li>
+          <li><a href="#v1-3-5">1.3.5</a></li>
+          <li><a href="#v1-3-4">1.3.4</a></li>
+          <li><a href="#v1-3-3">1.3.3</a></li>
+          <li><a href="#v1-3-2">1.3.2</a></li>
+          <li><a href="#v1-3-1">1.3.1</a></li>
+          <li><a href="#v1-3-0">1.3.0</a></li>
+        </ul>
+      </nav>
+      <nav class="paginacao" aria-label="Páginas da lista de novidades">
+        <ul>
+          <li><a href="/novidades/" aria-current="page" aria-label="Página 1 de 6">1</a></li>
+          <li><a href="/novidades/2/" aria-label="Página 2 de 6">2</a></li>
+          <li><a href="/novidades/3/" aria-label="Página 3 de 6">3</a></li>
+          <li><a href="/novidades/4/" aria-label="Página 4 de 6">4</a></li>
+          <li><a href="/novidades/5/" aria-label="Página 5 de 6">5</a></li>
+          <li><a href="/novidades/6/" aria-label="Página 6 de 6">6</a></li>
+        </ul>
+        <a class="pag-seta" rel="next" href="/novidades/2/">Mais antigas &rarr;</a>
+      </nav>
       <section class="versao" id="v1-5-1">
         <header class="versao-cab">
           <h2>Versão 1.5.1</h2>
@@ -62,12 +88,25 @@
         </header>
         <div class="tldr">
           <span class="tldr-rotulo">Resumo</span>
-          <p>O Gravador ganha a opção de silenciar o celular enquanto grava: sem toques nem notificações na gravação, e tudo volta ao normal ao parar.</p>
+          <p>A opção de silenciar o celular ao gravar vai para Ajustes, e o app pergunta na primeira gravação se você quer ativá-la.</p>
         </div>
         <ul class="versao-itens">
-          <li>Na primeira vez que você toca em Gravar, o app pergunta se quer silenciar o celular enquanto grava. Se aceitar, liga o Não Perturbe só durante a gravação: ligações e notificações ficam mudas e não entram no áudio; o hino e o metrônomo continuam tocando. Ao parar, o celular volta como estava.</li>
-          <li>Depois, a opção fica em Ajustes → Gravação, onde dá para ligar ou desligar. Ela precisa do acesso a Não Perturbe, concedido nos ajustes do Android.</li>
-          <li>O rodapé da Biblioteca, com pacotes extras instalados, mostra o total de coleções e de hinos.</li>
+          <li>Na primeira vez que você toca em Gravar, uma janela pergunta se quer silenciar o celular e as notificações enquanto grava (Ativar ou Agora não). A pergunta aparece uma vez só.</li>
+          <li>A opção sai da tela do Gravador e fica em Ajustes → Gravação, com o interruptor do app. Ela precisa do acesso a Não Perturbe, concedido nos ajustes do Android, e fica travada enquanto você grava.</li>
+        </ul>
+      </section>
+      <section class="versao" id="v1-5-0">
+        <header class="versao-cab">
+          <h2>Versão 1.5.0</h2>
+          <time datetime="2026-12-30">30 de dezembro de 2026</time>
+        </header>
+        <div class="tldr">
+          <span class="tldr-rotulo">Resumo</span>
+          <p>O Gravador ganha a opção de silenciar o celular enquanto grava.</p>
+        </div>
+        <ul class="versao-itens">
+          <li>No Gravador, a opção Silenciar o celular enquanto grava liga o Não Perturbe só durante a gravação: ligações e notificações ficam mudas e não entram no áudio, e o hino e o metrônomo continuam tocando. Ao parar, o celular volta como estava. Vem desligada e precisa do acesso a Não Perturbe, concedido nos ajustes do Android.</li>
+          <li>Correção: o rodapé da Biblioteca, com pacotes extras instalados, mostra o total de coleções e de hinos.</li>
         </ul>
       </section>
       <section class="versao" id="v1-4-0">
@@ -132,7 +171,6 @@
             <li>lista simples só com os exemplos, teste e2e (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/792">#792</a>)</li>
             <li>instalar, atualizar e remover vários pacotes extras de hinos sem tocar nos outros (Rust) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/778">#778</a>)</li>
             <li>pacotes[] opcional no índice remoto (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/777">#777</a>)</li>
-            <li>crédito, licença e risco por hino e licença/faixa do pacote, opcionais e retrocompatíveis (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/776">#776</a>)</li>
             <li>congela o contrato do formato (fixture do conversor no app e teste do exemplo) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/770">#770</a>)</li>
             <li>teste do invariante da faixa dos pacotes extras (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/783">#783</a>)</li>
             <li>o leitor real aceita o hinario.json gerado de um pacote extra (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/784">#784</a>)</li>
@@ -154,14 +192,203 @@
           <ul lang="pt-BR">
             <li>lista em coleções em funcionalidades.md (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/792">#792</a>)</li>
             <li>desenho e contrato dos pacotes extras de hinos (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/775">#775</a>)</li>
-            <li>adendo da I-72 com os achados de direitos e do suporte técnico (2026-12-22) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/763">#763</a>)</li>
-          </ul>
-          <h3>Migração</h3>
-          <ul lang="pt-BR">
-            <li>a geração dos pacotes migra para o repositório de pacotes: fontes (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/771">#771</a>), scripts de montagem e docs (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/772">#772</a>), geradores, conversor mscx2json e pipeline de sons (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/773">#773</a>), links, créditos e pesquisa de domínio público (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/774">#774</a>)</li>
           </ul>
         </details>
       </section>
+      <section class="versao" id="v1-3-4">
+        <header class="versao-cab">
+          <h2>Versão 1.3.4</h2>
+          <time datetime="2026-12-23">23 de dezembro de 2026</time>
+        </header>
+        <div class="tldr">
+          <span class="tldr-rotulo">Resumo</span>
+          <p>Versão de teste fechado: pacotes extras de hinos para baixar e a lista de hinos em coleções.</p>
+        </div>
+        <ul class="versao-itens">
+          <li>Pacotes extras de hinos para baixar (Natal e Hinos tradicionais), um cartão por pacote em Ajustes → Conteúdo, com baixar, atualizar e remover. Eles também são oferecidos na etapa de download do primeiro uso.</li>
+          <li>Com mais de um pacote, a lista de hinos se organiza em coleções que abrem e fecham. Hinos de coleção sem número não mostram número.</li>
+          <li>Os hinos dos pacotes extras aparecem na lista, no hino, nas gravações e no Só a minha voz. A ficha do hino e Créditos mostram a atribuição de cada obra.</li>
+          <li>Em Ajustes → Versão e estado, uma linha mostra os pacotes extras instalados.</li>
+        </ul>
+        <details class="tecnico">
+          <summary>Detalhes técnicos</summary>
+          <p class="tecnico-nota">Para quem acompanha o desenvolvimento. Os itens vêm do registro de mudanças do app, em português.</p>
+          <h3>Código</h3>
+          <ul lang="pt-BR">
+            <li>hinario.numerado opcional no pacote (ausente = true), lido pelo leitor Rust e tolerante a valor malformado (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/788">#788</a>)</li>
+            <li>lista simples só com os exemplos, teste e2e (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/792">#792</a>)</li>
+            <li>instalar, atualizar e remover vários pacotes extras de hinos sem tocar nos outros (Rust) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/778">#778</a>)</li>
+            <li>pacotes[] opcional no índice remoto (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/777">#777</a>)</li>
+            <li>congela o contrato do formato (fixture do conversor no app e teste do exemplo) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/770">#770</a>)</li>
+            <li>teste do invariante da faixa dos pacotes extras (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/783">#783</a>)</li>
+            <li>o leitor real aceita o hinario.json gerado de um pacote extra (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/784">#784</a>)</li>
+            <li>pacotes extras de hinos num Chrome de verdade, teste e2e (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/786">#786</a>)</li>
+            <li>gerador de pacotes aceita --fontes, --id, --nome e --saida (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/764">#764</a>)</li>
+          </ul>
+          <h3>Conteúdo</h3>
+          <ul lang="pt-BR">
+            <li>Abide With Me (Eventide), Silent Night em alemão (transcrição própria da edição de 1908), Adeste Fideles e A Mighty Fortress para o pacote de hinos tradicionais (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/766">#766</a>, <a href="https://github.com/HyakoV3/biblioteca-musical/pull/768">#768</a>, <a href="https://github.com/HyakoV3/biblioteca-musical/pull/767">#767</a>, <a href="https://github.com/HyakoV3/biblioteca-musical/pull/765">#765</a>)</li>
+          </ul>
+          <h3>Dependências</h3>
+          <ul lang="pt-BR">
+            <li>svelte 5.61.1 para 5.62.0 (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/762">#762</a>)</li>
+            <li>grupo tudo: 5 atualizações (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/760">#760</a>) e 3 em src-tauri, incluindo o Tauri (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/758">#758</a>)</li>
+            <li>taiki-e/install-action (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/759">#759</a>)</li>
+            <li>dependabot passa a rodar uma vez por mês (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/761">#761</a>)</li>
+          </ul>
+          <h3>Documentação</h3>
+          <ul lang="pt-BR">
+            <li>lista em coleções em funcionalidades.md (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/792">#792</a>)</li>
+            <li>desenho e contrato dos pacotes extras de hinos (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/775">#775</a>)</li>
+          </ul>
+        </details>
+      </section>
+      <section class="versao" id="v1-3-3">
+        <header class="versao-cab">
+          <h2>Versão 1.3.3</h2>
+          <time datetime="2026-12-23">23 de dezembro de 2026</time>
+        </header>
+        <div class="tldr">
+          <span class="tldr-rotulo">Resumo</span>
+          <p>Versão de teste fechado: os primeiros pacotes extras de hinos para baixar.</p>
+        </div>
+        <ul class="versao-itens">
+          <li>Pacotes extras de hinos para baixar (Natal e Hinos tradicionais), um cartão por pacote em Ajustes → Conteúdo, com baixar, atualizar e remover. Eles também são oferecidos na etapa de download do primeiro uso.</li>
+          <li>Os hinos dos pacotes extras aparecem na lista, no hino, nas gravações e no Só a minha voz. A ficha do hino e Créditos mostram a atribuição de cada obra.</li>
+          <li>Em Ajustes → Versão e estado, uma linha mostra os pacotes extras instalados. No primeiro uso, o botão Voltar fica menor e Agora não ocupa o resto da linha.</li>
+        </ul>
+        <details class="tecnico">
+          <summary>Detalhes técnicos</summary>
+          <p class="tecnico-nota">Para quem acompanha o desenvolvimento. Os itens vêm do registro de mudanças do app, em português.</p>
+          <h3>Código</h3>
+          <ul lang="pt-BR">
+            <li>instalar, atualizar e remover vários pacotes extras de hinos sem tocar nos outros (Rust) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/778">#778</a>)</li>
+            <li>pacotes[] opcional no índice remoto (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/777">#777</a>)</li>
+            <li>congela o contrato do formato (fixture do conversor no app e teste do exemplo) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/770">#770</a>)</li>
+            <li>teste do invariante da faixa dos pacotes extras (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/783">#783</a>)</li>
+            <li>o leitor real aceita o hinario.json gerado de um pacote extra (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/784">#784</a>)</li>
+            <li>pacotes extras de hinos num Chrome de verdade, teste e2e (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/786">#786</a>)</li>
+            <li>gerador de pacotes aceita --fontes, --id, --nome e --saida (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/764">#764</a>)</li>
+          </ul>
+          <h3>Conteúdo</h3>
+          <ul lang="pt-BR">
+            <li>Abide With Me (Eventide), Silent Night em alemão (transcrição própria da edição de 1908), Adeste Fideles e A Mighty Fortress para o pacote de hinos tradicionais (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/766">#766</a>, <a href="https://github.com/HyakoV3/biblioteca-musical/pull/768">#768</a>, <a href="https://github.com/HyakoV3/biblioteca-musical/pull/767">#767</a>, <a href="https://github.com/HyakoV3/biblioteca-musical/pull/765">#765</a>)</li>
+          </ul>
+          <h3>Dependências</h3>
+          <ul lang="pt-BR">
+            <li>svelte 5.61.1 para 5.62.0 (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/762">#762</a>)</li>
+            <li>grupo tudo: 5 atualizações (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/760">#760</a>) e 3 em src-tauri, incluindo o Tauri (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/758">#758</a>)</li>
+            <li>taiki-e/install-action (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/759">#759</a>)</li>
+            <li>dependabot passa a rodar uma vez por mês (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/761">#761</a>)</li>
+          </ul>
+          <h3>Documentação</h3>
+          <ul lang="pt-BR">
+            <li>desenho e contrato dos pacotes extras de hinos (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/775">#775</a>)</li>
+          </ul>
+        </details>
+      </section>
+      <section class="versao" id="v1-3-2">
+        <header class="versao-cab">
+          <h2>Versão 1.3.2</h2>
+          <time datetime="2026-12-21">21 de dezembro de 2026</time>
+        </header>
+        <div class="tldr">
+          <span class="tldr-rotulo">Resumo</span>
+          <p>Textos de ajuda mais curtos, com a explicação completa atrás do ícone ⓘ, e retoques no primeiro uso.</p>
+        </div>
+        <ul class="versao-itens">
+          <li>As ajudas passam a ter uma frase curta de uma linha e o ícone ⓘ, que abre o texto completo: no assistente de primeiro uso, em Ajustes (Conteúdo, Gravação, Minha música, troca rápida e notas), no Gravador, no player e no Afinador. As dicas de gesto também cabem em uma linha.</li>
+          <li>Primeiro uso: botão Voltar na etapa 3, botões do tom em duas colunas, uma linha por item no download e a frase da etapa da voz em uma linha.</li>
+          <li>No miniplayer, o título do hino fica em uma linha, com reticências se não couber.</li>
+        </ul>
+        <details class="tecnico">
+          <summary>Detalhes técnicos</summary>
+          <p class="tecnico-nota">Para quem acompanha o desenvolvimento. Os itens vêm do registro de mudanças do app, em português.</p>
+          <h3>Código</h3>
+          <ul lang="pt-BR">
+            <li>componente LinhaComInfo, frase curta em uma linha com ícone de informação (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/748">#748</a>)</li>
+          </ul>
+          <h3>Documentação</h3>
+          <ul lang="pt-BR">
+            <li>registra a pendência de automatizar o envio do AAB à Play Store (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/756">#756</a>)</li>
+          </ul>
+        </details>
+      </section>
+      <section class="versao" id="v1-3-1">
+        <header class="versao-cab">
+          <h2>Versão 1.3.1</h2>
+          <time datetime="2026-12-21">21 de dezembro de 2026</time>
+        </header>
+        <div class="tldr">
+          <span class="tldr-rotulo">Resumo</span>
+          <p>O primeiro uso sugere o download por escolha, sem o botão Baixar tudo.</p>
+        </div>
+        <ul class="versao-itens">
+          <li>A sugestão de download passa a ser por escolha: cada item tem o seu botão e o Baixar tudo foi removido.</li>
+          <li>O hinário é atualizado com a fórmula de compasso de cada hino, usada pelo clique e pela contagem.</li>
+        </ul>
+        <details class="tecnico">
+          <summary>Detalhes técnicos</summary>
+          <p class="tecnico-nota">Para quem acompanha o desenvolvimento. Os itens vêm do registro de mudanças do app, em português.</p>
+          <h3>Código</h3>
+          <ul lang="pt-BR">
+            <li>zera os últimos WARN e a duplicação do strict (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/731">#731</a>)</li>
+          </ul>
+          <h3>Documentação</h3>
+          <ul lang="pt-BR">
+            <li>registra a pendência de publicar no F-Droid (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/740">#740</a>)</li>
+            <li>registra os textos da ficha da Play, o vídeo e a ordem das capturas (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/737">#737</a>)</li>
+            <li>registra a publicação do índice remoto (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/736">#736</a>)</li>
+            <li>registra a ideia I-73, partitura no tom transposto (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/733">#733</a>)</li>
+            <li>alinha README.en e README.es ao README em português (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/734">#734</a>)</li>
+            <li>alinha a tela Sobre e as docs ao texto da ficha da Play (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/732">#732</a>)</li>
+          </ul>
+        </details>
+      </section>
+      <section class="versao" id="v1-3-0">
+        <header class="versao-cab">
+          <h2>Versão 1.3.0</h2>
+          <time datetime="2026-12-20">20 de dezembro de 2026</time>
+        </header>
+        <div class="tldr">
+          <span class="tldr-rotulo">Resumo</span>
+          <p>Contagem de entrada e clique durante o hino, nos compassos simples e compostos, e um ícone novo.</p>
+        </div>
+        <ul class="versao-itens">
+          <li>Contagem de entrada antes de tocar o hino.</li>
+          <li>Clique do metrônomo durante o hino, nos compassos simples e nos compostos (6/8, por exemplo).</li>
+          <li>A explicação da contagem e do clique fica atrás do ⓘ.</li>
+          <li>O tom do instrumento passa a acompanhar Ajustes sem precisar reabrir a aba.</li>
+          <li>Ícone novo do app.</li>
+        </ul>
+        <details class="tecnico">
+          <summary>Detalhes técnicos</summary>
+          <p class="tecnico-nota">Para quem acompanha o desenvolvimento. Os itens vêm do registro de mudanças do app, em português.</p>
+          <h3>Código</h3>
+          <ul lang="pt-BR">
+            <li>fábrica de interruptores e módulos por assunto (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/726">#726</a>)</li>
+            <li>extrai InterruptorComAjuda e enxuga PrimeiroUso e reproducaoLaco (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/729">#729</a>)</li>
+            <li>extras e limpeza do hinário e simulação do ícone em módulos próprios (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/728">#728</a>)</li>
+            <li>separa idiomas e textos do estado reativo; ganho do solo em módulo próprio (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/727">#727</a>)</li>
+            <li>opções nomeadas em cliquesDaParte, helpers e teste com it.each (Tezcat) (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/725">#725</a>)</li>
+          </ul>
+          <h3>Testes</h3>
+          <ul lang="pt-BR">
+            <li>espera por estado em vez de tempo fixo em 3 testes instáveis (<a href="https://github.com/HyakoV3/biblioteca-musical/pull/723">#723</a>)</li>
+          </ul>
+        </details>
+      </section>
+      <nav class="paginacao" aria-label="Páginas da lista de novidades">
+        <ul>
+          <li><a href="/novidades/" aria-current="page" aria-label="Página 1 de 6">1</a></li>
+          <li><a href="/novidades/2/" aria-label="Página 2 de 6">2</a></li>
+          <li><a href="/novidades/3/" aria-label="Página 3 de 6">3</a></li>
+          <li><a href="/novidades/4/" aria-label="Página 4 de 6">4</a></li>
+          <li><a href="/novidades/5/" aria-label="Página 5 de 6">5</a></li>
+          <li><a href="/novidades/6/" aria-label="Página 6 de 6">6</a></li>
+        </ul>
+        <a class="pag-seta" rel="next" href="/novidades/2/">Mais antigas &rarr;</a>
+      </nav>
       <p class="note"><a href="https://github.com/HyakoV3/biblioteca-musical/releases">Todas as versões e arquivos de instalação, no GitHub</a></p>
     </article>
   </main>
