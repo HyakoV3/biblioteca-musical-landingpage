@@ -26,4 +26,5 @@ TECNICO = {'1.3.5': [('Código',
             ['a geração dos pacotes migra para o repositório de pacotes: fontes (#771), scripts de montagem e docs (#772), geradores, '
              'conversor mscx2json e pipeline de sons (#773), links, créditos e pesquisa de domínio público (#774)'])],
  '1.3.6': [],
- '1.4.0': [('Documentação', ['README, SECURITY e CONTRIBUTING dizem que o app está na Google Play (3 idiomas) (#801)'])]}
+ '1.4.0': [('Documentação', ['README, SECURITY e CONTRIBUTING dizem que o app está na Google Play (3 idiomas) (#801)'])],
+ '1.5.0': []}

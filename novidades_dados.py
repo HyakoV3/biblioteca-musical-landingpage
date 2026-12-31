@@ -5,6 +5,29 @@ Curadoria à mão a partir do CHANGELOG.md do app (só o que a pessoa que usa o 
 """
 VERSOES = [
     {
+        "versao": "1.5.0",
+        "data": "2026-12-31",
+        "tldr": {
+            "pt": "O Gravador ganha a opção de silenciar o celular enquanto grava: sem toques nem notificações na gravação, e tudo volta ao normal ao parar.",
+            "en": "The Recorder gets an option to silence the phone while recording: no ringing or notifications during the take, and everything goes back to normal when you stop.",
+            "es": "El Grabador gana la opción de silenciar el teléfono mientras graba: sin timbres ni notificaciones en la grabación, y todo vuelve a la normalidad al parar.",
+        },
+        "itens": {
+            "pt": [
+                'No Gravador, a opção "Silenciar o celular enquanto grava" liga o Não Perturbe só durante a gravação. Ligações e notificações ficam mudas e não entram no áudio; o hino e o metrônomo continuam tocando. Ao parar, o celular volta como estava. Vem desligada e precisa do acesso a Não Perturbe, concedido nos ajustes do Android.',
+                'O rodapé da Biblioteca, com pacotes extras instalados, mostra o total de coleções e de hinos.',
+            ],
+            "en": [
+                'In the Recorder, the "Silence the phone while recording" option turns on Do Not Disturb only while you record. Calls and notifications are muted and stay out of the audio; the hymn and the metronome keep playing. When you stop, the phone goes back to how it was. It is off by default and needs Do Not Disturb access, granted in Android settings.',
+                "The Library footer, with extra packs installed, shows the total number of collections and hymns.",
+            ],
+            "es": [
+                'En el Grabador, la opción "Silenciar el teléfono mientras graba" activa No molestar solo durante la grabación. Las llamadas y notificaciones quedan en silencio y no entran en el audio; el himno y el metrónomo siguen sonando. Al parar, el teléfono vuelve a como estaba. Viene desactivada y necesita el acceso a No molestar, concedido en los ajustes de Android.',
+                "El pie de la Biblioteca, con paquetes extra instalados, muestra el total de colecciones y de himnos.",
+            ],
+        },
+    },
+    {
         "versao": "1.4.0",
         "data": "2026-12-30",
         "tldr": {
