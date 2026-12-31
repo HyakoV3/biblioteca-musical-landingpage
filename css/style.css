@@ -150,7 +150,7 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 
 .aviso-fonte { max-width: 62ch; margin: 28px auto 0; padding: 16px 20px; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg-raised); }
 /* O aviso da fonte é um accordion fechado: só o título aparece, e o texto abre ao tocar. */
-.aviso-fonte summary { display: flex; align-items: center; min-height: 2.75rem; font-size: 1rem; font-weight: 700; color: var(--gold); cursor: pointer; }
+.aviso-fonte summary { display: list-item; min-height: 2.75rem; font-size: 1rem; font-weight: 700; color: var(--gold); cursor: pointer; }
 .aviso-fonte[open] summary { margin-bottom: 0.25rem; }
 .aviso-fonte p { margin: 0.5em 0 0; color: var(--text-dim); font-size: 0.95rem; }
 
