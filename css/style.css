@@ -148,11 +148,11 @@ html:not(.dark-mode) .btn.primary { color: #fff; }
 .provas { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 10px; justify-content: center; margin: 22px 0 0; padding: 0; }
 .provas li { border: 1px solid var(--border); background: var(--bg-raised); border-radius: 999px; padding: 4px 14px; font-size: 0.9rem; color: var(--text-dim); }
 
-.aviso-fonte { max-width: 62ch; margin: 28px auto 0; padding: 16px 20px; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg-raised); }
-/* O aviso da fonte é um accordion fechado: só o título aparece, e o texto abre ao tocar. */
-.aviso-fonte summary { display: list-item; min-height: 2.75rem; font-size: 1rem; font-weight: 700; color: var(--gold); cursor: pointer; }
-.aviso-fonte[open] summary { margin-bottom: 0.25rem; }
-.aviso-fonte p { margin: 0.5em 0 0; color: var(--text-dim); font-size: 0.95rem; }
+.aviso-fonte { max-width: 62ch; margin: 28px auto 0; padding: 0; border: 1px solid var(--gold); border-radius: var(--radius); background: var(--bg-raised); }
+/* O aviso da fonte é um accordion fechado: só o título aparece, e o texto abre ao tocar. O respiro fica no summary (0.625rem em cima e embaixo + linha de 1.5rem = 2.75rem, o alvo de toque), para o fechado ter a mesma folga acima e abaixo do título. */
+.aviso-fonte summary { display: list-item; list-style-position: inside; padding: 0.625rem 1.25rem; font-size: 1rem; line-height: 1.5; font-weight: 700; color: var(--gold); cursor: pointer; }
+.aviso-fonte p { margin: 0 0 0.5em; padding: 0 1.25rem; color: var(--text-dim); font-size: 0.95rem; }
+.aviso-fonte p:last-child { margin-bottom: 0; padding-bottom: 1rem; }
 
 /* Carrossel de capturas: clone do Carousel do PrimeVue v4 (mesmos nomes de classe p-carousel-*; js/carousel.js).
    Sem JavaScript, o viewport vira uma faixa com rolagem horizontal. */
@@ -255,8 +255,10 @@ html:not(.dark-mode) .tela img.so-escuro, html:not(.dark-mode) .video-box video.
 /* Novidades: o sumário da página (as versões dela) e a paginação (mais novas, números, mais antigas). */
 .novidades .sumario { margin: 1.25rem 0; padding: 0.8rem 1.1rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-raised); }
 .novidades .sumario-titulo { margin: 0 0 0.4rem; color: var(--gold); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.novidades .sumario ul { display: flex; flex-wrap: wrap; gap: 0.35rem 0.5rem; margin: 0; padding: 0; list-style: none; }
-.novidades .sumario a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.7rem; border: 1px solid var(--border); border-radius: 999px; font-variant-numeric: tabular-nums; }
+.novidades .sumario ul { display: flex; flex-wrap: nowrap; gap: 0.2rem; margin: 0; padding: 0; list-style: none; }
+.novidades .sumario li { flex: 1 1 0; min-width: 0; max-width: 4.5rem; }
+/* As (até) 10 versões da página numa linha só: o texto encolhe com a largura da tela (de 0.58rem no celular estreito a 0.9rem no desktop) e o chip perde o respiro lateral. */
+.novidades .sumario a { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0; border: 1px solid var(--border); border-radius: 0.5rem; font-size: clamp(0.58rem, 2.7vw, 0.9rem); font-variant-numeric: tabular-nums; }
 .novidades .paginacao { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 1.25rem 0; }
 .novidades .paginacao ul { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
 .novidades .paginacao a { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); }

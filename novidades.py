@@ -13,7 +13,7 @@ PAGINA = '''  <main>
     <article class="prose novidades">
       <p><a href="{home}">[[site.voltar]]</a></p>
       <h1>[[novidades.h1]]</h1>
-      <p class="meta">[[novidades.sub]] {posicao}</p>
+      <p class="meta">[[novidades.sub]]</p>
 {sumario}{paginacao}{versoes}
 {paginacao}      <p class="note"><a href="{releases}">[[novidades.todas]]</a></p>
     </article>
@@ -154,10 +154,9 @@ def pagina_novidades(lang, numero=1):
     home = CAMINHOS_NOVIDADES[lang][0]
     outras = {l: caminho_novidades(l, numero) for l in CAMINHOS_NOVIDADES}
     versoes = versoes_da_pagina(numero)
-    posicao = tx(lang, "novidades.pagina", n=numero, total=total) + "." if total > 1 else ""
     # Os moldes são preenchidos (chaves [[...]]) ANTES de receber os dados: um "[[x]]" vindo do CHANGELOG não pode virar chave de texto.
     corpo = preencher(lang, PAGINA).format(
-        home=home, releases=RELEASES, versoes="\n".join(_versao(lang, v) for v in versoes), posicao=posicao,
+        home=home, releases=RELEASES, versoes="\n".join(_versao(lang, v) for v in versoes),
         sumario=_sumario(lang, versoes), paginacao=_paginacao(lang, numero, total),
     )
     pagina = Pagina(lang, "novidades", "novidades.titulo_pag", "novidades.descricao", outras[lang], outras)
