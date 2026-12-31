@@ -5,6 +5,29 @@ Curadoria à mão a partir do CHANGELOG.md do app (só o que a pessoa que usa o 
 """
 VERSOES = [
     {
+        "versao": "1.4.0",
+        "data": "2026-12-30",
+        "tldr": {
+            "pt": "O botão Voltar do Android fica mais previsível: volta uma tela e, na Biblioteca, pede dois toques para sair.",
+            "en": "The Android Back button gets more predictable: it goes back one screen and, on the Library, asks for two taps to exit.",
+            "es": "El botón Atrás de Android es más predecible: vuelve una pantalla y, en la Biblioteca, pide dos toques para salir.",
+        },
+        "itens": {
+            "pt": [
+                'O botão Voltar volta uma tela. Numa tela aberta direto, ele leva à Biblioteca em vez de fechar o app.',
+                'Na Biblioteca, o primeiro toque em Voltar mostra "Toque em voltar de novo para sair"; o segundo, em até 2 segundos, sai.',
+            ],
+            "en": [
+                "The Back button goes back one screen. On a screen opened directly, it takes you to the Library instead of closing the app.",
+                'On the Library, the first Back tap shows "Press back again to exit"; the second, within 2 seconds, exits.',
+            ],
+            "es": [
+                "El botón Atrás vuelve una pantalla. En una pantalla abierta directamente, lleva a la Biblioteca en lugar de cerrar la app.",
+                'En la Biblioteca, el primer toque en Atrás muestra "Pulsa atrás otra vez para salir"; el segundo, en 2 segundos, sale.',
+            ],
+        },
+    },
+    {
         "versao": "1.3.6",
         "data": "2026-12-24",
         "tldr": {
