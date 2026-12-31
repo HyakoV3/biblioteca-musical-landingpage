@@ -166,7 +166,7 @@ Rodar o script (nova chave em `config.py`: `PIX_CHAVE`, `PIX_NOME`, `PIX_CIDADE`
 - Só é mesclada depois da decisão sobre os direitos (a resposta da Play já veio).
 
 ## Ideias numeradas (I14–I18, vindas do antigo `roadmap-ideias.md`)
-> **Ideia** = ainda **sem decisão** do dono. Quando for decidida e implementada, vai para [roadmap-implementadas.md](./roadmap-implementadas.md), mantendo o número; o que for prometido e não entregue vira pendência em [roadmap-pendencias.md](./roadmap-pendencias.md). Os números **I1 a I13** já foram usados: ideia nova começa em **I14**. Atualizado em 2026-12-02.
+> **Ideia** = ainda **sem decisão** do dono. Quando for decidida e implementada, vai para [roadmap-implementadas.md](./roadmap-implementadas.md), mantendo o número; o que for prometido e não entregue vira pendência em [roadmap-pendencias.md](./roadmap-pendencias.md). Os números **I1 a I30** já foram usados: ideia nova começa em **I31**. Atualizado em 2026-12-29.
 
 | # | Ideia | Por quê | Custo |
 |---|---|---|---|
