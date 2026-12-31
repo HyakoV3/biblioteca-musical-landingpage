@@ -7,7 +7,7 @@ Site estático (HTML, CSS e JS puros) servido por nginx. O HTML é **gerado** po
 ## Começando
 
 ```bash
-python3 gerar.py                 # reescreve as 12 páginas, o sitemap, o robots e o llms.txt
+python3 gerar.py                 # reescreve as páginas (a Novidades vem paginada, 10 versões por página), o sitemap, o robots e o llms.txt
 python3 -m http.server 8080      # abrir http://localhost:8080
 # com o nginx de verdade (necessário para /baixar/github, que é um redirecionamento do nginx):
 docker build -t bibliotecamusical-landing . && docker run --rm -p 8080:80 bibliotecamusical-landing
@@ -26,11 +26,12 @@ python3 gerar.py                 # regenera o HTML
 # 2. commite o HTML gerado junto: o CI roda o gerar.py e falha se as páginas versionadas não baterem
 ```
 
-**Novidades por versão** (`/novidades/`, `/en/whats-new/`, `/es/novedades/`). Duas camadas: o resumo e a lista em linguagem simples ficam à mão em `novidades_dados.py` (um texto por idioma); os "Detalhes técnicos" (accordion recolhido) vêm do `CHANGELOG.md` do app. A cada versão nova:
+**Novidades por versão** (`/novidades/`, `/en/whats-new/`, `/es/novedades/`; **todas** as versões do CHANGELOG, paginadas de 10 em 10 — `POR_PAGINA` em `config.py` —, com o sumário das versões da página no topo e a paginação no topo e no fim; as páginas 2 em diante ficam em `/novidades/2/` etc., e o gerador apaga as que sobram). Duas camadas: o resumo e a lista em linguagem simples ficam à mão em `novidades_dados.py` (um texto por idioma); os "Detalhes técnicos" (accordion recolhido) vêm do `CHANGELOG.md` do app. A cada versão nova:
 
 ```bash
-# 1. acrescente a versão no topo de VERSOES em novidades_dados.py (tldr e itens em pt, en e es; sem as versões só de teste)
+# 1. acrescente a versão no topo de VERSOES em novidades_dados.py com `versao(...)` (tldr e itens em trincas pt, en, es; os itens técnicos internos, como pesquisa de direitos, o importador deixa de fora)
 python3 importar_changelog.py ../BibliotecaMusical/CHANGELOG.md   # grava novidades_tecnico.py (itens técnicos, em português)
+python3 verificar_novidades.py                                     # mesma quantidade de itens nos 3 idiomas, ordem e datas
 python3 gerar.py
 ```
 

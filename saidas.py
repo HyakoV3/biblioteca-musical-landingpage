@@ -1,7 +1,9 @@
 """Grava os arquivos gerados: as páginas, o sitemap.xml, o robots.txt e o llms.txt."""
-from config import ATUALIZADO, CAMINHOS, CAMINHOS_NOVIDADES, GITHUB, INSTALACAO_LIBERADA, PLAY, RAIZ, SITE, YOUTUBE
-from novidades import pagina_novidades
-from novidades_dados import VERSOES
+import re
+import shutil
+
+from config import ATUALIZADO, CAMINHOS, CAMINHOS_NOVIDADES, GITHUB, INSTALACAO_LIBERADA, PLAY, RAIZ, SITE, YOUTUBE, caminho_novidades
+from novidades import pagina_novidades, total_de_paginas, versoes_da_pagina
 from paginas import pagina_inicial, pagina_nao_encontrada, pagina_politica
 
 INSTALAR = ", como instalar" if INSTALACAO_LIBERADA else ""
@@ -23,11 +25,21 @@ def escrever(caminho, conteudo):
     destino.write_text(conteudo, encoding="utf-8")
 
 
+def apagar_paginas_sobrando(lang):
+    """Se a Novidades encolher (versões juntadas), as pastas de página que sobraram (/novidades/7/) saem: o gerador só escreve, nunca apagava."""
+    base = RAIZ / CAMINHOS_NOVIDADES[lang][1].strip("/")
+    for pasta in base.iterdir() if base.is_dir() else []:
+        if pasta.is_dir() and re.fullmatch(r"\d+", pasta.name) and int(pasta.name) > total_de_paginas():
+            shutil.rmtree(pasta)
+
+
 def escrever_paginas():
     for lang, (home, politica) in CAMINHOS.items():
         escrever(home, pagina_inicial(lang))
         escrever(politica, pagina_politica(lang))
-        escrever(CAMINHOS_NOVIDADES[lang][1], pagina_novidades(lang))
+        for n in range(1, total_de_paginas() + 1):
+            escrever(caminho_novidades(lang, n), pagina_novidades(lang, n))
+        apagar_paginas_sobrando(lang)
         escrever(home + "404.html", pagina_nao_encontrada(lang))
 
 
@@ -36,7 +48,8 @@ def sitemap():
     for lang, (home, politica) in CAMINHOS.items():
         urls.append((home, "1.0" if lang == "pt" else "0.8", ATUALIZADO))
         urls.append((politica, "0.5", ATUALIZADO))
-        urls.append((CAMINHOS_NOVIDADES[lang][1], "0.6", VERSOES[0]["data"]))  # a data da versão mais recente
+        for n in range(1, total_de_paginas() + 1):  # a data de cada página é a da versão mais nova que ela traz
+            urls.append((caminho_novidades(lang, n), "0.6" if n == 1 else "0.4", versoes_da_pagina(n)[0]["data"]))
     cabeca = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     corpo = "".join(URL_SITEMAP.format(site=SITE, path=path, data=data, prio=prio) for path, prio, data in urls)
     return cabeca + corpo + "</urlset>\n"
