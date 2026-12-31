@@ -1,7 +1,7 @@
 """O corpo das páginas: a inicial e a política de privacidade."""
 from html import escape
 
-from config import BAIXAR, BAIXAR_PLAY, CAMINHOS, IDIOMAS, INSTALACAO_LIBERADA
+from config import BAIXAR, BAIXAR_PLAY, CAMINHOS, CAMINHOS_NOVIDADES, IDIOMAS, INSTALACAO_LIBERADA
 from layout import Pagina, cabecalho, rodape, topo
 from midia import midia_capturas, midia_video
 from secoes import secao_capturas, secao_video
@@ -77,6 +77,20 @@ POLITICA = '''  <main>
 '''
 
 
+NAO_ENCONTRADA = '''  <main>
+    <section class="hero">
+      <h1>[[nf.h1]]</h1>
+      <p class="hero-sub">[[nf.texto]]</p>
+      <div class="cta">
+        <a class="btn primary" href="{home}">[[nf.inicio]]</a>
+        <a class="btn" href="{novidades}">[[site.nav_novidades]]</a>
+      </div>
+    </section>
+  </main>
+
+'''
+
+
 def conferir_icones():
     """Confere cedo (com mensagem clara) que há um ícone para cada cartão e que todos estão no subset."""
     if contar("home.rec.{}.titulo") != len(ICONES_RECURSOS):
@@ -141,4 +155,13 @@ def pagina_politica(lang):
     outras = {l: CAMINHOS[l][1] for l in CAMINHOS}
     pagina = Pagina(lang, "politica", "politica.titulo_pag", "politica.descricao", politica, outras)
     corpo = preencher(lang, POLITICA.format(home=home, blocos=_secoes_politica(lang)))
+    return cabecalho(pagina) + topo(lang, outras, home) + corpo + rodape(lang)
+
+
+def pagina_nao_encontrada(lang):
+    """A página 404 (o nginx escolhe o idioma pelo prefixo do endereço, ver nginx.conf). Sem canonical nem hreflang, com noindex; o seletor de idioma leva ao início."""
+    home = CAMINHOS[lang][0]
+    outras = {l: CAMINHOS[l][0] for l in CAMINHOS}
+    corpo = preencher(lang, NAO_ENCONTRADA).format(home=home, novidades=CAMINHOS_NOVIDADES[lang][1])
+    pagina = Pagina(lang, "404", "nf.titulo_pag", "nf.texto", home, outras)
     return cabecalho(pagina) + topo(lang, outras, home) + corpo + rodape(lang)

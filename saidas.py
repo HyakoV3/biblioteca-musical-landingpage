@@ -2,7 +2,7 @@
 from config import ATUALIZADO, CAMINHOS, CAMINHOS_NOVIDADES, GITHUB, INSTALACAO_LIBERADA, PLAY, RAIZ, SITE, YOUTUBE
 from novidades import pagina_novidades
 from novidades_dados import VERSOES
-from paginas import pagina_inicial, pagina_politica
+from paginas import pagina_inicial, pagina_nao_encontrada, pagina_politica
 
 INSTALAR = ", como instalar" if INSTALACAO_LIBERADA else ""
 LLMS = (
@@ -28,6 +28,7 @@ def escrever_paginas():
         escrever(home, pagina_inicial(lang))
         escrever(politica, pagina_politica(lang))
         escrever(CAMINHOS_NOVIDADES[lang][1], pagina_novidades(lang))
+        escrever(home + "404.html", pagina_nao_encontrada(lang))
 
 
 def sitemap():

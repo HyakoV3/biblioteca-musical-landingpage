@@ -130,4 +130,8 @@ TEXTOS = {
     'novidades.todas': 'All versions and install files, on GitHub',
     'novidades.tecnico': 'Technical details',
     'novidades.tecnico_nota': "For those who follow development. The items come from the app's changelog, in Portuguese.",
+    'nf.titulo_pag': 'Page not found | Biblioteca Musical',
+    'nf.h1': 'Page not found',
+    'nf.texto': 'The address does not exist or has moved. Go back home or see what is new in the app.',
+    'nf.inicio': 'Go to the home page',
 }

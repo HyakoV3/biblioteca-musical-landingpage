@@ -130,4 +130,8 @@ TEXTOS = {
     'novidades.todas': 'Todas as versões e arquivos de instalação, no GitHub',
     'novidades.tecnico': 'Detalhes técnicos',
     'novidades.tecnico_nota': 'Para quem acompanha o desenvolvimento. Os itens vêm do registro de mudanças do app, em português.',
+    'nf.titulo_pag': 'Página não encontrada | Biblioteca Musical',
+    'nf.h1': 'Página não encontrada',
+    'nf.texto': 'O endereço não existe ou mudou de lugar. Volte ao início ou veja as novidades do app.',
+    'nf.inicio': 'Ir para o início',
 }
