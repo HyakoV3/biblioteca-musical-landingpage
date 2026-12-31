@@ -36,7 +36,6 @@ TEXTOS = {
     'home.passo.2': 'En la app, ve a Ajustes → Contenido y descarga el himnario y las partituras de tu instrumento.',
     'home.baixar_btn': 'APK en GitHub',
     'home.baixar_play': 'Descargar en Google Play',
-    'home.apk_nota': '¿Prefieres el APK? Descarga el release más reciente en GitHub y permite instalar apps desconocidas si Android lo pide.',
     'site.rodape_dev': 'Biblioteca Musical es una app independiente.',
     'site.rodape_contato': 'Contacto',
     'site.lang_rotulo': 'Idioma',
