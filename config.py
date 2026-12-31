@@ -9,7 +9,7 @@ GITHUB = "https://github.com/HyakoV3/biblioteca-musical"
 RELEASES = GITHUB + "/releases"
 CONTRIBUIR = GITHUB + "/blob/main/CONTRIBUTING.md"
 SPONSORS = "https://github.com/sponsors/HyakoV3"
-PATROCINIO = True  # False tira o botão de dinheiro (Sponsors) do bloco Apoie e o link do rodapé
+PATROCINIO = False  # False tira o botão de dinheiro (Sponsors) do bloco Apoie e o link do rodapé
 # Enquanto o app não está liberado ao público (na Google Play), a seção "Como instalar" e os botões "Baixar" que levam a ela ficam fora das páginas.
 # True quando o app estiver na loja: o botão principal leva à Google Play (PLAY) e o APK do GitHub fica como opção secundária.
 INSTALACAO_LIBERADA = True
