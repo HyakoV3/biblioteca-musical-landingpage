@@ -36,7 +36,6 @@ TEXTOS = {
     'home.passo.2': 'In the app, go to Settings → Content and download the hymnal and the scores for your instrument.',
     'home.baixar_btn': 'APK on GitHub',
     'home.baixar_play': 'Get it on Google Play',
-    'home.apk_nota': 'Prefer the APK? Download the latest release on GitHub and allow installing unknown apps if Android asks.',
     'site.rodape_dev': 'Biblioteca Musical is an independent app.',
     'site.rodape_contato': 'Contact',
     'site.lang_rotulo': 'Language',

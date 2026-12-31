@@ -26,7 +26,6 @@ SECAO_BAIXAR = '''    <section id="baixar" class="section">
         <a class="selo-play" href="{baixar_play}"><img src="/assets/selos/google-play-{lang}.png" alt="[[home.baixar_play]]" width="188" height="56"></a>
         <a class="btn" href="{baixar}">{icone_github}[[home.baixar_btn]]</a>
       </div>
-      <p class="note">[[home.apk_nota]]</p>
       <aside class="aviso-fonte" aria-labelledby="fonte-titulo">
         <h3 id="fonte-titulo">[[home.fonte_titulo]]</h3>
         <p>[[home.fonte_texto]]</p>
