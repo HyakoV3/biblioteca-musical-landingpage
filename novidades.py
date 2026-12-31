@@ -114,7 +114,7 @@ def _versao(lang, v):
 
 
 def total_de_paginas():
-    return -(-len(VERSOES) // POR_PAGINA)
+    return max(1, -(-len(VERSOES) // POR_PAGINA))  # ao menos uma página: a /novidades/ base sempre existe
 
 
 def versoes_da_pagina(numero):

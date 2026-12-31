@@ -11,11 +11,15 @@ from novidades_dados import VERSOES
 
 
 def _numero(versao):
-    return tuple(int(p) for p in versao.split("."))
+    """(1, 5, 1) para "1.5.1"; None se a versão não tiver só números separados por ponto (sufixo, vazia...)."""
+    try:
+        return tuple(int(p) for p in str(versao).split("."))
+    except ValueError:
+        return None
 
 
 def conferir():
-    erros, anterior = [], None
+    erros, anterior = ([] if VERSOES else ["VERSOES está vazia: a página Novidades precisa de ao menos uma versão"]), None
     vistas = set()
     for v in VERSOES:
         nome = v.get("versao", "?")
@@ -27,7 +31,9 @@ def conferir():
         except (KeyError, ValueError):
             erros.append(f"{nome}: data inválida")
             data = None
-        if anterior and (_numero(nome) >= _numero(anterior[0]) or (data and data > anterior[1])):
+        if _numero(nome) is None:
+            erros.append(f"{nome}: número de versão inválido (use X.Y.Z)")
+        elif anterior and _numero(anterior[0]) and (_numero(nome) >= _numero(anterior[0]) or (data and data > anterior[1])):
             erros.append(f"{nome}: fora de ordem (depois de {anterior[0]})")
         anterior = (nome, data or (anterior[1] if anterior else date.min))
         tldr, itens = v.get("tldr", {}), v.get("itens", {})

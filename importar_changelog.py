@@ -14,8 +14,8 @@ from pathlib import Path
 from novidades_dados import VERSOES
 
 PRIMEIRA_CAMADA = {"Novidades", "Correções"}
-# Itens técnicos que são trabalho interno (pesquisa de direitos autorais, óbitos de autores, divulgação) e não vão para uma página pública.
-INTERNO = re.compile(r"I-72|I-74|óbito|risco|direitos|domínio público", re.IGNORECASE)
+# Itens técnicos que não vão para uma página pública: trabalho interno (pesquisa de direitos autorais, óbitos de autores, divulgação) e iOS (o app só é oferecido para Android).
+INTERNO = re.compile(r"I-72|I-74|óbito|risco|direitos|domínio público|divulga|\biOS\b|iPhone|\.ipa", re.IGNORECASE)
 
 
 DATAS = {}  # versão -> data do CHANGELOG (para conferir a de novidades_dados.py)
