@@ -2,7 +2,7 @@
 import json
 from dataclasses import dataclass
 
-from config import CAMINHOS, CAMINHOS_NOVIDADES, EMAIL, GITHUB, IDIOMAS, INSTALACAO_LIBERADA, LANG_HTML, OG_LOCALE, PLAY, SITE
+from config import CAMINHOS, CAMINHOS_NOVIDADES, EMAIL, GITHUB, IDIOMAS, INSTALACAO_LIBERADA, LANG_HTML, OG_LOCALE, PATROCINIO, PLAY, SITE, SPONSORS
 from midia import imagem_og
 from svgs import ICONE_PARA_CLARO, ICONE_PARA_ESCURO, icone
 from textos import preencher, tr
@@ -72,7 +72,7 @@ RODAPE = '''  <footer class="footer">
     <nav class="footer-links" aria-label="[[site.rodape_links]]">
       <a href="{privacidade}">[[site.nav_privacidade]]</a>
       <a href="{GITHUB}">{icone_github}GitHub</a>
-      <a href="mailto:{EMAIL}">[[site.rodape_contato]]: {EMAIL}</a>
+{sponsors}      <a href="mailto:{EMAIL}">[[site.rodape_contato]]: {EMAIL}</a>
     </nav>
   </footer>
 
@@ -144,7 +144,7 @@ def topo(lang, outras, home_path):
 def rodape(lang, com_video=False, com_carrossel=False):
     extra = ('  <script src="/js/carousel.js"></script>\n' if com_carrossel else "") + ('  <script src="/js/video.js"></script>\n' if com_video else "")
     html = RODAPE.format(
-        privacidade=CAMINHOS[lang][1], GITHUB=GITHUB, EMAIL=EMAIL, extra=extra,
+        privacidade=CAMINHOS[lang][1], GITHUB=GITHUB, sponsors=f'      <a href="{SPONSORS}" rel="noopener">Sponsors</a>\n' if PATROCINIO else "", EMAIL=EMAIL, extra=extra,
         icone_github=icone("simple-icons", "github", "icone icone-link"),
     )
     return preencher(lang, html)

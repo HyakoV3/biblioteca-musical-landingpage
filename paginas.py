@@ -1,7 +1,7 @@
 """O corpo das páginas: a inicial e a política de privacidade."""
 from html import escape
 
-from config import BAIXAR, BAIXAR_PLAY, CAMINHOS, CAMINHOS_NOVIDADES, IDIOMAS, INSTALACAO_LIBERADA
+from config import BAIXAR, BAIXAR_PLAY, CAMINHOS, CAMINHOS_NOVIDADES, CONTRIBUIR, IDIOMAS, INSTALACAO_LIBERADA, PATROCINIO, SPONSORS
 from layout import Pagina, cabecalho, rodape, topo
 from midia import midia_capturas, midia_video
 from secoes import secao_capturas, secao_video
@@ -60,8 +60,21 @@ HOME = '''  <main>
       <div class="cta"><a class="btn" href="{privacidade}">[[home.priv_link]]</a></div>
     </section>
 
-{secao_baixar}  </main>
+{secao_baixar}{apoio}  </main>
 
+'''
+
+APOIO = '''    <section id="apoio" class="section">
+      <h2>[[{titulo}]]</h2>
+      <p class="hero-sub centro">[[{texto}]]</p>
+      <div class="cta">
+{botoes}      </div>
+    </section>
+'''
+
+BOTAO_SPONSORS = '''        <a class="btn primary" href="{sponsors}" rel="noopener">[[home.apoio_dinheiro]]</a>
+'''
+BOTAO_CODIGO = '''        <a class="btn{primario}" href="{contribuir}" rel="noopener">[[home.apoio_codigo]]</a>
 '''
 
 POLITICA = '''  <main>
@@ -110,6 +123,13 @@ def _itens(lang, prefixo):
     return "\n".join(f"        <li>{escape(p)}</li>" for p in numerados(lang, prefixo))
 
 
+def _apoio():
+    """O bloco Apoie: contribuir com código e, com PATROCINIO ligado, doar pelo GitHub Sponsors (o texto muda junto)."""
+    botoes = (BOTAO_SPONSORS.format(sponsors=SPONSORS) if PATROCINIO else "") + BOTAO_CODIGO.format(contribuir=CONTRIBUIR, primario="" if PATROCINIO else " primary")
+    sufixo = "_dinheiro" if PATROCINIO else ""
+    return APOIO.format(titulo=f"home.apoio_titulo{sufixo}", texto=f"home.apoio_texto{sufixo}", botoes=botoes)
+
+
 def pagina_inicial(lang):
     home, privacidade = CAMINHOS[lang]
     outras = {l: CAMINHOS[l][0] for l in CAMINHOS}
@@ -118,7 +138,7 @@ def pagina_inicial(lang):
         provas=_itens(lang, "home.prova"),
         cta_baixar=CTA_BAIXAR.format(home=home) if INSTALACAO_LIBERADA else "",
         secao_baixar=SECAO_BAIXAR.format(baixar=BAIXAR, baixar_play=BAIXAR_PLAY, lang=lang, passos=_itens(lang, "home.passo"), icone_github=icone("simple-icons", "github", "icone icone-btn")) if INSTALACAO_LIBERADA else "",
-        capturas=secao_capturas(lang), video=secao_video(lang),
+        apoio=_apoio(), capturas=secao_capturas(lang), video=secao_video(lang),
     )
     pagina = Pagina(lang, "home", "site.titulo", "site.descricao", home, outras)
     com_video, com_carrossel = bool(midia_video(lang)), bool(midia_capturas(lang))
